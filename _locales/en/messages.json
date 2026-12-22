@@ -1,0 +1,20 @@
+{
+  "extName": {
+    "message": "Gomme"
+  },
+  "extDescription": {
+    "message": "Edit, compare and comment together, on any HTML: reports, artifacts, local files, web pages."
+  },
+  "actionTitle": {
+    "message": "Gomme: edit this document"
+  },
+  "commandToggle": {
+    "message": "Turn editing on / off"
+  },
+  "menuReview": {
+    "message": "Open the Review panel"
+  },
+  "menuSettings": {
+    "message": "Gomme settings"
+  }
+}

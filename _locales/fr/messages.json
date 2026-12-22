@@ -1,0 +1,20 @@
+{
+  "extName": {
+    "message": "Gomme"
+  },
+  "extDescription": {
+    "message": "Éditez, comparez, commentez à plusieurs, sur n'importe quel HTML : rapports, artifacts, fichiers locaux, pages web."
+  },
+  "actionTitle": {
+    "message": "Gomme : éditer ce document"
+  },
+  "commandToggle": {
+    "message": "Activer / terminer l'édition"
+  },
+  "menuReview": {
+    "message": "Ouvrir le panneau Revue"
+  },
+  "menuSettings": {
+    "message": "Réglages de Gomme"
+  }
+}

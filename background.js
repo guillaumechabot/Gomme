@@ -1,0 +1,131 @@
+// Clic sur l'icône (ou ⌘⇧E) : bascule l'édition dans l'onglet courant.
+// Fichiers locaux : le script est déjà chargé. Pages web : il est injecté à ce moment-là seulement
+// (permission activeTab : aucun accès aux sites tant qu'on ne clique pas).
+// Accès aux fichiers locaux : coupé par défaut pour une extension installée depuis le store.
+// Seul l'utilisateur peut l'activer ; on ouvre la page d'accueil qui l'y mène.
+const toggle = (tabId) => chrome.tabs.sendMessage(tabId, { type: 'lhe-toggle' });
+const fileAccess = () => chrome.extension.isAllowedFileSchemeAccess();
+// Présentation : à l'installation (toujours), et directement sur l'étape « accès aux fichiers » quand il manque.
+// tab : l'onglet d'où l'on vient. À la fin de la présentation, on y revient, édition active et panneau Revue ouvert.
+const welcome = (access, tab) => chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html'
+  + (tab ? `?tab=${tab.id}&win=${tab.windowId}` : '') + (access ? '#access' : '')) });
+// État de la revue par onglet, signalé par l'éditeur : { open: éléments ouverts, editing }.
+// Gardé en mémoire (lecture immédiate au clic, condition pour ouvrir le panneau latéral dans le même geste).
+// Le script d'arrière-plan s'arrête après 30 s d'inactivité et perd sa mémoire : l'état est aussi gardé dans
+// storage.session (rechargé au réveil), et l'éditeur le redit régulièrement tant qu'une revue attend (voir content.js).
+const reviewState = new Map();
+const SESSION = chrome.storage && chrome.storage.session;
+if (SESSION) SESSION.get('lhe-review-state').then((o) => { for (const [k, v] of Object.entries((o && o['lhe-review-state']) || {})) if (!reviewState.has(+k)) reviewState.set(+k, v); }).catch(() => {});
+const maybeOpen = new Set(); // onglets où le panneau a été ouvert sans connaître l'état
+const pendingStart = new Map(); // onglets à activer dès que l'éditeur s'annonce (fin de présentation) → heure
+const saveState = () => { if (SESSION) SESSION.set({ 'lhe-review-state': Object.fromEntries(reviewState) }).catch(() => {}); };
+chrome.tabs.onRemoved.addListener((tabId) => { reviewState.delete(tabId); saveState(); });
+
+chrome.runtime.onInstalled.addListener(async ({ reason }) => {
+  // Clic droit sur l'icône : panneau Revue (ouverture garantie, le clic de menu est un geste de l'utilisateur) et réglages.
+  chrome.contextMenus.removeAll(() => {
+    chrome.contextMenus.create({ id: 'lhe-review', title: chrome.i18n.getMessage('menuReview'), contexts: ['action'] });
+    chrome.contextMenus.create({ id: 'lhe-settings', title: chrome.i18n.getMessage('menuSettings'), contexts: ['action'] });
+  });
+  if (reason === 'install') welcome();
+});
+
+chrome.contextMenus.onClicked.addListener((info, tab) => {
+  if (info.menuItemId === 'lhe-review' && tab && chrome.sidePanel) chrome.sidePanel.open({ windowId: tab.windowId }).catch(() => {});
+  if (info.menuItemId === 'lhe-settings') chrome.runtime.openOptionsPage();
+});
+
+// Messages de l'éditeur (un script de page ne peut ni ouvrir les réglages ni le panneau latéral lui-même).
+chrome.runtime.onMessage.addListener((msg, sender, reply) => {
+  // Seuls les scripts de Gomme lui-même sont écoutés (la doc : ne pas faire confiance aux messages reçus).
+  if (!msg || typeof msg.type !== 'string' || sender.id !== chrome.runtime.id) return;
+  // Réglages, éventuellement sur une section (⌘/ → Raccourcis) : la cible passe par storage.session.
+  if (msg.type === 'lhe-options') {
+    const goto = /^[a-z-]{1,30}$/.test(msg.goto || '') ? msg.goto : '';
+    if (goto && chrome.storage.session) chrome.storage.session.set({ 'lhe-goto': goto }, () => chrome.runtime.openOptionsPage());
+    else chrome.runtime.openOptionsPage();
+  }
+  // Présentation, ouverte directement sur une étape (depuis le panneau Revue vide : #review).
+  if (msg.type === 'lhe-tour') {
+    const slide = /^[a-z]{1,20}$/.test(msg.slide || '') ? '#' + msg.slide : '';
+    const from = sender.tab ? `?tab=${sender.tab.id}&win=${sender.tab.windowId}` : '';
+    chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html' + from + slide) });
+    return;
+  }
+  // Fin de la présentation (bouton Commencer) : retour à l'onglet d'origine, édition active.
+  // Le panneau latéral, lui, est ouvert par la page de présentation, dans le geste du clic.
+  if (msg.type === 'lhe-start') { console.debug('[Gomme] fin de la présentation, onglet', msg.tab); startIn(Number(msg.tab)); return; }
+  if (msg.type === 'lhe-review-state' && sender.tab) {
+    reviewState.set(sender.tab.id, { open: Math.max(0, Number(msg.open) || 0), editing: !!msg.editing });
+    saveState();
+    // Fin de présentation en attente sur cet onglet (moins d'une minute) : l'éditeur est prêt, on l'active.
+    const asked = pendingStart.get(sender.tab.id);
+    if (asked) {
+      pendingStart.delete(sender.tab.id);
+      if (!msg.editing && Date.now() - asked < 60e3) chrome.tabs.sendMessage(sender.tab.id, { type: 'lhe-activate' }).catch(() => {});
+    }
+    // Panneau ouvert « au cas où » : rien à relire, on le referme (Chrome 141+ ; sinon il affiche l'état vide).
+    if (maybeOpen.delete(sender.tab.id) && !msg.open && chrome.sidePanel && chrome.sidePanel.close) chrome.sidePanel.close({ windowId: sender.tab.windowId }).catch(() => {});
+    reply({ ok: true });
+    return;
+  }
+  // Panneau Revue : Chrome n'ouvre le panneau latéral qu'en réponse à un geste de l'utilisateur,
+  // d'où l'appel immédiat, sans attente. En cas de refus, l'éditeur affiche le panneau dans la page.
+  if (msg.type === 'lhe-side-open' && sender.tab && chrome.sidePanel) {
+    chrome.sidePanel.open({ windowId: sender.tab.windowId })
+      .then(() => reply({ ok: true }), (err) => reply({ ok: false, err: String(err && err.message || err) }));
+    return true;
+  }
+  if (msg.type === 'lhe-side-open') reply({ ok: false });
+});
+
+async function startIn(tabId) {
+  if (!Number.isInteger(tabId) || tabId < 0) return;
+  const tab = await chrome.tabs.get(tabId).catch(() => null);
+  if (!tab) return;
+  chrome.tabs.update(tabId, { active: true }).catch(() => {});
+  if (tab.url?.startsWith('file:') && !(await fileAccess())) return; // accès toujours refusé : rien à activer
+  // Éditeur déjà chargé : on l'active (sans l'éteindre s'il l'était déjà).
+  try { await chrome.tabs.sendMessage(tabId, { type: 'lhe-activate' }); return; } catch { /* pas d'éditeur dans l'onglet */ }
+  // Accès accordé pendant la présentation : le script n'a pas pu se charger. On recharge l'onglet ; l'éditeur
+  // s'annonce dès qu'il est prêt (« lhe-review-state »), et c'est à ce moment-là qu'on l'active (pas après un délai).
+  pendingStart.set(tabId, Date.now());
+  chrome.tabs.reload(tabId).catch(() => pendingStart.delete(tabId));
+}
+
+chrome.action.onClicked.addListener(async (tab) => {
+  if (!tab || tab.id == null) return;
+  // Document avec une revue en cours, édition sur le point de s'activer : panneau Revue ouvert d'office.
+  // Appel immédiat, avant toute attente : Chrome ne l'accepte que dans le geste de l'utilisateur.
+  const rs = reviewState.get(tab.id);
+  // Diagnostic (console du service worker, niveau « Détaillé ») : état connu au moment du clic.
+  console.debug('[Gomme] clic', tab.id, rs);
+  // État inconnu (service worker tout juste réveillé, mémoire pas encore relue) sur un fichier local : on ouvre
+  // quand même, dans le geste ; si l'éditeur annonce ensuite qu'il n'y a rien à relire, on referme (voir plus bas).
+  const unknown = !rs && tab.url?.startsWith('file:');
+  if (unknown) maybeOpen.add(tab.id);
+  if (((rs && rs.open > 0 && !rs.editing) || unknown) && chrome.sidePanel) chrome.sidePanel.open({ windowId: tab.windowId }).catch((e) => console.warn('[Gomme] panneau latéral refusé', e));
+  if (tab.url?.startsWith('file:') && !(await fileAccess())) {
+    // Pas d'accès : l'éditeur ne tourne pas, le panneau ouvert « au cas où » resterait vide. La présentation le rouvrira.
+    if (maybeOpen.delete(tab.id) && chrome.sidePanel && chrome.sidePanel.close) chrome.sidePanel.close({ windowId: tab.windowId }).catch(() => {});
+    welcome(true, tab);
+    return;
+  }
+  try {
+    await toggle(tab.id);
+  } catch {
+    try {
+      await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['settings.js', 'i18n.js', 'content.js'] });
+      await toggle(tab.id);
+    } catch {
+      chrome.action.setBadgeBackgroundColor({ tabId: tab.id, color: '#dc2626' });
+      chrome.action.setBadgeText({ tabId: tab.id, text: '!' });
+      chrome.action.setTitle({
+        tabId: tab.id,
+        title: 'Indisponible sur cette page : les pages internes de Chrome (chrome://, Web Store, PDF) sont protégées.'
+      });
+      return;
+    }
+  }
+  chrome.action.setBadgeText({ tabId: tab.id, text: '' });
+});

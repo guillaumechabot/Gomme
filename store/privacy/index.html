@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gomme : politique de confidentialité / privacy policy</title>
+<style>
+  :root { color-scheme: light dark; --ink:#18181b; --mute:#71717a; --line:#e4e4e7; --bg:#fbfbf9; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#f4f4f5; --mute:#a1a1aa; --line:#3f3f46; --bg:#18181b; } }
+  html { background: var(--bg); }
+  body { margin: 0; color: var(--ink); font: 16px/1.6 -apple-system, "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+  h1 { font-size: 28px; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 6px; text-wrap: balance; }
+  h2 { font-size: 22px; margin: 8px 0 12px; }
+  h3 { font-size: 17px; margin: 32px 0 8px; }
+  p, li { text-wrap: pretty; }
+  em { color: var(--mute); font-style: normal; font-size: 14px; }
+  nav { margin: 18px 0 8px; font-size: 14px; }
+  nav a { color: var(--ink); margin-right: 16px; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+  .tw { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; }
+  code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+  a { color: inherit; text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Gomme : politique de confidentialité / privacy policy</h1>
+<p><em>Dernière mise à jour / Last updated: 22 décembre 2026 / December 22, 2026</em></p>
+<nav><a href="#fr">Français</a><a href="#en">English</a></nav>
+<h2 id="fr" lang="fr">Français</h2>
+<p><strong>En bref : Gomme ne collecte rien. Il n'a pas de serveur, ne fait aucune mesure d'audience et n'envoie aucune donnée à son éditeur.</strong></p>
+<h3>Ce que Gomme enregistre, et où</h3>
+<div class="tw"><table><thead><tr><th>Donnée</th><th>Où</th><th>Pourquoi</th></tr></thead><tbody><tr><td>Vos modifications, versions et commentaires</td><td><strong>Dans le fichier HTML lui-même</strong>, sur votre disque, quand vous enregistrez</td><td>C'est le document que vous éditez. Les commentaires y sont signés par votre nom ou votre pseudonyme (une ville), avec l'heure et un identifiant aléatoire de 4 caractères.</td></tr><tr><td>Images ajoutées</td><td>Dans un dossier <code>img/</code> à côté du document, ou dans le fichier HTML lui-même quand seul le fichier est relié</td><td>Pour que le document les affiche.</td></tr><tr><td>Petit fichier de verrou (<code>.&lt;document&gt;~&lt;signature&gt;-&lt;identifiant&gt;.lock</code>)</td><td>À côté du document, pendant que vous l'éditez</td><td>Prévenir les autres relecteurs que vous éditez. Supprimé quand vous terminez.</td></tr><tr><td>Réglages, nom (facultatif), identifiant aléatoire</td><td>Stockage de Chrome (<code>chrome.storage.sync</code>, ou local)</td><td>Retrouver vos préférences. Si la synchronisation Chrome est activée, Google les synchronise entre vos navigateurs, comme les autres données de votre compte Chrome.</td></tr><tr><td>Autorisation d'accès au dossier du document, ou au fichier lui-même</td><td>Stockage du navigateur (IndexedDB)</td><td>Ne pas redemander l'accès à chaque enregistrement.</td></tr><tr><td>Nombre d'éléments à relire, par onglet (un nombre, sans le texte)</td><td>Stockage de session de Chrome (<code>chrome.storage.session</code>), effacé à la fermeture du navigateur</td><td>Ouvrir le panneau Revue au clic sur l'icône quand un document attend une relecture.</td></tr></tbody></table></div>
+<p>Rien de tout cela n'est envoyé à l'éditeur de Gomme.</p>
+<p><strong>Partage :</strong> quand vous partagez la copie de travail du document, ou la version à relire (Exporter HTML), vous partagez aussi sa revue : noms ou pseudonymes, dates, commentaires, versions précédentes du texte (10 au plus). La version propre (⇧⌘S) retire toute la revue.</p>
+<p><strong>Sons :</strong> les petits sons de la barre sont produits sur place par le navigateur ; aucun fichier n'est chargé.</p>
+<h3>Ce qui quitte votre ordinateur, seulement à votre demande</h3>
+<ul><li><strong>Rechercher</strong> : le texte sélectionné est ouvert dans un nouvel onglet chez le moteur de recherche choisi (Google par défaut).</li><li><strong>Demander à l'IA</strong> : la consigne et le texte sélectionné sont ouverts dans un nouvel onglet chez l'assistant choisi (Claude par défaut, ChatGPT, Gemini, Le Chat, Perplexity, ou une adresse que vous saisissez). Pour Gemini, ils sont copiés dans le presse-papiers et c'est vous qui les collez.</li></ul>
+<p>Ces services traitent alors ce texte selon leurs propres conditions. <strong>Sur un document client ou confidentiel, utilisez un outil autorisé par votre entreprise.</strong> Gomme n'envoie jamais rien sans action de votre part.</p>
+<h3>Permissions</h3>
+<div class="tw"><table><thead><tr><th>Permission</th><th>Pourquoi</th></tr></thead><tbody><tr><td><code>activeTab</code>, <code>scripting</code></td><td>Activer l'éditeur sur l'onglet où vous cliquez sur l'icône, et seulement à ce moment.</td></tr><tr><td>Accès aux URL de fichier (option à activer par vous dans Chrome)</td><td>Éditer vos fichiers <code>.html</code> locaux.</td></tr><tr><td><code>storage</code></td><td>Conserver vos réglages.</td></tr><tr><td><code>sidePanel</code></td><td>Afficher la revue dans le panneau latéral de Chrome.</td></tr><tr><td><code>contextMenus</code></td><td>Entrées « Panneau Revue » et « Réglages » dans le clic droit sur l'icône.</td></tr></tbody></table></div>
+<p>Gomme ne demande ni l'historique, ni les onglets, ni l'accès à vos sites, ni le presse-papiers à l'installation.</p>
+<h3>Contact</h3>
+<p>Pour toute question : <strong><a href="mailto:guillaume@cha.bot">guillaume@cha.bot</a></strong>.</p>
+<hr>
+<h2 id="en" lang="en">English</h2>
+<p><strong>In short: Gomme collects nothing. It has no server, no analytics, and sends no data to its publisher.</strong></p>
+<h3>What Gomme stores, and where</h3>
+<div class="tw"><table><thead><tr><th>Data</th><th>Where</th><th>Why</th></tr></thead><tbody><tr><td>Your edits, versions and comments</td><td><strong>In the HTML file itself</strong>, on your disk, when you save</td><td>It is the document you are editing. Comments are signed with your name or your pseudonym (a town), the time, and a random 4-character identifier.</td></tr><tr><td>Added images</td><td>In an <code>img/</code> folder next to the document, or inside the HTML file itself when only the file is linked</td><td>So the document can display them.</td></tr><tr><td>Small lock file (<code>.&lt;document&gt;~&lt;signature&gt;-&lt;identifier&gt;.lock</code>)</td><td>Next to the document, while you edit</td><td>Lets other reviewers know you are editing. Deleted when you stop.</td></tr><tr><td>Settings, name (optional), random identifier</td><td>Chrome storage (<code>chrome.storage.sync</code>, or local)</td><td>Keep your preferences. If Chrome sync is on, Google syncs them across your browsers like the rest of your Chrome account data.</td></tr><tr><td>Permission to access the document's folder, or the file itself</td><td>Browser storage (IndexedDB)</td><td>Avoid asking for access on every save.</td></tr><tr><td>Number of items to review, per tab (a number, no text)</td><td>Chrome session storage (<code>chrome.storage.session</code>), cleared when the browser closes</td><td>Open the Review panel when you click the icon on a document awaiting review.</td></tr></tbody></table></div>
+<p>None of this is sent to Gomme's publisher.</p>
+<p><strong>Sharing:</strong> when you share the working copy of a document, or the review copy (Export HTML), you also share its review: names or pseudonyms, dates, comments, previous versions of the text (10 at most). The clean copy (⇧⌘S) removes the whole review.</p>
+<p><strong>Sounds:</strong> the bar's small sounds are generated locally by the browser; no file is loaded.</p>
+<h3>What leaves your computer, only when you ask</h3>
+<ul><li><strong>Search</strong>: the selected text is opened in a new tab with the chosen search engine (Google by default).</li><li><strong>Ask AI</strong>: the prompt and the selected text are opened in a new tab with the chosen assistant (Claude by default, ChatGPT, Gemini, Le Chat, Perplexity, or a URL you enter). For Gemini they are copied to the clipboard and you paste them yourself.</li></ul>
+<p>Those services then process the text under their own terms. <strong>On client or confidential documents, use a tool your company allows.</strong> Gomme never sends anything without an action from you.</p>
+<h3>Permissions</h3>
+<div class="tw"><table><thead><tr><th>Permission</th><th>Why</th></tr></thead><tbody><tr><td><code>activeTab</code>, <code>scripting</code></td><td>Turn the editor on in the tab where you click the icon, and only then.</td></tr><tr><td>File URL access (an option you turn on in Chrome)</td><td>Edit your local <code>.html</code> files.</td></tr><tr><td><code>storage</code></td><td>Keep your settings.</td></tr><tr><td><code>sidePanel</code></td><td>Show the review in Chrome's side panel.</td></tr><tr><td><code>contextMenus</code></td><td>"Review panel" and "Settings" entries when you right-click the icon.</td></tr></tbody></table></div>
+<p>Gomme does not ask for your history, your tabs, access to your sites, or the clipboard at install.</p>
+<h3>Contact</h3>
+<p>Questions: <strong><a href="mailto:guillaume@cha.bot">guillaume@cha.bot</a></strong>.</p>
+</main>
+</body>
+</html>
