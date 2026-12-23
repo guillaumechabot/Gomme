@@ -6,7 +6,7 @@ Textes à copier dans le tableau de bord développeur du Chrome Web Store.
 
 | Champ | Valeur |
 |---|---|
-| Nom | Gomme |
+| Nom | EN : Gomme: comment and edit HTML docs · FR : Gomme : commenter et éditer des docs HTML (vient de `extName` dans `_locales`) |
 | Catégorie | Outils (Tools) |
 | Langue par défaut | Français (une version anglaise de la fiche est prévue plus bas) |
 | Archive | `store/dist/gomme-<version>.zip`, construite par `store/build.sh` |
