@@ -39,8 +39,8 @@ Comment mode keeps the text safe. Reviewers select a passage and leave a note.
 
 **Export HTML** gives you two files:
 
-- **A file to review** keeps the changes and comments. It opens in any browser, even without Gomme.
-- **A file to share** is clean, ready for email or chat.
+- **Review copy** keeps the changes and comments. It opens in any browser, even without Gomme.
+- **Clean copy** has no changes or comments, ready for email or chat.
 
 `report - 2026-12-23 14.32 - to review.html`
 
@@ -78,20 +78,21 @@ Choose the actions in the selection bar, and their order. Sign with your name, o
 
 | I want to… | Start here |
 |---|---|
-| Install Gomme and allow file access | [Installation](docs/guide.md#installation-une-fois) |
-| Edit a web page | [Web pages](docs/guide.md#sur-une-page-web) |
-| Edit text, images and tables | [Editing](docs/guide.md#utilisation) |
-| Review with others | [Reviewing together](docs/guide.md#relire-à-plusieurs) |
-| Change settings and shortcuts | [Settings](docs/guide.md#réglages) |
-| Know what Gomme protects you from | [Safeguards](docs/guide.md#garde-fous) |
-| Know the limits | [Known limits](docs/guide.md#limites-connues) |
-
-The full guide is in French.
+| Install Gomme and allow file access | [Installation](docs/guide.md#installation) |
+| Edit text, images and tables | [Edit](docs/guide.md#edit) |
+| Understand saving | [Save](docs/guide.md#save) |
+| Review with others | [Review together](docs/guide.md#review-together) |
+| Export a file to send | [Export](docs/guide.md#export) |
+| Change settings | [Settings](docs/guide.md#settings) |
+| See every shortcut | [Shortcuts](docs/guide.md#shortcuts) |
+| Know the limits | [Known limits](docs/guide.md#known-limits) |
 
 Gomme needs Chrome 116 or later. Chrome's own pages, the Chrome Web Store and PDFs are protected: Gomme can't run there.
 
 ## Help make it better.
 
-[Report a bug](https://github.com/guillaumechabot/Gomme/issues) · [Suggest a feature](https://github.com/guillaumechabot/Gomme/issues) · [Write to me](mailto:guillaume@cha.bot)
+Contributions are welcome.
+
+[Report a bug](https://github.com/guillaumechabot/Gomme/issues) · [Suggest a feature](https://github.com/guillaumechabot/Gomme/issues) · [Contribute](docs/guide.md#contribute) · [Write to me](mailto:guillaume@cha.bot)
 
 Made by Guillaume Chabot.
