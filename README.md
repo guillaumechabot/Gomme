@@ -7,8 +7,8 @@
 <p align="center"><b>Edit, compare, comment. Together, on any HTML.</b></p>
 
 <p align="center">
-  Fix a report. Comment on a prototype. See what your reviewers changed.<br>
-  Right in the page, in Chrome. Everything stays inside your file.
+  Built for passing HTML reports and prototypes around.<br>
+  Mark up copy, add comments, and send back a single tracked file.
 </p>
 
 <p align="center">
@@ -23,17 +23,9 @@
 
 Open an `.html` file or a web page, then click Gomme. The page becomes editable: text, images, tables.
 
-### Select, then act
-
 Select text and a small bar appears. Comment, ask an AI, search, format or add a link.
 
 <p align="center"><img src="docs/media/selection-bar.gif" width="640" alt="Selecting a sentence opens a bar with comment, AI, search, bold, italic, link and more."></p>
-
-### Add images where you type
-
-On an empty line, click the + in the margin. You can also paste or drop an image. Images are resized and saved with the document.
-
-<p align="center"><img src="docs/media/add-image.gif" width="640" alt="Clicking the + on an empty line adds an image below the paragraph."></p>
 
 ## See what changed. When you want to.
 
