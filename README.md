@@ -46,14 +46,6 @@ Comment mode keeps the text safe. Reviewers select a passage and leave a note.
 
 <p align="center"><img src="docs/media/export.gif" width="640" alt="The Export HTML menu offers a file to review and a file to share."></p>
 
-## It saves itself.
-
-Local files are saved in place, a few seconds after each change. The dot turns amber when something changed, green when it is saved.
-
-On a web page, nothing is saved on the site. ⌘S downloads a copy.
-
-<p align="center"><img src="docs/media/autosave.gif" width="640" alt="The status dot turns from amber to green once the change is saved."></p>
-
 ## Your words stay yours.
 
 Gomme has no server and no account. Text, comments and version history live inside the HTML file. Your settings follow your Chrome account.
