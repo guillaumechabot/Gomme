@@ -3,7 +3,7 @@
 // la frappe repartent vers l'éditeur, qui fait le travail. Le panneau suit l'onglet actif.
 const root = document.getElementById('root');
 const uiStyle = document.getElementById('ui');
-let port = null, lang = 'fr', theme = 'auto';
+let port = null, lifePort = null, lang = 'fr', theme = 'auto';
 
 const T = {
   fr: {
@@ -111,7 +111,7 @@ async function attach() {
     if (m.type === 'style') applyStyle(m);
     else if (m.type === 'render') render(m);
     else if (m.type === 'idle') showIdle('idle');
-    else if (m.type === 'close') closePanel();
+    else if (m.type === 'close') { if (m.auto && lifePort) try { lifePort.postMessage({ auto: true }); } catch { /* script endormi */ } closePanel(); }
   });
   p.onDisconnect.addListener(() => {
     void chrome.runtime.lastError; // pas d'éditeur dans cet onglet
@@ -120,6 +120,18 @@ async function attach() {
 }
 
 chrome.tabs.onActivated.addListener(() => attach());
+// Port vers le script d'arrière-plan : il sait ainsi que le panneau est ouvert, puis fermé (préférence retenue).
+// Le script d'arrière-plan s'endort après 30 s : on se reconnecte, sans compter une nouvelle ouverture.
+function life(again) {
+  if (!chrome.windows || !chrome.windows.getCurrent || !chrome.runtime.connect) return;
+  chrome.windows.getCurrent().then((w) => {
+    const p = chrome.runtime.connect({ name: 'lhe-side-life' });
+    lifePort = p;
+    p.postMessage({ win: w.id, again: !!again });
+    p.onDisconnect.addListener(() => { void chrome.runtime.lastError; setTimeout(() => life(true), 1000); });
+  }).catch(() => {});
+}
+life(false);
 // L'éditeur se signale dès qu'il est prêt (« lhe-review-state »). S'il a démarré après notre tentative de connexion
 // (onglet rechargé, script injecté sur une page web, extension rechargée), on se reconnecte à ce moment-là.
 chrome.runtime.onMessage.addListener((msg, sender) => {

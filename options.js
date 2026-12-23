@@ -5,8 +5,8 @@ const AUTHOR = 'lhe-author', AUTHOR_ID = 'lhe-author-id';
 
 const T = {
   fr: {
-    filesH: 'Fichiers locaux', accOkHint: 'Gomme peut éditer les fichiers .html de votre ordinateur.', accOn: 'Accès autorisé', accOff: 'Accès non autorisé', accOpen: 'Ouvrir la page de Gomme dans Chrome',
-    accHint: 'Pour éditer les fichiers .html de votre ordinateur, activez « Autoriser l’accès aux URL de fichier » sur cette page. Chrome ne laisse aucune extension le faire elle-même.',
+    filesH: 'Fichiers locaux', accOkHint: 'Gomme peut éditer les fichiers .html de votre ordinateur.', accOn: 'Accès autorisé', accOff: 'Accès non autorisé', accOpen: 'Ouvrir la page de Gomme dans Chrome', shotIncog: 'Autoriser en mode navigation privée', shotFiles: 'Autoriser l’accès aux URL de fichier', shotHere: 'Activez ici',
+    accHint: 'Pour éditer les fichiers .html de votre ordinateur, activez « Autoriser l’accès aux URL de fichier » sur la page de Gomme dans Chrome. Chrome ne laisse aucune extension le faire elle-même.',
     title: 'Gomme', tagline: 'Éditez, comparez, commentez. À plusieurs, sur n’importe quel HTML.', nameH: 'Nom', langH: 'Langue', lookH: 'Apparence', actionsH: 'Barre de sélection',
     nameHint: 'Affiché sur vos versions et commentaires. Laissé vide, vous signez avec la ville affichée, tirée au hasard pour vous.',
     theme: 'Thème', auto: 'Auto', light: 'Clair', dark: 'Sombre', size: 'Taille', example: 'Exemple',
@@ -25,8 +25,8 @@ const T = {
     tabGeneral: 'Général', tabAuthor: 'Auteur', previewL: 'Aperçu', actionsL: 'Actions', chromeL: 'Activer Gomme',
   },
   en: {
-    filesH: 'Local files', accOkHint: 'Gomme can edit .html files on your computer.', accOn: 'Access allowed', accOff: 'Access not allowed', accOpen: 'Open Gomme’s page in Chrome',
-    accHint: 'To edit .html files on your computer, turn on “Allow access to file URLs” on that page. Chrome doesn’t let an extension do this itself.',
+    filesH: 'Local files', accOkHint: 'Gomme can edit .html files on your computer.', accOn: 'Access allowed', accOff: 'Access not allowed', accOpen: 'Open Gomme’s page in Chrome', shotIncog: 'Allow in Incognito', shotFiles: 'Allow access to file URLs', shotHere: 'Turn on here',
+    accHint: 'To edit .html files on your computer, turn on “Allow access to file URLs” on Gomme’s page in Chrome. Chrome doesn’t let an extension do this itself.',
     title: 'Gomme', tagline: 'Edit, compare, comment. Together, on any HTML.', nameH: 'Name', langH: 'Language', lookH: 'Appearance', actionsH: 'Selection bar',
     nameHint: 'Shown on your versions and comments. Left empty, you sign with the city shown, drawn at random for you.',
     theme: 'Theme', auto: 'Auto', light: 'Light', dark: 'Dark', size: 'Size', example: 'Example',
@@ -343,6 +343,7 @@ var fileAccess = null; // var : lu par renderStatic, qui peut tourner avant cett
 function paintAccess() {
   const el = $('acc'); if (!el) return;
   el.classList.toggle('ok', !!fileAccess);
+  $('accGrp').classList.toggle('need', fileAccess === false);
   el.textContent = t(fileAccess ? 'accOn' : 'accOff');
   $('accOpen').hidden = !!fileAccess;
   $('accHint').textContent = t(fileAccess ? 'accOkHint' : 'accHint');

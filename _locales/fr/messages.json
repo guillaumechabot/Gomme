@@ -16,5 +16,8 @@
   },
   "menuSettings": {
     "message": "Réglages de Gomme"
+  },
+  "unavailable": {
+    "message": "Gomme ne peut pas s’ouvrir sur cette page. Chrome protège ses propres pages, le Chrome Web Store et les PDF. Ouvrez une page web ou un fichier .html."
   }
 }

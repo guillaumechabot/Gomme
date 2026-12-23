@@ -16,5 +16,8 @@
   },
   "menuSettings": {
     "message": "Gomme settings"
+  },
+  "unavailable": {
+    "message": "Gomme can’t run on this page. Chrome protects its own pages, the Chrome Web Store and PDFs. Open a web page or an .html file."
   }
 }

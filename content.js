@@ -102,6 +102,7 @@
 
   const st = {
     editing: false,
+    autoOnAt: 0,          // heure de l'activation déclenchée par l'ouverture du panneau
     dirty: false,
     range: null,          // dernière position du curseur dans le document
     selected: null,       // figure ou grille sélectionnée
@@ -257,6 +258,9 @@ span.lhe-c[data-lhe-done]{background:none;box-shadow:none}`;
   box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.07)}
 .bar,.ctx{position:fixed;z-index:2147483647;display:none;align-items:center;gap:2px;padding:4px;font-size:12.5px;user-select:none}
 .bar{right:16px;bottom:16px}
+/* Signal d'édition sur la page : un filet en haut de la fenêtre, tant que l'édition est active. */
+.edge{position:fixed;left:0;right:0;top:0;height:3px;background:#426482;z-index:2147483647;pointer-events:none;display:none}
+.edge.lit{display:block}
 .on{display:flex !important}
 [hidden]{display:none !important}
 button{appearance:none;border:0;background:transparent;color:#52525b;height:28px;min-width:28px;padding:0 8px;border-radius:6px;
@@ -460,6 +464,7 @@ button.cur{background:#f4f4f5;color:#18181b}
 <button class="cplus" id="cplus" data-act="cplus"></button>
 <div class="eplus" id="eplus"><button class="ep-toggle" data-ep="toggle"></button><div class="ep-items"><button data-ep="image"></button></div></div>
 <div class="ctx panel" id="ctx"></div>
+<div class="edge" id="edge"></div>
 <div class="toast" id="toast"></div>
 <div class="pop" id="pop"></div>
 <div class="dlg" id="dlg"></div>
@@ -637,6 +642,7 @@ button.cur{background:#f4f4f5;color:#18181b}
 
   const refreshBar = () => {
     bar.classList.toggle('on', st.editing || st.dirty);
+    $('edge').classList.toggle('lit', st.editing);
     bar.classList.toggle('editing', st.editing);
     bar.classList.toggle('dirty', st.dirty);
     const hhmm = st.savedAt ? st.savedAt.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : '';
@@ -855,6 +861,13 @@ button.cur{background:#f4f4f5;color:#18181b}
       hideCPlus();
       hideEplus();
       dropLock();
+      // Édition coupée : le panneau n'a plus rien à montrer, on le ferme (sans compter comme une fermeture voulue).
+      const p = SIDE.port;
+      if (p) {
+        SIDE.port = null; rv.panel = false; rv.naming = false;
+        try { p.postMessage({ type: 'close', auto: true }); } catch { /* déjà fermé */ }
+        setTimeout(() => { try { p.disconnect(); } catch { /* déjà fermé */ } }, 100);
+      }
     }
     refreshBar();
     scheduleRefresh();
@@ -1915,6 +1928,12 @@ button.cur{background:#f4f4f5;color:#18181b}
   };
   const editOnly = () => { if (rv.mode === 'edit') return true; nudge('comment'); return false; };
 
+  // Changements affichés (lecture seule) : un clic dans le texte revient au document modifiable, au même endroit.
+  document.addEventListener('pointerdown', (e) => {
+    if (!st.editing || !st.diffOn || e.button !== 0 || e.target === host || e.composedPath().includes(host)) return;
+    setDiff(false);
+  }, true);
+
   document.addEventListener('keydown', (e) => {
     const mod = e.metaKey || e.ctrlKey;
     const key = e.key.toLowerCase();
@@ -2711,7 +2730,7 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
     top.innerHTML = `<b>${escS(t('Version à relire'))}</b>${from}<br>${escS(t('Changements : {n}', { n: nD }))} · ${escS(t('Commentaires : {n}', { n: open.length }))}`
       + `<p>${escS(t('Pour répondre, valider ou restaurer un changement, ouvrez ce fichier avec l’extension Gomme.'))}</p>`
       + (open.length ? `<p>${escS(t('Les commentaires sont numérotés et listés à la fin.'))}</p>` : '')
-      + (nD ? `<label class="lhe-x-toggle"><input type="checkbox" id="lhe-x-diff">${escS(t('Afficher les changements ({n})', { n: nD }))}</label>` : '');
+      + (nD ? `<label class="lhe-x-toggle"><input type="checkbox" id="lhe-x-diff" checked>${escS(t('Afficher les changements ({n})', { n: nD }))}</label>` : '');
     body.prepend(top);
     const foot = `<p class="foot">${escS(t('Pour répondre, valider ou restaurer un changement, ouvrez ce fichier avec l’extension Gomme.'))}</p>`;
     const notes = document.createElement('section');
@@ -3579,6 +3598,8 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
         if (rv.draft) cancelDraft(); // panneau fermé par Chrome sans publier
         refreshBar();
       });
+      // Panneau ouvert sur ce document : l'édition s'active d'office (pas d'état « Édition inactive »).
+      if (!st.editing && !st.retired) { st.autoOnAt = Date.now(); toggle(); }
       sendSideStyle();
       refreshBar();
       refreshReview();
@@ -4040,6 +4061,7 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
       // pour que le premier relecteur ait déjà un point de comparaison.
       if (!rv.snaps.length) captureSnap({ origin: true });
       refreshReview();
+      if (rv.changes.length && !st.diffOn) setDiff(true); // document avec des changements : affichés d'emblée
       if (!IS_FILE || LOCKED) return;
       const dir = await quietDir();
       if (!dir || !st.editing) return;
@@ -4108,7 +4130,8 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
     chrome.runtime.onMessage.removeListener(earlyListener);
     chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
       if (st.retired) return; // copie remplacée après une mise à jour
-      if (msg && msg.type === 'lhe-toggle') { toggle(); reply({ editing: st.editing }); }
+      // Le clic sur l'icône ouvre le panneau, qui a peut-être déjà activé l'édition : ce même clic ne l'éteint pas.
+      if (msg && msg.type === 'lhe-toggle') { if (!(st.editing && Date.now() - st.autoOnAt < 2000)) toggle(); reply({ editing: st.editing }); }
       if (msg && msg.type === 'lhe-activate') { if (!st.editing) toggle(); reply({ editing: st.editing }); }
     });
   } else {

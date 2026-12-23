@@ -21,6 +21,40 @@ const pendingStart = new Map(); // onglets à activer dès que l'éditeur s'anno
 const saveState = () => { if (SESSION) SESSION.set({ 'lhe-review-state': Object.fromEntries(reviewState) }).catch(() => {}); };
 chrome.tabs.onRemoved.addListener((tabId) => { reviewState.delete(tabId); saveState(); });
 
+// Panneau Revue : ouvert à l'activation, sauf si la personne l'a fermé elle-même la dernière fois.
+// sidepanel.js tient un port ouvert vers ce script : connexion = panneau ouvert, déconnexion = panneau fermé.
+// Fermetures qui ne comptent pas : celles faites ici (« au cas où »), et la fenêtre fermée.
+// Lu en mémoire au clic (geste de l'utilisateur, pas d'attente) ; avant lecture, ouvert par défaut.
+let panelPref;
+const expectClose = new Set(); // fenêtres dont on ferme le panneau nous-mêmes
+const autoOpened = new Set(); // fenêtres où l'on ouvre le panneau malgré une préférence « fermé » : ne change pas la préférence
+chrome.storage.local.get('lhe-panel').then((o) => { if (panelPref === undefined) panelPref = o && o['lhe-panel']; }).catch(() => {});
+const setPanelPref = (v) => { panelPref = v; chrome.storage.local.set({ 'lhe-panel': v }).catch(() => {}); };
+const closeSide = (windowId) => {
+  if (!chrome.sidePanel || !chrome.sidePanel.close) return;
+  expectClose.add(windowId);
+  chrome.sidePanel.close({ windowId }).catch(() => expectClose.delete(windowId));
+};
+chrome.runtime.onConnect.addListener((port) => {
+  if (port.name !== 'lhe-side-life' || port.sender?.id !== chrome.runtime.id) return;
+  let win = null;
+  port.onMessage.addListener((m) => {
+    if (m && m.auto) { if (win != null) expectClose.add(win); return; } // fermé par l'éditeur (édition coupée), pas par la personne
+    if (!m || !Number.isInteger(m.win)) return;
+    win = m.win;
+    if (autoOpened.delete(win)) return; // ouvert par Gomme (revue en attente), pas par la personne
+    if (!m.again) setPanelPref('open'); // reconnexion après un réveil du script : rien de neuf
+  });
+  port.onDisconnect.addListener(async () => {
+    if (win == null) return;
+    if (expectClose.delete(win)) return;
+    if (!(await chrome.windows.get(win).catch(() => null))) return; // fenêtre fermée
+    setPanelPref('closed');
+  });
+});
+// Pages où l'éditeur peut tourner (pas les pages de Chrome, ni le Web Store).
+const editable = (url) => /^(https?|file):/.test(url || '') && !/^https:\/\/(chromewebstore\.google\.com|chrome\.google\.com\/webstore)/.test(url);
+
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   // Clic droit sur l'icône : panneau Revue (ouverture garantie, le clic de menu est un geste de l'utilisateur) et réglages.
   chrome.contextMenus.removeAll(() => {
@@ -65,7 +99,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       if (!msg.editing && Date.now() - asked < 60e3) chrome.tabs.sendMessage(sender.tab.id, { type: 'lhe-activate' }).catch(() => {});
     }
     // Panneau ouvert « au cas où » : rien à relire, on le referme (Chrome 141+ ; sinon il affiche l'état vide).
-    if (maybeOpen.delete(sender.tab.id) && !msg.open && chrome.sidePanel && chrome.sidePanel.close) chrome.sidePanel.close({ windowId: sender.tab.windowId }).catch(() => {});
+    if (maybeOpen.delete(sender.tab.id) && !msg.open) closeSide(sender.tab.windowId);
     reply({ ok: true });
     return;
   }
@@ -103,11 +137,18 @@ chrome.action.onClicked.addListener(async (tab) => {
   // État inconnu (service worker tout juste réveillé, mémoire pas encore relue) sur un fichier local : on ouvre
   // quand même, dans le geste ; si l'éditeur annonce ensuite qu'il n'y a rien à relire, on referme (voir plus bas).
   const unknown = !rs && tab.url?.startsWith('file:');
-  if (unknown) maybeOpen.add(tab.id);
-  if (((rs && rs.open > 0 && !rs.editing) || unknown) && chrome.sidePanel) chrome.sidePanel.open({ windowId: tab.windowId }).catch((e) => console.warn('[Gomme] panneau latéral refusé', e));
+  // Activation (l'édition n'est pas déjà en cours) : panneau ouvert si la personne le garde ouvert (défaut),
+  // ou si le document a des éléments à relire.
+  const turningOn = !(rs && rs.editing);
+  const keepOpen = panelPref !== 'closed' && turningOn && editable(tab.url);
+  if (unknown && !keepOpen) maybeOpen.add(tab.id);
+  const openIt = keepOpen || (rs && rs.open > 0 && !rs.editing) || unknown;
+  if (openIt && !keepOpen && panelPref === 'closed') autoOpened.add(tab.windowId);
+  if (openIt && chrome.sidePanel) chrome.sidePanel.open({ windowId: tab.windowId }).catch((e) => console.warn('[Gomme] panneau latéral refusé', e));
   if (tab.url?.startsWith('file:') && !(await fileAccess())) {
     // Pas d'accès : l'éditeur ne tourne pas, le panneau ouvert « au cas où » resterait vide. La présentation le rouvrira.
-    if (maybeOpen.delete(tab.id) && chrome.sidePanel && chrome.sidePanel.close) chrome.sidePanel.close({ windowId: tab.windowId }).catch(() => {});
+    maybeOpen.delete(tab.id);
+    if (openIt) closeSide(tab.windowId);
     welcome(true, tab);
     return;
   }
@@ -122,7 +163,7 @@ chrome.action.onClicked.addListener(async (tab) => {
       chrome.action.setBadgeText({ tabId: tab.id, text: '!' });
       chrome.action.setTitle({
         tabId: tab.id,
-        title: 'Indisponible sur cette page : les pages internes de Chrome (chrome://, Web Store, PDF) sont protégées.'
+        title: chrome.i18n.getMessage('unavailable')
       });
       return;
     }
