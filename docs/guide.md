@@ -83,7 +83,7 @@ The bar has two modes.
 
 ## Export
 
-**Export HTML** offers two files, each a single `.html` with images embedded.
+**Export HTML** offers two files. Each is a single `.html`: images are stored inside it (base64), so there's no folder to send along.
 
 - **Review copy:** `report - 2026-12-23 14.32 - to review.html`. It keeps the changes and comments. Without Gomme it stays readable: a banner at the top, a number after each commented passage, the comments listed at the end, and a **Show changes** box, ticked by default. Pure CSS, no script.
 - **Clean copy** (⌘⇧S): `report - 2026-12-23 14.32 - to share.html`. No changes, no comments. Ready for email or chat.

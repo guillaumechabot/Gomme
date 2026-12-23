@@ -38,6 +38,8 @@ Comment mode locks the text for reviewers.
 - **Review copy:** changes and comments. Opens without Gomme.
 - **Clean copy:** nothing tracked. Ready to share.
 
+Images live inside the file. Nothing to zip, nothing to lose.
+
 <p align="center"><img src="docs/media/export.gif" width="640" alt="The Export HTML menu offers a review copy and a clean copy."></p>
 
 ## How a review goes.
