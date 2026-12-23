@@ -90,11 +90,24 @@ The bar has two modes.
 
 On a web page, both files are named after the page title. Their styles and images still load from the site.
 
-**Suggested flow:**
-1. One person holds the pen, in Edit mode.
-2. They export a Review copy and send it.
-3. Reviewers edit or comment, then export their own Review copy.
-4. Back with the author: show the changes, accept or restore, then export a Clean copy.
+### How a review goes
+
+```mermaid
+flowchart LR
+    A["📩 A sloppy report<br/>lands in your inbox"] --> B["✏️ One person<br/>holds the pen<br/>in Edit mode"]
+    B --> C["📤 Review copy<br/>one .html file"]
+    C --> D["💬 Reviewers edit<br/>or comment"]
+    D --> E["📥 Their Review copy<br/>comes back"]
+    E --> F["✅ Accept or restore<br/>each change"]
+    F --> G["✨ Clean copy<br/>ready to share"]
+    F -.->|another round?| C
+```
+
+1. **A sloppy report lands in your inbox.** Typos, a broken table, one very long paragraph. It happens to the best of us.
+2. **One person holds the pen.** In Edit mode, everything is fixable. Two pens on one file is how drama starts.
+3. **They export a Review copy and send it.** One file. No account, no server, no "can you give me access?".
+4. **Reviewers edit or comment, then export their own Review copy.** Strong opinions welcome. They are all tracked.
+5. **Back with the author:** show the changes, accept or restore, then export a Clean copy. Nobody needs to know what paragraph three used to say.
 
 ## Complex web pages
 
