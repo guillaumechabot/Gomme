@@ -95,4 +95,4 @@ Contributions are welcome.
 
 [Report a bug](https://github.com/guillaumechabot/Gomme/issues) · [Suggest a feature](https://github.com/guillaumechabot/Gomme/issues) · [Contribute](docs/guide.md#contribute) · [Write to me](mailto:guillaume@cha.bot)
 
-Made by Guillaume Chabot.
+[MIT license](LICENSE) · Guillaume Chabot

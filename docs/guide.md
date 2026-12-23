@@ -160,3 +160,5 @@ Contributions are welcome: bug reports, ideas, fixes.
 ## Credits
 
 Icons by [Remix Icon](https://remixicon.com).
+
+Gomme is released under the [MIT license](../LICENSE).
