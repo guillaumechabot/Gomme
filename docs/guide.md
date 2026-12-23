@@ -1,7 +1,5 @@
 # Gomme guide
 
-*Edit, compare, comment. Together, on any HTML.*
-
 Gomme is a Chrome extension. It lets you edit, comment on and compare HTML documents right in the page: local `.html` files and web pages.
 
 ## Installation

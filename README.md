@@ -2,9 +2,7 @@
   <img src="icons/256.png" width="112" alt="">
 </p>
 
-<h1 align="center">Gomme</h1>
-
-<p align="center"><b>Edit, compare, comment. Together, on any HTML.</b></p>
+<h1 align="center">Gomme: comment and edit HTML docs</h1>
 
 <p align="center">
   Built for passing HTML reports and prototypes around.<br>
