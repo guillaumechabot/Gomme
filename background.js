@@ -2,17 +2,15 @@
 // Fichiers locaux : le script est déjà chargé. Pages web : il est injecté à ce moment-là seulement
 // (permission activeTab : aucun accès aux sites tant qu'on ne clique pas).
 // Accès aux fichiers locaux : coupé par défaut pour une extension installée depuis le store.
-// Seul l'utilisateur peut l'activer ; au premier fichier local sans accès, on ouvre la présentation à l'étape qui l'y mène.
+// Seul l'utilisateur peut l'activer. Clic sur un fichier local sans accès : le panneau latéral montre où l'activer
+// (marque « lhe-need-access » dans storage.session, lue par sidepanel.js).
 const toggle = (tabId) => chrome.tabs.sendMessage(tabId, { type: 'lhe-toggle' });
 const fileAccess = () => chrome.extension.isAllowedFileSchemeAccess();
 // À l'installation : la page de démo en ligne (docs/demo du dépôt), une version à relire où l'on clique sur Gomme tout de suite.
 // La présentation (welcome.html) ne s'ouvre plus à l'installation.
 const DEMO_URL = 'https://guillaumechabot.github.io/Gomme/demo/';
-// Présentation : depuis les réglages et le panneau Revue (« Comment ça marche »), et directement sur l'étape
-// « accès aux fichiers » quand il manque.
-// tab : l'onglet d'où l'on vient. À la fin de la présentation, on y revient, édition active et panneau Revue ouvert.
-const welcome = (access, tab) => chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html'
-  + (tab ? `?tab=${tab.id}&win=${tab.windowId}` : '') + (access ? '#access' : '')) });
+// Présentation (welcome.html) : depuis les réglages et le panneau Revue (« Comment ça marche »).
+// Ouverte avec ?tab=, elle ramène à cet onglet à la fin, édition active et panneau Revue ouvert.
 // État de la revue par onglet, signalé par l'éditeur : { open: éléments ouverts, editing }.
 // Gardé en mémoire (lecture immédiate au clic, condition pour ouvrir le panneau latéral dans le même geste).
 // Le script d'arrière-plan s'arrête après 30 s d'inactivité et perd sa mémoire : l'état est aussi gardé dans
@@ -24,6 +22,11 @@ const maybeOpen = new Set(); // onglets où le panneau a été ouvert sans conna
 const pendingStart = new Map(); // onglets à activer dès que l'éditeur s'annonce (fin de présentation) → heure
 const saveState = () => { if (SESSION) SESSION.set({ 'lhe-review-state': Object.fromEntries(reviewState) }).catch(() => {}); };
 chrome.tabs.onRemoved.addListener((tabId) => { reviewState.delete(tabId); saveState(); });
+// Onglet rechargé ou quitté : la marque « accès aux fichiers manquant » ne vaut plus pour lui.
+chrome.tabs.onUpdated.addListener((tabId, info) => {
+  if (info.status !== 'loading' || !SESSION) return;
+  SESSION.get('lhe-need-access').then((o) => { if (o['lhe-need-access']?.tab === tabId) SESSION.remove('lhe-need-access'); }).catch(() => {});
+});
 
 // Panneau Revue : ouvert à l'activation, sauf si la personne l'a fermé elle-même la dernière fois.
 // sidepanel.js tient un port ouvert vers ce script : connexion = panneau ouvert, déconnexion = panneau fermé.
@@ -141,21 +144,26 @@ chrome.action.onClicked.addListener(async (tab) => {
   // État inconnu (service worker tout juste réveillé, mémoire pas encore relue) sur un fichier local : on ouvre
   // quand même, dans le geste ; si l'éditeur annonce ensuite qu'il n'y a rien à relire, on referme (voir plus bas).
   const unknown = !rs && tab.url?.startsWith('file:');
+  // Adresse masquée : Chrome cache celle d'un fichier local tant que l'accès aux fichiers est coupé (ou c'est une page
+  // de Chrome). On ouvre le panneau dans le geste ; il montrera où activer l'accès, ou sera refermé.
+  const blind = !tab.url;
   // Activation (l'édition n'est pas déjà en cours) : panneau ouvert si la personne le garde ouvert (défaut),
   // ou si le document a des éléments à relire.
   const turningOn = !(rs && rs.editing);
   const keepOpen = panelPref !== 'closed' && turningOn && editable(tab.url);
   if (unknown && !keepOpen) maybeOpen.add(tab.id);
-  const openIt = keepOpen || (rs && rs.open > 0 && !rs.editing) || unknown;
+  const openIt = keepOpen || (rs && rs.open > 0 && !rs.editing) || unknown || blind;
   if (openIt && !keepOpen && panelPref === 'closed') autoOpened.add(tab.windowId);
   if (openIt && chrome.sidePanel) chrome.sidePanel.open({ windowId: tab.windowId }).catch((e) => console.warn('[Gomme] panneau latéral refusé', e));
-  if (tab.url?.startsWith('file:') && !(await fileAccess())) {
-    // Pas d'accès : l'éditeur ne tourne pas, le panneau ouvert « au cas où » resterait vide. La présentation le rouvrira.
+  if ((blind || tab.url.startsWith('file:')) && !(await fileAccess())) {
+    // Pas d'accès : l'éditeur ne peut pas tourner. Le panneau, ouvert dans le geste, montre où l'activer.
     maybeOpen.delete(tab.id);
-    if (openIt) closeSide(tab.windowId);
-    welcome(true, tab);
+    if (SESSION) SESSION.set({ 'lhe-need-access': { tab: tab.id, at: Date.now() } }).catch(() => {});
+    if (!openIt && chrome.sidePanel) chrome.sidePanel.open({ windowId: tab.windowId }).catch(() => {});
     return;
   }
+  if (SESSION) SESSION.remove('lhe-need-access').catch(() => {});
+  if (blind && !keepOpen && !unknown) closeSide(tab.windowId); // page de Chrome : rien à relire, panneau refermé
   try {
     await toggle(tab.id);
   } catch {

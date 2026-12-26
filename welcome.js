@@ -36,6 +36,7 @@ const T = {
   fr: {
     tagline: 'Éditez, comparez, commentez. À plusieurs, sur n’importe quel HTML.', skip: 'Passer',
     manifest: 'Tout reste dans votre fichier : le texte, les commentaires et l’historique, sans compte ni serveur. Éditez librement, comparez les changements à la demande, et partagez un seul fichier HTML, lisible même sans Gomme.', next: 'Suivant', prev: 'Étape précédente', start: 'Commencer', replay: 'rejouer', step: 'Étape {n}',
+    ghLink: 'Code ouvert sur GitHub',
     k: ['sélectionner', 'intervenir', 'relire et partager', 'enregistrer', 'aller plus loin', 'régler', 'commencer', 'autoriser'],
     s: [
       'Sélectionnez du texte pour le mettre en forme, le commenter ou demander à l’IA.',
@@ -69,6 +70,7 @@ const T = {
   en: {
     tagline: 'Edit, compare, comment. Together, on any HTML.', skip: 'Skip',
     manifest: 'Everything stays inside your file: text, comments, and history, with no account or server. Edit freely, compare changes on demand, and share a single HTML file that works even without Gomme.', next: 'Next', prev: 'Previous step', start: 'Get started', replay: 'replay', step: 'Step {n}',
+    ghLink: 'Open source on GitHub',
     k: ['select', 'take part', 'review and share', 'save', 'go further', 'customize', 'get started', 'allow'],
     s: [
       'Select text to format it, comment on it or ask AI.',
@@ -517,6 +519,7 @@ function build() {
   document.title = lang === 'en' ? 'Welcome to Gomme' : 'Bienvenue dans Gomme';
   $('skip').textContent = tr('skip');
   $('manifest').textContent = tr('manifest');
+  $('ghLink').textContent = tr('ghLink');
   $('tagline').textContent = tr('tagline');
   $('prev').innerHTML = ic('left'); $('prev').setAttribute('aria-label', tr('prev'));
   $('dots').innerHTML = SCENES.map((_, j) => `<button type="button" aria-label="${esc(tr('step').replace('{n}', j + 1))}"></button>`).join('');

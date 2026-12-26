@@ -35,8 +35,6 @@ globalThis.LHE_EN = {
   'Depuis la version d’origine · {when}': 'Since the original version · {when}',
   'Depuis votre version · {when}': 'Since your version · {when}',
   'Depuis la version de {name} · {when}': 'Since {name}’s version · {when}',
-  'Masquer les changements': 'Hide changes',
-  'Voir les changements': 'Show changes',
   'Relu avec Gomme, l’extension Chrome pour commenter et éditer du HTML.': 'Reviewed with Gomme, the Chrome extension to comment and edit HTML.',
   'Installer Gomme': 'Get Gomme',
   'Comparer avec': 'Compare with',

@@ -9,10 +9,18 @@ const T = {
   fr: {
     noneH: 'Aucun document en cours', none: 'Ouvrez un fichier .html local, puis activez l’édition',
     idleH: 'Édition inactive', idle: 'Activez l’édition de ce document pour afficher sa revue',
+    accH: 'Autoriser l’accès aux fichiers locaux',
+    acc: 'Pour éditer les fichiers .html de votre ordinateur, activez « Autoriser l’accès aux URL de fichier » sur la page de Gomme dans Chrome. Chrome ne laisse pas une extension le faire elle-même.',
+    accIncog: 'Autoriser en mode navigation privée', accFiles: 'Autoriser l’accès aux URL de fichier', accHere: 'Activez ici',
+    accOpen: 'Ouvrir la page de Gomme dans Chrome', accThen: 'Puis rechargez le fichier et cliquez à nouveau sur Gomme.',
   },
   en: {
     noneH: 'No document', none: 'Open a local .html file, then turn on editing',
     idleH: 'Editing is off', idle: 'Turn on editing for this document to see its review',
+    accH: 'Allow access to local files',
+    acc: 'To edit .html files on your computer, turn on “Allow access to file URLs” on Gomme’s page in Chrome. Chrome doesn’t let an extension do this itself.',
+    accIncog: 'Allow in Incognito', accFiles: 'Allow access to file URLs', accHere: 'Turn on here',
+    accOpen: 'Open Gomme’s page in Chrome', accThen: 'Then reload the file and click Gomme again.',
   },
 };
 let KEY = globalThis.LHE_SETTINGS.ACTION_KEY_DEFAULT; // remplacé par le raccourci réel dès qu'on le connaît
@@ -23,6 +31,30 @@ function showIdle(kind) {
   const tr = T[lang];
   document.body.classList.toggle('dark', isDark());
   root.innerHTML = `<div class="idle"><h2>${tr[kind + 'H']}</h2>${tr[kind]}${KEY ? ` <kbd>(${KEY})</kbd>` : ''}.</div>`;
+}
+// Fichier local sans accès (clic sur l'icône, marque posée par background.js) : où activer l'accès, avec l'illustration
+// du réglage de Chrome reprise des réglages de Gomme. Seule la personne peut l'activer ; Chrome recharge alors l'extension.
+function showAccess() {
+  const tr = T[lang];
+  document.body.classList.toggle('dark', isDark());
+  root.innerHTML = `<div class="access"><h2>${tr.accH}</h2><p>${tr.acc}</p>
+    <div class="shot" aria-hidden="true">
+      <div class="crow dim"><span>${tr.accIncog}</span><i class="tg"></i></div>
+      <div class="crow hit"><span>${tr.accFiles}</span><i class="tg"></i></div>
+      <svg class="arrow" viewBox="0 0 60 44"><path d="M4 40C26 40 44 32 50 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M43 13 50 6 55 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="here">${tr.accHere}</span>
+    </div>
+    <button type="button" class="btn" id="accOpen">${tr.accOpen}</button>
+    <p class="then">${tr.accThen}</p></div>`;
+  document.getElementById('accOpen').addEventListener('click', () => chrome.tabs.create({ url: `chrome://extensions/?id=${chrome.runtime.id}` }));
+}
+// Vrai si l'onglet porte la marque et que l'accès manque toujours.
+async function needsAccess(tabId) {
+  try {
+    const o = await chrome.storage.session.get('lhe-need-access');
+    if (o['lhe-need-access']?.tab !== tabId) return false;
+    return !(await chrome.extension.isAllowedFileSchemeAccess());
+  } catch { return false; }
 }
 
 // --- rendu envoyé par l'éditeur --------------------------------------------------------------
@@ -104,6 +136,7 @@ async function attach() {
   if (port) { const p = port; port = null; try { p.disconnect(); } catch { /* déjà fermé */ } }
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab || tab.id == null) { showIdle('none'); return; }
+  if (await needsAccess(tab.id)) { showAccess(); return; }
   let p;
   try { p = chrome.tabs.connect(tab.id, { name: 'lhe-panel' }); } catch { showIdle('none'); return; }
   port = p;
@@ -121,6 +154,8 @@ async function attach() {
 }
 
 chrome.tabs.onActivated.addListener(() => attach());
+// Marque posée juste après l'ouverture du panneau (clic sur un fichier local sans accès) : on l'affiche dès qu'elle arrive.
+chrome.storage.onChanged.addListener((ch, area) => { if (area === 'session' && 'lhe-need-access' in ch) attach(); });
 // Port vers le script d'arrière-plan : il sait ainsi que le panneau est ouvert, puis fermé (préférence retenue).
 // Le script d'arrière-plan s'endort après 30 s : on se reconnecte, sans compter une nouvelle ouverture.
 function life(again) {

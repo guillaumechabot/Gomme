@@ -181,4 +181,4 @@ Gomme ne transmet rien à son éditeur ni à un tiers : pas de serveur, pas de m
 2. Dans le tableau de bord : envoyer l'archive, remplir la fiche, l'onglet confidentialité et les images.
 3. Choisir la visibilité : « Non répertoriée » pour l'équipe (installation par lien seulement), ou « Publique ». « Privée » ne fonctionne que pour un domaine Google Workspace.
 4. Soumettre. La revue prend en général quelques jours ; l'accès aux fichiers locaux peut demander une revue plus poussée.
-5. Après publication : chaque utilisateur active une fois « Autoriser l'accès aux URL de fichier » (Gomme l'y guide au premier fichier local ouvert).
+5. Après publication : chaque utilisateur active une fois « Autoriser l'accès aux URL de fichier » (au premier clic sur un fichier local, le panneau de Gomme montre où).

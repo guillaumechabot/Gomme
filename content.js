@@ -401,9 +401,16 @@ button.cur{background:#f4f4f5;color:#18181b}
 .rv-top{flex-wrap:wrap;align-items:center;row-gap:2px;padding-top:7px;padding-bottom:7px}
 .rv-top .grow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rv-top .since{flex-basis:100%;color:#a1a1aa}
-.rv-sub button.dtog{flex:none;height:26px;padding:0 9px;gap:5px;border-radius:6px;color:#3f3f46;box-shadow:inset 0 0 0 1px #e4e4e7}
-.rv-sub button.dtog svg{width:14px;height:14px}
-.rv-sub button.dtog[aria-pressed="true"]{color:#243F57;background:#EBF1F6;box-shadow:inset 0 0 0 1px #5E83A3;font-weight:500}
+/* « Afficher les changements » : interrupteur (role=switch), le même que dans la barre de la version à relire.
+   La position du curseur dit l'état sans la couleur ; terracotta #B4533D quand il est allumé. */
+.rv-sub button.dtog{flex:none;height:26px;padding:0 4px;gap:8px;border-radius:6px;color:#3f3f46;background:none;box-shadow:none;font-weight:500}
+.rv-sub button.dtog .sw{position:relative;flex:none;width:28px;height:16px;border-radius:4px;background:#8C8780;transition:background-color .15s ease-out}
+.rv-sub button.dtog .sw::before{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:2px;background:#fff;transition:transform .15s ease-out}
+.rv-sub button.dtog[aria-checked="true"] .sw{background:#B4533D}
+.rv-sub button.dtog[aria-checked="true"] .sw::before{transform:translateX(12px)}
+.rv-sub button.dtog:focus-visible{outline:2px solid #B4533D;outline-offset:2px}
+@media (hover:hover){.rv-sub button.dtog:hover{color:#18181b;background:none}}
+@media (prefers-reduced-motion:reduce){.rv-sub button.dtog .sw,.rv-sub button.dtog .sw::before{transition:none}}
 .rv-sub button{height:24px;font-size:11.5px}
 .rv-list{flex:1;overflow:auto;padding:8px}
 .rv-f{display:flex;gap:4px;padding:6px 8px;border-top:1px solid #f4f4f5}
@@ -530,8 +537,7 @@ button.cur{background:#f4f4f5;color:#18181b}
     ['.diff ins', 'background:#243F57;color:#DCE6F0;border-bottom-color:#5E83A3'],
     ['.meta .kind:first-child, .card.legacy .txt', 'color:#d4d4d8'],
     ['.rv-sub button[aria-pressed="true"]', 'background:#27272a;color:#fafafa'],
-    ['.rv-sub button.dtog', 'color:#d4d4d8;box-shadow:inset 0 0 0 1px #3f3f46'],
-    ['.rv-sub button.dtog[aria-pressed="true"]', 'color:#DCE6F0;background:#243F57;box-shadow:inset 0 0 0 1px #5E83A3'],
+    ['.rv-sub button.dtog', 'color:#d4d4d8;background:none;box-shadow:none'],
     ['.acts .ok', 'color:#fafafa'],
     ['.rv-top .since', 'color:#71717a'],
     ['.lock', 'color:#fbbf24'],
@@ -3726,7 +3732,7 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
       // Contexte et affichage ensemble : compteurs et version de référence à gauche, l'interrupteur nommé à droite.
       const base = refSnap();
       const show = nD || st.diffOn
-        ? `<button class="dtog" data-a="diff" aria-pressed="${st.diffOn}" title="${st.diffOn ? t('Masquer les changements') : t('Voir les changements')}">${I.eye}${t('Afficher les changements')}</button>` : '';
+        ? `<button class="dtog" data-a="diff" role="switch" aria-checked="${st.diffOn}"><span class="sw" aria-hidden="true"></span>${t('Afficher les changements')}</button>` : '';
       const since = !base ? '' : selfReview() ? t('Inclus dans cet export · {when}', { when: when(lastSnap().t) }) : refLabel(base);
       h += `<div class="rv-sub rv-top"><span class="grow">${dTxt} · ${cTxt}</span>${show}${since ? `<span class="since">${esc(since)}</span>` : ''}</div>`;
       if (nR) h += `<div class="rv-sub"><span class="grow"></span><button data-a="filter">${rv.filter === 'all' ? t('Masquer les résolus ({n})', { n: nR }) : t('Voir les résolus ({n})', { n: nR })}</button></div>`;
