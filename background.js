@@ -5,7 +5,9 @@
 // Seul l'utilisateur peut l'activer ; on ouvre la page d'accueil qui l'y mène.
 const toggle = (tabId) => chrome.tabs.sendMessage(tabId, { type: 'lhe-toggle' });
 const fileAccess = () => chrome.extension.isAllowedFileSchemeAccess();
-// Présentation : à l'installation (toujours), et directement sur l'étape « accès aux fichiers » quand il manque.
+// À l'installation : la page de démo en ligne, une version à relire où l'on clique sur Gomme tout de suite.
+const DEMO_URL = 'https://guillaumechabot.github.io/Gomme/demo/';
+// Présentation : depuis les réglages, et directement sur l'étape « accès aux fichiers » quand il manque.
 // tab : l'onglet d'où l'on vient. À la fin de la présentation, on y revient, édition active et panneau Revue ouvert.
 const welcome = (access, tab) => chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html'
   + (tab ? `?tab=${tab.id}&win=${tab.windowId}` : '') + (access ? '#access' : '')) });
@@ -61,7 +63,7 @@ chrome.runtime.onInstalled.addListener(async ({ reason }) => {
     chrome.contextMenus.create({ id: 'lhe-review', title: chrome.i18n.getMessage('menuReview'), contexts: ['action'] });
     chrome.contextMenus.create({ id: 'lhe-settings', title: chrome.i18n.getMessage('menuSettings'), contexts: ['action'] });
   });
-  if (reason === 'install') welcome();
+  if (reason === 'install') chrome.tabs.create({ url: DEMO_URL });
 });
 
 chrome.contextMenus.onClicked.addListener((info, tab) => {
