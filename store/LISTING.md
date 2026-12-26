@@ -6,7 +6,7 @@ Textes à copier dans le tableau de bord développeur du Chrome Web Store.
 
 | Champ | Valeur |
 |---|---|
-| Nom | EN : Gomme: comment and edit HTML docs · FR : Gomme : commenter et éditer des docs HTML (vient de `extName` dans `_locales`) |
+| Nom | Gomme: comment and edit HTML docs (vient de `extName` dans `_locales`, identique en FR et EN) |
 | Catégorie | Outils (Tools) |
 | Langue par défaut | Français (une version anglaise de la fiche est prévue plus bas) |
 | Archive | `store/dist/gomme-<version>.zip`, construite par `store/build.sh` |
@@ -42,8 +42,8 @@ QUAND L'UTILISER
 
 COMMENT ÇA MARCHE
 - Générer : un agent crée ou met à jour un fichier .html local. Si le fichier est ouvert dans Gomme, celui-ci repère les modifications faites sur le disque avant d'écraser quoi que ce soit.
-- Modifier et annoter : ouvrez le fichier dans Chrome et cliquez sur Gomme (⌘⇧E / Ctrl+Maj+E). Modifiez le texte librement, sans mode « suivi des modifications » qui encombre la page. Ajoutez des images ou des grilles légendées (redimensionnées en WebP de 1600 px), ajustez les tableaux, ou passez en mode Commenter pour poser une question sur un passage précis. Le texte sélectionné peut être envoyé à l'assistant d'IA de votre choix, avec vos propres consignes.
-- Comparer à la demande : le document reste propre pendant que vous travaillez. Activez Comparer pour voir les changements mot à mot depuis une version précédente. Jusqu'à 10 versions sont gardées sous forme de texte léger ; les images ne sont suivies que par une courte empreinte, sans être dupliquées.
+- Modifier et annoter : ouvrez le fichier dans Chrome et cliquez sur Gomme (⌥⇧G / Alt+Maj+G). Modifiez le texte librement, sans mode « suivi des modifications » qui encombre la page. Ajoutez des images ou des grilles légendées (redimensionnées en WebP de 1600 px), ajustez les tableaux, ou passez en mode Commenter pour poser une question sur un passage précis. Le texte sélectionné peut être envoyé à l'assistant d'IA de votre choix, avec vos propres consignes.
+- Comparer à la demande : le document reste propre pendant que vous travaillez. Activez Afficher les changements pour les voir mot à mot depuis une version précédente. Jusqu'à 10 versions sont gardées sous forme de texte léger ; les images ne sont suivies que par une courte empreinte, sans être dupliquées.
 - Rendre ou partager : commentaires et versions sont rangés dans un bloc structuré du fichier HTML. Un agent peut donc lire le fichier, traiter les commentaires ouverts ou appliquer les changements validés. Ou bien exportez un fichier à relire (un seul .html autonome, avec un bandeau et une case pour afficher les changements, lisible sans Gomme), ou un fichier à diffuser (⌘⇧S), sans aucune donnée de revue.
 
 CE QUE VOUS Y GAGNEZ
@@ -78,8 +78,8 @@ WHEN TO USE IT
 
 HOW IT WORKS
 - Generate: an agent creates or updates a local .html file. If the file is open in Gomme, it detects changes made on disk before overwriting anything.
-- Edit and annotate: open the file in Chrome and click Gomme (⌘⇧E / Ctrl+Shift+E). Edit text freely, with no track-changes mode cluttering the page. Add images or captioned grids (resized to 1600 px WebP), adjust tables, or switch to Comment mode to attach questions to specific passages. Selected text can be sent to the AI assistant of your choice, with your own saved prompts.
-- Compare on demand: the document stays clean while you work. Turn on Compare to see word-level changes against a previous version. Up to 10 versions are kept as light text snapshots; images are tracked by short fingerprints, not duplicated.
+- Edit and annotate: open the file in Chrome and click Gomme (⌥⇧G / Alt+Shift+G). Edit text freely, with no track-changes mode cluttering the page. Add images or captioned grids (resized to 1600 px WebP), adjust tables, or switch to Comment mode to attach questions to specific passages. Selected text can be sent to the AI assistant of your choice, with your own saved prompts.
+- Compare on demand: the document stays clean while you work. Turn on Show changes to see word-level changes against a previous version. Up to 10 versions are kept as light text snapshots; images are tracked by short fingerprints, not duplicated.
 - Hand back or share: comments and versions live in a structured block inside the HTML, so an agent can read the file and resolve open comments or apply accepted changes. Or export a file to review (one self-contained .html with a banner and a changes checkbox that works without Gomme), or a clean file to share (⌘⇧S), without any review data.
 
 WHAT YOU GET
@@ -158,7 +158,7 @@ Gomme ne transmet rien à son éditeur ni à un tiers : pas de serveur, pas de m
 - **Mot de passe** : laisser vide.
 - **Instructions supplémentaires** (500 caractères maximum ; texte en anglais pour l'équipe d'examen, 418 caractères) :
 
-> No account needed. Open any web page, click the Gomme icon (or Ctrl+Shift+E): a bar appears at the bottom right. Click in the text and type to edit. Select words for the selection bar. Switch to Comment to add comments (side panel). Click Compare in the side panel to see changes. Export HTML downloads a single file. For local .html files, turn on "Allow access to file URLs" in chrome://extensions > Gomme > Details.
+> No account needed. Open any web page, click the Gomme icon (or Alt+Shift+G): a bar appears at the bottom right. Click in the text and type to edit. Select words for the selection bar. Switch to Comment to add comments (side panel). Click Show changes in the side panel. Export HTML downloads a single file. For local .html files, turn on "Allow access to file URLs" in chrome://extensions > Gomme > Details.
 
 ## Avant d'envoyer
 

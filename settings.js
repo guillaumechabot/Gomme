@@ -232,5 +232,11 @@
     },
   };
 
-  globalThis.LHE_SETTINGS = { ENGINES, AI, PROMPTS, ACTIONS, DEFAULTS, ZOOM, normalize, searchURL, promptsOf, aiRequest, PSEUDOS, pseudoFor, store, SHORTCUTS, shortcutKeys, KEY: 'lhe-settings' };
+  // Raccourci qui active Gomme, tel que Chrome l'a vraiment attribué ('' si aucun : conflit, ou retiré par la personne).
+  // chrome.commands n'existe que dans les pages de l'extension ; ailleurs, null.
+  const ACTION_KEY_DEFAULT = /Mac/.test((globalThis.navigator && navigator.platform) || '') ? '⌥⇧G' : 'Alt+Shift+G';
+  const actionKey = async () => {
+    try { const all = await chrome.commands.getAll(); const a = all.find((c) => c.name === '_execute_action'); return a ? a.shortcut || '' : null; } catch { return null; }
+  };
+  globalThis.LHE_SETTINGS = { ACTION_KEY_DEFAULT, actionKey, ENGINES, AI, PROMPTS, ACTIONS, DEFAULTS, ZOOM, normalize, searchURL, promptsOf, aiRequest, PSEUDOS, pseudoFor, store, SHORTCUTS, shortcutKeys, KEY: 'lhe-settings' };
 })();

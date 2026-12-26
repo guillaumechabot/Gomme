@@ -1,4 +1,4 @@
-// Clic sur l'icône (ou ⌘⇧E) : bascule l'édition dans l'onglet courant.
+// Clic sur l'icône (ou ⌥⇧G) : bascule l'édition dans l'onglet courant.
 // Fichiers locaux : le script est déjà chargé. Pages web : il est injecté à ce moment-là seulement
 // (permission activeTab : aucun accès aux sites tant qu'on ne clique pas).
 // Accès aux fichiers locaux : coupé par défaut pour une extension installée depuis le store.

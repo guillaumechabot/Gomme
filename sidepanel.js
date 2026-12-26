@@ -15,13 +15,14 @@ const T = {
     idleH: 'Editing is off', idle: 'Turn on editing for this document to see its review',
   },
 };
-const KEY = /Mac/.test(navigator.platform) ? '⌘⇧E' : 'Ctrl+Shift+E';
+let KEY = globalThis.LHE_SETTINGS.ACTION_KEY_DEFAULT; // remplacé par le raccourci réel dès qu'on le connaît
+globalThis.LHE_SETTINGS.actionKey().then((k) => { if (k !== null) KEY = k; });
 
 const isDark = () => theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
 function showIdle(kind) {
   const tr = T[lang];
   document.body.classList.toggle('dark', isDark());
-  root.innerHTML = `<div class="idle"><h2>${tr[kind + 'H']}</h2>${tr[kind]} <kbd>(${KEY})</kbd>.</div>`;
+  root.innerHTML = `<div class="idle"><h2>${tr[kind + 'H']}</h2>${tr[kind]}${KEY ? ` <kbd>(${KEY})</kbd>` : ''}.</div>`;
 }
 
 // --- rendu envoyé par l'éditeur --------------------------------------------------------------

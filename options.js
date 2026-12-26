@@ -15,7 +15,7 @@ const T = {
     moreEmpty: 'Glissez des actions ici',
     tour: 'Revoir la présentation', reset: 'Rétablir les réglages par défaut', saved: 'Enregistré', resetDone: 'Réglages par défaut rétablis',
     autosave: 'Enregistrement automatique', savedAt: 'Enregistré à {time}',
-    shortcutsH: 'Raccourcis', chromeKeyHint: 'Le raccourci qui active Gomme ({key}) se change dans Chrome :', chromeKeys: 'raccourcis des extensions',
+    noKey: 'aucun pour l’instant', shortcutsH: 'Raccourcis', chromeKeyHint: 'Le raccourci qui active Gomme ({key}) se change dans Chrome :', chromeKeys: 'raccourcis des extensions',
     langNote: 'Langue appliquée au prochain chargement des pages ouvertes.',
     engine: 'Moteur', url: 'Adresse', urlHint: 'Utilisez *** à la place du texte recherché.',
     assistant: 'Assistant', prompts: 'Consignes', promptsHint: 'Une consigne par ligne. La consigne puis le texte sélectionné sont envoyés à l’assistant, dans un nouvel onglet.',
@@ -35,7 +35,7 @@ const T = {
     moreEmpty: 'Drag actions here',
     tour: 'Replay the tour', reset: 'Restore default settings', saved: 'Saved', resetDone: 'Default settings restored',
     autosave: 'Saved automatically', savedAt: 'Saved at {time}',
-    shortcutsH: 'Shortcuts', chromeKeyHint: 'The shortcut that turns Gomme on ({key}) is changed in Chrome:', chromeKeys: 'extension shortcuts',
+    noKey: 'none yet', shortcutsH: 'Shortcuts', chromeKeyHint: 'The shortcut that turns Gomme on ({key}) is changed in Chrome:', chromeKeys: 'extension shortcuts',
     langNote: 'Language applies the next time open pages are loaded.',
     engine: 'Engine', url: 'URL', urlHint: 'Use *** in place of the search text.',
     assistant: 'Assistant', prompts: 'Prompts', promptsHint: 'One prompt per line. The prompt, then the selected text, are sent to the assistant in a new tab.',
@@ -92,7 +92,7 @@ function renderShortcuts() {
   $('shortcuts').innerHTML = SHORTCUTS.map((sec) => `<div class="f"><span class="l">${esc(sec[S.lang])}</span><div class="c">`
     + sec.items.map((it) => `<div class="k"><span>${esc(it[S.lang])}</span><kbd>${esc(shortcutKeys(it.keys, S.lang))}</kbd></div>`).join('')
     + '</div></div>').join('');
-  $('chromeKeyHint').textContent = t('chromeKeyHint').replace('{key}', shortcutKeys('{mod}{shift}E', S.lang));
+  $('chromeKeyHint').textContent = t('chromeKeyHint').replace('{key}', actionKeyNow || (actionKeyNow === '' ? t('noKey') : globalThis.LHE_SETTINGS.ACTION_KEY_DEFAULT));
 }
 
 function renderStatic() {
@@ -167,6 +167,11 @@ function aiCfg() {
 }
 
 const renderAll = () => { renderStatic(); renderShortcuts(); renderPreview(); renderActions(); if (!$('status').textContent || !statusTimer) restStatus(); };
+// Raccourci réel (Chrome peut ne pas l'avoir attribué s'il est déjà pris) : relu à l'ouverture et au retour sur l'onglet.
+var actionKeyNow = null; // var : lu par renderStatic, qui peut tourner avant cette ligne
+const readActionKey = () => globalThis.LHE_SETTINGS.actionKey().then((k) => { actionKeyNow = k; renderStatic(); });
+readActionKey();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) readActionKey(); });
 $('chromeKeys').addEventListener('click', () => chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }));
 // Arrivée ciblée (⌘/ dans l'éditeur → section Raccourcis) : la cible passe par storage.session.
 // Onglets : Général, Barre de sélection, Auteur, Raccourcis. Le dernier ouvert est retenu pour la session.

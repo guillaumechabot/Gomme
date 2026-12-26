@@ -28,7 +28,7 @@ const ICONS = {
 const $ = (id) => document.getElementById(id);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isMac = /Mac/.test(navigator.platform);
-const KEY = isMac ? '⌘⇧E' : 'Ctrl+Shift+E';
+let KEY = globalThis.LHE_SETTINGS ? globalThis.LHE_SETTINGS.ACTION_KEY_DEFAULT : (isMac ? '⌥⇧G' : 'Alt+Shift+G');
 const SAVE = isMac ? '⌘S' : 'Ctrl+S';
 const ic = (n, extra = '') => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"${extra}>${ICONS[n]}</svg>`;
 
@@ -44,7 +44,7 @@ const T = {
       'Sur vos fichiers, tout est enregistré automatiquement.',
       'Ajoutez une image en commençant une nouvelle ligne et en cliquant sur +.',
       'Dans les réglages : votre nom, et les actions de votre barre de sélection.',
-      `Sur un fichier HTML ou sur n’importe quelle page web, cliquez sur la gomme (${KEY}).`,
+      `Sur un fichier HTML ou sur n’importe quelle page web, cliquez sur la gomme{key}.`,
       'Dernière étape : autorisez l’accès aux fichiers.',
     ],
     demo1: ['Le prix total arrive ', 'trop tard dans le parcours', '.'],
@@ -77,7 +77,7 @@ const T = {
       'On your files, everything is saved automatically.',
       'Add an image by starting a new line and clicking +.',
       'In the settings: your name, and the actions in your selection bar.',
-      `On an HTML file or any web page, click the eraser (${KEY}).`,
+      `On an HTML file or any web page, click the eraser{key}.`,
       'Last step: allow access to files.',
     ],
     demo1: ['The total price shows up ', 'too late in the journey', '.'],
@@ -397,7 +397,7 @@ const SCENES = [
         <div class="body"><i style="width:55%;height:11px;background:#e4e4e7"></i><i></i><i style="width:90%"></i><i style="width:80%"></i><i style="width:65%"></i></div>
         <div class="mb t"><div class="bar"><span class="st">${BRAND}<span class="dot"></span></span><div class="modes"><span class="th" style="width:58px"></span><span class="cur">${esc(tr('modes')[0])}</span><span>${esc(tr('modes')[1])}</span></div></div></div></div>`;
       return win('w1', 'file:///…/rapport.html') + win('w2', 'https://exemple.fr/article')
-        + `<div class="lab t" style="left:16px">${esc(tr('w1'))}</div><div class="lab t" style="right:16px">${esc(tr('w2'))}</div><span class="key t">${KEY}</span>${CURSOR}`;
+        + `<div class="lab t" style="left:16px">${esc(tr('w1'))}</div><div class="lab t" style="right:16px">${esc(tr('w2'))}</div>${KEY ? `<span class="key t">${KEY}</span>` : ''}${CURSOR}`;
     },
     steps: [
       [0, () => mv(q('.w1 .ext'), 0.5, 0.5, { dx: -120, dy: 140 })],
@@ -492,7 +492,7 @@ function render(i, dir = 1) {
   const prev = cur; cur = Math.max(0, Math.min(N - 1, i));
   $('num').textContent = String(cur + 1);
   $('kicker').textContent = tr('k')[cur];
-  $('say').textContent = tr('s')[cur];
+  $('say').textContent = tr('s')[cur].replace('{key}', KEY ? ` (${KEY})` : '');
   [...$('dots').children].forEach((d, j) => { if (j === cur) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current'); });
   $('prev').disabled = cur === 0;
   const last = cur === N - 1;
@@ -548,6 +548,8 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) chec
 addEventListener('focus', checkAccess);
 
 const start = () => {
+  // Raccourci réel attribué par Chrome (vide s'il est déjà pris ailleurs) ; la scène et la phrase le reprennent.
+  if (globalThis.LHE_SETTINGS && LHE_SETTINGS.actionKey) LHE_SETTINGS.actionKey().then((k) => { if (k !== null && k !== KEY) { KEY = k; render(cur, 0); } });
   build();
   // #access : dernière étape (autoriser l'accès) ; #review : la Revue (depuis le panneau Revue vide).
   cur = location.hash === '#access' ? N - 1 : location.hash === '#review' ? 2 : 0;

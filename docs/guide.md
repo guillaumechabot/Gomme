@@ -12,12 +12,12 @@ Gomme needs Chrome 116 or later.
 
 ## Turn editing on
 
-Click the Gomme icon, or press ⌘⇧E (Ctrl+Shift+E on Windows).
+Click the Gomme icon, or press ⌥⇧G (Alt+Shift+G on Windows).
 
-- A bar appears at the bottom right, and a thin line at the top of the page shows that editing is on.
+- A bar appears at the bottom right.
 - The **Review panel** opens in Chrome's side panel. If you close it, Gomme remembers and keeps it closed next time. It still opens when the document has changes or comments to review.
 - Opening the Review panel also turns editing on.
-- To stop, click the icon again or press ⌘⇧E. The Review panel closes.
+- To stop, click the icon again or press ⌥⇧G. The Review panel closes.
 
 You can change the shortcut in Chrome's extension shortcuts.
 
@@ -71,7 +71,7 @@ The bar has two modes.
 **Versions.** Gomme keeps the text of the document at each Review copy export, under your name. The first time you edit a document, its current state becomes the original version. Only text is kept, plus a short fingerprint for images. A file keeps its last 10 versions.
 
 **Changes.** When you turn editing on and the document has changes, they show in the page: removed words struck through, added words highlighted.
-- The page is read-only while changes are shown. Click in the text to go back to editing. **Compare**, in the Review panel, shows them again. Esc hides them.
+- The page is read-only while changes are shown. Click in the text to go back to editing. **Show changes**, in the Review panel, shows them again. Esc hides them.
 - By default, changes are compared to your own last version: you see what others changed since you sent it. You can switch to the file's last version.
 - In the Review panel: **Accept** a change, **Restore** the earlier text, or **Accept all**.
 
@@ -125,7 +125,7 @@ Settings, your name and your ID follow your Chrome account.
 
 | Keys | Action |
 |---|---|
-| ⌘⇧E | Turn editing on or off |
+| ⌥⇧G | Turn editing on or off |
 | ⌘S | Save now (otherwise automatic) |
 | ⌘⇧S | Export the clean copy |
 | ⌘Z · ⌘⇧Z | Undo · redo |

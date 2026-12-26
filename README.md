@@ -68,7 +68,7 @@ Gomme reads a web page only after you click it. Ask AI sends your selection to t
 
 1. Install Gomme from the [Chrome Web Store](https://chromewebstore.google.com/detail/dimkomcopbncfjlaheipedcbpejgfmek).
 2. For local files, turn on **Allow access to file URLs**.
-3. Click the Gomme icon, or press ⌘⇧E.
+3. Click the Gomme icon, or press ⌥⇧G.
 
 <p align="center"><img src="docs/media/file-access.gif" width="640" alt="Turning on Allow access to file URLs in Chrome's settings for Gomme."></p>
 

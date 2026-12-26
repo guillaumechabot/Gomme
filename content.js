@@ -173,7 +173,7 @@ span.lhe-c[data-lhe-done]{background:none;box-shadow:none}`;
 .lhe-d-del+.lhe-d-ins{margin-left:3px}
 .lhe-d-del{color:#7A2E1D;background:#F9ECE9;text-decoration:line-through;text-decoration-color:#C0563E}
 .lhe-d-ins{color:inherit;background:#EBF1F6;text-decoration:none;border-bottom:1.5px solid #5E83A3}
-[data-lhe-d="add"]{background:#EBF1F6;box-shadow:-3px 0 0 #5E83A3}
+[data-lhe-d="add"]{background:#EBF1F6;box-shadow:-3px 0 0 #5E83A3}:is(img,figure)[data-lhe-d="add"]{background:none;box-shadow:none;outline:2px solid #5E83A3;outline-offset:3px}
 [data-lhe-d="img"]{outline:2px solid #5E83A3;outline-offset:3px}
 .lhe-d-ghost{display:block;color:#7A2E1D;background:#F9ECE9;box-shadow:-3px 0 0 #C0563E;padding:4px 8px;margin:8px 0;text-decoration:line-through;text-decoration-color:#C0563E}
 [data-lhe-dk]{cursor:pointer}`;
@@ -258,9 +258,6 @@ span.lhe-c[data-lhe-done]{background:none;box-shadow:none}`;
   box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.07)}
 .bar,.ctx{position:fixed;z-index:2147483647;display:none;align-items:center;gap:2px;padding:4px;font-size:12.5px;user-select:none}
 .bar{right:16px;bottom:16px}
-/* Signal d'édition sur la page : un filet en haut de la fenêtre, tant que l'édition est active. */
-.edge{position:fixed;left:0;right:0;top:0;height:3px;background:#426482;z-index:2147483647;pointer-events:none;display:none}
-.edge.lit{display:block}
 .on{display:flex !important}
 [hidden]{display:none !important}
 button{appearance:none;border:0;background:transparent;color:#52525b;height:28px;min-width:28px;padding:0 8px;border-radius:6px;
@@ -381,7 +378,7 @@ button.cur{background:#f4f4f5;color:#18181b}
 .lock{color:#b45309}
 /* Compteur de la revue : toujours affiché (0 par défaut), orange dès qu'il y a quelque chose à traiter. */
 .count{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:18px;height:18px;padding:0 5px;border-radius:4px;background:#e4e4e7;color:#52525b;font-size:11px;line-height:1;font-weight:700;letter-spacing:0}
-.count.on{background:#f0602f;color:#fff}
+.count.on{background:#B4533D;color:#fff}
 .bar .rvb{gap:7px;padding:0 6px;color:#18181b}
 /* Exporter : l'action principale, seul bouton en relief. La bordure transparente garde un contour en mode contraste forcé. */
 .bar button.xbtn{height:28px;padding:0 12px;margin-left:4px;background:#fff;color:#18181b;font-weight:500;border:1px solid transparent;
@@ -464,7 +461,6 @@ button.cur{background:#f4f4f5;color:#18181b}
 <button class="cplus" id="cplus" data-act="cplus"></button>
 <div class="eplus" id="eplus"><button class="ep-toggle" data-ep="toggle"></button><div class="ep-items"><button data-ep="image"></button></div></div>
 <div class="ctx panel" id="ctx"></div>
-<div class="edge" id="edge"></div>
 <div class="toast" id="toast"></div>
 <div class="pop" id="pop"></div>
 <div class="dlg" id="dlg"></div>
@@ -551,7 +547,7 @@ button.cur{background:#f4f4f5;color:#18181b}
     ['.pop .back', 'color:#a1a1aa'],
     ['.bar .rvb', 'color:#fafafa'],
     ['.count', 'background:#34343a;color:#d4d4d8'],
-    ['.count.on', 'background:#f0602f;color:#fff'],
+    ['.count.on', 'background:#B4533D;color:#fff'],
     ['.bar button.cap', 'background:#2a2a2f;color:#e4e4e7'],
     ['.bar button.cap:hover', 'background:#34343a;color:#fafafa'],
   ];
@@ -642,7 +638,6 @@ button.cur{background:#f4f4f5;color:#18181b}
 
   const refreshBar = () => {
     bar.classList.toggle('on', st.editing || st.dirty);
-    $('edge').classList.toggle('lit', st.editing);
     bar.classList.toggle('editing', st.editing);
     bar.classList.toggle('dirty', st.dirty);
     const hhmm = st.savedAt ? st.savedAt.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : '';
@@ -2640,22 +2635,46 @@ button.cur{background:#f4f4f5;color:#18181b}
   // Fichier à relire : versions et commentaires gardés (Gomme peut les traiter), plus une couche
   // lisible sans l'extension : un bandeau en tête, un numéro après chaque passage commenté, la liste à la fin.
   // Tout porte la classe lhe-x : Gomme la retire à l'ouverture et ne l'enregistre jamais.
-  const X_CSS = `.lhe-x{font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:#27272a}
-.lhe-x-top{margin:16px auto;max-width:760px;padding:12px 16px;border:1px solid #e4e4e7;border-radius:8px;background:#fafafa}
+  const STORE_URL = 'https://chromewebstore.google.com/detail/dimkomcopbncfjlaheipedcbpejgfmek';
+  // Icône de Gomme (48 px, WebP : 2,4 Ko au lieu de 7) intégrée une fois au CSS : barre et pied de page la partagent, le fichier reste autonome.
+  const X_ICON = 'data:image/webp;base64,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';
+  // Arrondis repris de la barre du bas : 6 px pour les boutons, 4 px pour les petits éléments, rien de tout rond.
+  // Fichier à relire : barre blanche collée en haut, texte encre (17,6:1), boutons terracotta #B4533D (blanc dessus : 4,95:1),
+  // interrupteur éteint gris #8C8780 (3,56:1 sur blanc). Deux tailles seulement : 15 px (barre, commentaires), 13 px (auteur, numéros, pied).
+  // « Afficher les changements (n) » et « n commentaires » ; les commentaires en cartes à la fin, puis « Fait avec Gomme ».
+  const X_CSS = `.lhe-x{font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1A1918}
+.lhe-x-logo{display:inline-block;flex:none;width:24px;height:24px;background:url(${X_ICON}) center/contain no-repeat}
+.lhe-x-top{position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;min-height:56px;margin:0;padding:10px 24px;background:#fff;color:#1A1918;font-size:15px;line-height:1.4;border-bottom:1px solid rgba(26,25,24,.12)}
+.lhe-x-top .who{display:flex;align-items:center;gap:10px;min-width:0}
 .lhe-x-top b{font-weight:600}
-.lhe-x-top p{margin:4px 0 0;color:#52525b}
-sup.lhe-x{font-size:11px;font-weight:600;margin-left:1px}
-sup.lhe-x a{color:#6E5312;text-decoration:none}
-.lhe-x-notes{margin:48px auto 32px;max-width:760px;padding-top:16px;border-top:1px solid #e4e4e7}
-.lhe-x-notes h2{font-size:18px;margin:0 0 12px}
-.lhe-x-notes ol{margin:0;padding-left:24px}
-.lhe-x-notes li{margin:0 0 14px}
-.lhe-x-notes q{display:block;color:#71717a;font-style:italic;margin-bottom:4px}
-.lhe-x-notes .m{margin:2px 0}
-.lhe-x-notes .m span{color:#71717a}
-.lhe-x-notes .foot{color:#71717a;font-size:13px}
-.lhe-x-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-weight:500;cursor:pointer}
-.lhe-x-toggle input{margin:0;width:15px;height:15px;accent-color:#18181b}
+.lhe-x-top .acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lhe-x-toggle,.lhe-x-btn{display:inline-flex;align-items:center;gap:8px;height:36px;border:1px solid transparent;border-radius:6px;font:500 15px/1 system-ui,-apple-system,'Segoe UI',sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s ease-out}
+.lhe-x-toggle{padding:0 14px 0 9px;background:#fff;border-color:#E8C6BD;color:#7A2E1D}
+.lhe-x-toggle input{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:32px;height:18px;margin:0;border-radius:4px;background:#8C8780;cursor:pointer;transition:background-color .15s ease-out}
+.lhe-x-toggle input::before{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:2px;background:#fff;transition:transform .15s ease-out}
+.lhe-x-toggle input:checked{background:#B4533D}
+.lhe-x-toggle input:checked::before{transform:translateX(14px)}
+.lhe-x-toggle:has(input:focus-visible),.lhe-x-btn:focus-visible{outline:2px solid #B4533D;outline-offset:2px}
+.lhe-x-toggle input:focus-visible{outline:none}
+.lhe-x-btn{padding:0 14px 0 12px;background:#B4533D;color:#fff}
+.lhe-x-btn svg{width:16px;height:16px;flex:none}
+@media (hover:hover){.lhe-x-toggle:hover{background:#FBEEEA}.lhe-x-btn:hover{background:#9E4734}}
+@media (prefers-reduced-motion:reduce){.lhe-x-toggle,.lhe-x-btn,.lhe-x-toggle input,.lhe-x-toggle input::before{transition:none}}
+sup.lhe-x{display:inline-block;margin-left:3px;font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;vertical-align:super}
+sup.lhe-x a{display:inline-block;padding:2px 4px;border:1px solid #E5E5E0;border-radius:3px;background:#F7F7F4;color:#111110;text-decoration:none}
+.lhe-x-notes{max-width:760px;margin:40px auto 0;padding:22px 24px 0;border-top:1px solid #E5E5E0;scroll-margin-top:72px}
+.lhe-x-notes h2{margin:0 0 14px;font-size:15px;font-weight:600;color:#111110}
+.lhe-x-notes ol{margin:0;padding:0;list-style:none}
+.lhe-x-notes li{margin:0;padding:12px 0;border-top:1px solid #E5E5E0;scroll-margin-top:72px}
+.lhe-x-notes li:first-child{border-top:0;padding-top:0}
+.lhe-x-notes .n{display:inline-block;margin-right:7px;padding:1px 5px;border-radius:3px;background:#111110;color:#fff;font:600 13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
+.lhe-x-notes q{color:#5C5B57;font-style:italic}
+.lhe-x-notes .m{margin:6px 0 0;color:#27272a}
+.lhe-x-notes .by{display:block;margin-top:4px;font-size:13px;color:#5C5B57}
+.lhe-x-notes .by b{font-weight:600;color:#3f3f3a}
+.lhe-x-made{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;max-width:760px;margin:28px auto 40px;padding:0 24px;font-size:13px;color:#5C5B57}
+.lhe-x-made .lhe-x-logo{width:16px;height:16px}
+.lhe-x-made a{color:#1A1918;font-weight:500;text-decoration:underline;text-underline-offset:2px}
 .lhe-x-alt,.lhe-x-ghost{display:none}
 .lhe-x-del+.lhe-x-ins{margin-left:3px}
 .lhe-x-del{color:#7A2E1D;background:#F9ECE9;text-decoration:line-through;text-decoration-color:#C0563E}
@@ -2664,9 +2683,33 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-mod],body:has(#lhe-x-diff:checked) [da
 body:has(#lhe-x-diff:checked) .lhe-x-alt{display:revert}
 body:has(#lhe-x-diff:checked) .lhe-x-ghost{display:block;color:#7A2E1D;background:#F9ECE9;box-shadow:-3px 0 0 #C0563E;padding:4px 8px;margin:8px 0;text-decoration:line-through;text-decoration-color:#C0563E}
 body:has(#lhe-x-diff:checked) [data-lhe-x-add]{background:#EBF1F6;box-shadow:-3px 0 0 #5E83A3}
+body:has(#lhe-x-diff:checked) :is(img,figure)[data-lhe-x-add]{background:none;box-shadow:none;outline:2px solid #5E83A3;outline-offset:3px}
 body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline-offset:3px}`;
   // changes : changements depuis la version de référence. Sans Gomme, une case à cocher (pur CSS, aucun script)
   // les affiche : le bloc d'origine est masqué et sa copie annotée apparaît ; les blocs supprimés aussi.
+  // Repose les passages commentés de src dans sa copie rouge/bleu (hors texte barré), morceau par morceau.
+  function markComments(src, alt) {
+    const seen = new Set();
+    for (const s of src.querySelectorAll('span.lhe-c[data-lhe-c]')) {
+      const id = s.dataset.lheC, q = s.textContent;
+      if (seen.has(id) || !q.trim()) continue;
+      seen.add(id);
+      const nodes = []; let all = '';
+      const w = document.createTreeWalker(alt, NodeFilter.SHOW_TEXT);
+      for (let n; (n = w.nextNode());) { if (n.parentElement.closest('.lhe-x-del')) continue; nodes.push([n, all.length]); all += n.nodeValue; }
+      const at = all.indexOf(q);
+      if (at < 0) continue;
+      const end = at + q.length;
+      for (const [n, off] of nodes) {
+        const a = Math.max(at, off) - off, b = Math.min(end, off + n.nodeValue.length) - off;
+        if (b <= a) continue;
+        const r = document.createRange(); r.setStart(n, a); r.setEnd(n, b);
+        const sp = document.createElement('span'); sp.className = 'lhe-c'; sp.dataset.lheC = id;
+        r.surroundContents(sp);
+      }
+    }
+  }
+
   function addReadableLayer(clone, changes = []) {
     const body = clone.querySelector('body');
     if (!body) return;
@@ -2701,6 +2744,7 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
         const alt = document.createElement(e.tagName);
         alt.className = (e.className ? e.className + ' ' : '') + 'lhe-x-alt';
         alt.innerHTML = diffHtml(c.old.txt, c.cur.txt, 'lhe-x-del', 'lhe-x-ins', 0, opsOf(c));
+        markComments(e, alt);
         e.setAttribute('data-lhe-x-mod', '');
         e.after(alt);
       }
@@ -2711,11 +2755,15 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
     clone.querySelectorAll('span.lhe-c[data-lhe-c]').forEach((a) => { if (!order.includes(a.dataset.lheC)) order.push(a.dataset.lheC); });
     const open = order.map(threadOf).filter((th) => th && th.status === 'open');
     open.forEach((th, i) => {
-      const as = clone.querySelectorAll(`span.lhe-c[data-lhe-c="${CSS.escape(th.id)}"]`);
-      const sup = document.createElement('sup');
-      sup.className = 'lhe-x';
-      sup.innerHTML = `<a href="#lhe-x-${i + 1}">${i + 1}</a>`;
-      as[as.length - 1].after(sup);
+      const as = [...clone.querySelectorAll(`span.lhe-c[data-lhe-c="${CSS.escape(th.id)}"]`)];
+      // Un numéro dans le texte et un dans sa copie rouge/bleu : chacun reste visible dans sa vue.
+      for (const grp of [as.filter((a) => !a.closest('.lhe-x-alt')), as.filter((a) => a.closest('.lhe-x-alt'))]) {
+        if (!grp.length) continue;
+        const sup = document.createElement('sup');
+        sup.className = 'lhe-x';
+        sup.innerHTML = `<a href="#lhe-x-${i + 1}">${i + 1}</a>`;
+        grp[grp.length - 1].after(sup);
+      }
     });
     const nD = changes.length;
     const style = document.createElement('style');
@@ -2724,24 +2772,30 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
     head.appendChild(style);
     const top = document.createElement('aside');
     top.className = 'lhe-x lhe-x-top';
-    // Qui l'envoie et quand (date complète : le fichier est souvent ouvert un autre jour), puis comment répondre.
+    // Qui l'envoie et quand (date complète : le fichier est souvent ouvert un autre jour), puis les deux actions.
     const sent = lastSnap(), sd = sent ? new Date(sent.t) : null;
-    const from = sd && !isNaN(sd) ? ' · ' + escS(t('De {name}, le {date} à {time}', { name: sent.a, date: sd.toLocaleDateString(S.lang === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }), time: hhmm(sd) })) : '';
-    top.innerHTML = `<b>${escS(t('Version à relire'))}</b>${from}<br>${escS(t('Changements : {n}', { n: nD }))} · ${escS(t('Commentaires : {n}', { n: open.length }))}`
-      + `<p>${escS(t('Pour répondre, valider ou restaurer un changement, ouvrez ce fichier avec l’extension Gomme.'))}</p>`
-      + (open.length ? `<p>${escS(t('Les commentaires sont numérotés et listés à la fin.'))}</p>` : '')
-      + (nD ? `<label class="lhe-x-toggle"><input type="checkbox" id="lhe-x-diff" checked>${escS(t('Afficher les changements ({n})', { n: nD }))}</label>` : '');
-    body.prepend(top);
-    const foot = `<p class="foot">${escS(t('Pour répondre, valider ou restaurer un changement, ouvrez ce fichier avec l’extension Gomme.'))}</p>`;
-    const notes = document.createElement('section');
-    notes.className = 'lhe-x lhe-x-notes';
-    notes.innerHTML = open.length
-      ? `<h2>${escS(t('Commentaires'))}</h2><ol>${open.map((th, i) => `<li id="lhe-x-${i + 1}">`
+    const from = sd && !isNaN(sd) ? ' ' + escS(t('de {name}, le {date} à {time}', { name: sent.a, date: sd.toLocaleDateString(S.lang === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }), time: hhmm(sd) })) : '';
+    const nC = open.length;
+    const bubble = I.comment; // la même icône que « Commenter » dans Gomme (Remix Icon)
+    top.innerHTML = `<span class="who"><span><b>${escS(t('Version à relire'))}</b>${from}</span></span><span class="acts">`
+      + (nD ? `<label class="lhe-x-toggle"><input type="checkbox" id="lhe-x-diff" role="switch" checked>${escS(t('Afficher les changements ({n})', { n: nD }))}</label>` : '')
+      + (nC ? `<a class="lhe-x-btn" href="#lhe-x-notes">${bubble}${escS(plural(nC) ? t('{n} commentaires', { n: nC }) : t('{n} commentaire', { n: nC }))}</a>` : '')
+      + '</span>';
+    if (nD || nC) body.prepend(top); // rien à relire : pas de barre
+    if (nC) {
+      const notes = document.createElement('section');
+      notes.className = 'lhe-x lhe-x-notes';
+      notes.id = 'lhe-x-notes';
+      notes.innerHTML = `<h2>${escS(t('Commentaires'))} (${nC})</h2><ol>${open.map((th, i) => `<li id="lhe-x-${i + 1}"><span class="n">${i + 1}</span>`
         + (th.quote ? `<q>${escS(th.quote.length > 160 ? th.quote.slice(0, 157) + '…' : th.quote)}</q>` : '')
-        + th.msgs.map((m) => `<p class="m"><b>${escS(m.a)}</b> <span>· ${escS(when(m.t))}</span><br>${escS(m.txt)}</p>`).join('')
-        + '</li>').join('')}</ol>${foot}`
-      : foot;
-    body.appendChild(notes);
+        + th.msgs.map((m) => `<p class="m">${escS(m.txt)}<span class="by"><b>${escS(m.a)}</b> · ${escS(when(m.t))}</span></p>`).join('') // le commentaire d'abord, puis qui et quand
+        + '</li>').join('')}</ol>`;
+      body.appendChild(notes);
+    }
+    const made = document.createElement('div'); // pas <footer> : le document peut déjà le styler
+    made.className = 'lhe-x lhe-x-made';
+    made.innerHTML = `<span class="lhe-x-logo" aria-hidden="true"></span><span>${escS(t('Relu avec Gomme, l’extension Chrome pour commenter et éditer du HTML.'))}</span><a href="${STORE_URL}" target="_blank" rel="noreferrer">${escS(t('Installer Gomme'))}</a>`;
+    body.appendChild(made);
   }
 
   async function exportReview() {
@@ -3672,7 +3726,7 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
       // Contexte et affichage ensemble : compteurs et version de référence à gauche, l'interrupteur nommé à droite.
       const base = refSnap();
       const show = nD || st.diffOn
-        ? `<button class="dtog" data-a="diff" aria-pressed="${st.diffOn}" title="${st.diffOn ? t('Masquer les changements') : t('Voir les changements')}">${I.eye}${t('Comparer')}</button>` : '';
+        ? `<button class="dtog" data-a="diff" aria-pressed="${st.diffOn}" title="${st.diffOn ? t('Masquer les changements') : t('Voir les changements')}">${I.eye}${t('Afficher les changements')}</button>` : '';
       const since = !base ? '' : selfReview() ? t('Inclus dans cet export · {when}', { when: when(lastSnap().t) }) : refLabel(base);
       h += `<div class="rv-sub rv-top"><span class="grow">${dTxt} · ${cTxt}</span>${show}${since ? `<span class="since">${esc(since)}</span>` : ''}</div>`;
       if (nR) h += `<div class="rv-sub"><span class="grow"></span><button data-a="filter">${rv.filter === 'all' ? t('Masquer les résolus ({n})', { n: nR }) : t('Voir les résolus ({n})', { n: nR })}</button></div>`;
