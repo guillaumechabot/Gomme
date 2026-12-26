@@ -342,7 +342,7 @@ $('actions').addEventListener('drop', (e) => {
 });
 $('actions').addEventListener('dragend', () => { dragId = null; clearOver(); $('actions').querySelectorAll('.dragging').forEach((x) => x.classList.remove('dragging')); });
 
-// Présentation (carrousel du premier lancement), rouverte à la demande.
+// Présentation (carrousel), ouverte à la demande.
 // Accès aux fichiers locaux : état lu en direct (aussi en revenant sur l'onglet), bouton vers la page de Gomme dans Chrome.
 var fileAccess = null; // var : lu par renderStatic, qui peut tourner avant cette ligne
 function paintAccess() {

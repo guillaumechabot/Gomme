@@ -6,7 +6,7 @@
 <title>Gomme</title>
 <link rel="icon" href="icons/32.png">
 <!--
-  Présentation de Gomme (premier lancement) : un carrousel façon notice technique.
+  Présentation de Gomme (depuis les réglages, le panneau Revue ou l'accès aux fichiers manquant) : un carrousel façon notice technique.
   Chaque étape : un numéro, un mot-clé, une phrase, puis une petite scène animée faite des vrais éléments de Gomme.
   Mouvement : entrées en fondu + 12 px + flou 4 px, décalées de 100 ms ; sorties 150 ms ; tout coupé si le système réduit les animations.
 -->
@@ -76,7 +76,7 @@
   .next.go { background: var(--ink); color: #fff; box-shadow: none; }
   :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
-  /* Entrée d'étape : morceaux décalés de 100 ms (moment rare : premier lancement) */
+  /* Entrée d’étape : morceaux décalés de 100 ms (moment rare : présentation ouverte à la demande) */
   .in > * { animation: enter .3s ease-out both; }
   .in > :nth-child(2) { animation-delay: .1s; }
   .in > :nth-child(3) { animation-delay: .2s; }

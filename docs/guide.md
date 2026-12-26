@@ -5,7 +5,7 @@ Gomme is a Chrome extension. It lets you edit, comment on and compare HTML docum
 ## Installation
 
 1. Install Gomme from the [Chrome Web Store](https://chromewebstore.google.com/detail/dimkomcopbncfjlaheipedcbpejgfmek).
-2. To edit files on your computer, turn on **Allow access to file URLs** on Gomme's page in Chrome. Chrome doesn't let an extension do this itself. Gomme shows you where, at installation and in its settings.
+2. To edit files on your computer, turn on **Allow access to file URLs** on Gomme's page in Chrome. Chrome doesn't let an extension do this itself. Gomme shows you where the first time you open a local file, and in its settings.
 3. Optional: pin Gomme to Chrome's toolbar.
 
 Gomme needs Chrome 116 or later.
@@ -155,7 +155,7 @@ On Windows, use Ctrl instead of ⌘ and Alt instead of ⌥.
 
 Contributions are welcome: bug reports, ideas, fixes.
 
-- **Report a bug or suggest a feature:** open an issue on [GitHub](https://github.com/guillaumechabot/Gomme/issues), or write to [guillaume@cha.bot](mailto:guillaume@cha.bot). Say what you did, what you expected, and your Chrome version.
+- **Report a bug or suggest a feature:** open an issue on [GitHub](https://github.com/guillaumechabot/Gomme/issues). Say what you did, what you expected, and your Chrome version.
 - **Run from source:**
   1. Clone the repository.
   2. Open `chrome://extensions` and turn on **Developer mode**.

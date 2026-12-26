@@ -2,12 +2,14 @@
 // Fichiers locaux : le script est déjà chargé. Pages web : il est injecté à ce moment-là seulement
 // (permission activeTab : aucun accès aux sites tant qu'on ne clique pas).
 // Accès aux fichiers locaux : coupé par défaut pour une extension installée depuis le store.
-// Seul l'utilisateur peut l'activer ; on ouvre la page d'accueil qui l'y mène.
+// Seul l'utilisateur peut l'activer ; au premier fichier local sans accès, on ouvre la présentation à l'étape qui l'y mène.
 const toggle = (tabId) => chrome.tabs.sendMessage(tabId, { type: 'lhe-toggle' });
 const fileAccess = () => chrome.extension.isAllowedFileSchemeAccess();
-// À l'installation : la page de démo en ligne, une version à relire où l'on clique sur Gomme tout de suite.
+// À l'installation : la page de démo en ligne (docs/demo du dépôt), une version à relire où l'on clique sur Gomme tout de suite.
+// La présentation (welcome.html) ne s'ouvre plus à l'installation.
 const DEMO_URL = 'https://guillaumechabot.github.io/Gomme/demo/';
-// Présentation : depuis les réglages, et directement sur l'étape « accès aux fichiers » quand il manque.
+// Présentation : depuis les réglages et le panneau Revue (« Comment ça marche »), et directement sur l'étape
+// « accès aux fichiers » quand il manque.
 // tab : l'onglet d'où l'on vient. À la fin de la présentation, on y revient, édition active et panneau Revue ouvert.
 const welcome = (access, tab) => chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html'
   + (tab ? `?tab=${tab.id}&win=${tab.windowId}` : '') + (access ? '#access' : '')) });
