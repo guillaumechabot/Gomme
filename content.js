@@ -152,9 +152,10 @@ body[contenteditable="true"] .doc-figure figcaption{min-height:1.4em;cursor:text
 body[contenteditable="true"] .doc-figure figcaption:empty::before{content:"${t('Légende (optionnelle)')}";color:#a1a1aa}
 body[contenteditable="true"] td:focus-within,body[contenteditable="true"] th:focus-within{box-shadow:inset 0 0 0 1.5px #93c5fd}
 html[data-lhe-mode="comment"] body[contenteditable="true"]{caret-color:#d97706}
-body[contenteditable="true"] span.lhe-c{cursor:pointer}
+body[contenteditable="true"] span.lhe-c,body[contenteditable="true"] :is(img,figure)[data-lhe-c]{cursor:pointer}
 span.lhe-c[data-lhe-draft]{background:#F3E6BC;box-shadow:inset 0 -2px 0 #C9A23F}
 [data-lhe-flash]{outline:2px solid #2563eb;outline-offset:2px;border-radius:2px}
+[data-lhe-c][data-lhe-flash]{outline-color:#2563eb;outline-offset:3px}
 [data-lhe-drag]{opacity:.35}
 html[data-lhe-dragging],html[data-lhe-dragging] *{cursor:grabbing !important;user-select:none !important}`;
 
@@ -165,7 +166,10 @@ html[data-lhe-dragging],html[data-lhe-dragging] *{cursor:grabbing !important;use
 ins.lhe-ins{color:inherit;background:#EBF1F6;text-decoration:none;border-bottom:1.5px solid #5E83A3}
 del.lhe-del{color:#7A2E1D;background:#F9ECE9;text-decoration:line-through;text-decoration-color:#C0563E}
 span.lhe-c{background:#FAF3DC;box-shadow:inset 0 -2px 0 #C9A23F}
-span.lhe-c[data-lhe-done]{background:none;box-shadow:none}`;
+span.lhe-c[data-lhe-done]{background:none;box-shadow:none}
+:is(figure,table)[data-lhe-c]{outline:2px solid #C9A23F;outline-offset:3px;border-radius:6px}
+img[data-lhe-c]{outline:2px solid #C9A23F;outline-offset:3px;border-radius:4px}
+:is(img,figure,table)[data-lhe-c][data-lhe-done]{outline:none}`;
   // Changements affichés dans Gomme : ajoutés seulement pendant l'affichage, jamais enregistrés.
   const DIFF_CSS_ID = 'lhe-diff-css';
   const DIFF_CSS = `
@@ -701,6 +705,15 @@ button.cur{background:#f4f4f5;color:#18181b}
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fragment = (html) => { const t = document.createElement('template'); t.innerHTML = html; return t.content; };
   function unwrap(el) { if (el.parentNode) el.replaceWith(...el.childNodes); }
+  // Ancre de commentaire : un <span class="lhe-c"> autour du texte, ou l'attribut data-lhe-c posé sur une image,
+  // une figure ou un tableau (rien n'est enveloppé). Retirer l'ancre : déplier le span, ou ôter les attributs.
+  const isElAnchor = (a) => !(a.tagName === 'SPAN' && a.classList.contains('lhe-c'));
+  function dropAnchor(a) {
+    if (!isElAnchor(a)) { unwrap(a); return; }
+    a.removeAttribute('data-lhe-c'); a.removeAttribute('data-lhe-draft'); a.removeAttribute('data-lhe-done');
+  }
+  // Une copie (dupliquer, coller) ne reprend pas le commentaire de l'original.
+  const noElAnchors = (root) => { for (const a of [root, ...root.querySelectorAll('[data-lhe-c]')]) if (a.hasAttribute && a.hasAttribute('data-lhe-c') && isElAnchor(a)) dropAnchor(a); return root; };
   const placeCaret = (range) => { const s = getSelection(); s.removeAllRanges(); s.addRange(range); };
   const caretIn = (el, atEnd = false) => { const r = document.createRange(); r.selectNodeContents(el); r.collapse(!atEnd); placeCaret(r); };
   const focusDoc = () => { if (document.activeElement !== document.body && !document.body.contains(document.activeElement)) document.body.focus({ preventScroll: true }); };
@@ -1081,11 +1094,11 @@ button.cur{background:#f4f4f5;color:#18181b}
       if (grid && grid !== el) {
         const c = grid.cloneNode(true);
         const i = indexIn(el);
-        c.children[i].after(c.children[i].cloneNode(true));
+        c.children[i].after(noElAnchors(c.children[i].cloneNode(true)));
         const ng = execReplace(grid, cleanOuter(c));
         if (ng) select(ng.children[i + 1]);
       } else {
-        const n = execInsertAfter(el, cleanOuter(el));
+        const n = execInsertAfter(el, cleanOuter(noElAnchors(el.cloneNode(true))));
         if (n) select(n);
       }
     },
@@ -1221,7 +1234,8 @@ button.cur{background:#f4f4f5;color:#18181b}
     if (kind === 'table') {
       h = `<span class="lbl">${t('Tableau')}</span>` +
         b('rowAdd', `${I.plus}${t('Ligne')}`, '', t('Ajouter une ligne dessous')) + b('rowDel', `${I.minus}${t('Ligne')}`, 'danger', t('Supprimer la ligne')) + sep +
-        b('colAdd', `${I.plus}${t('Colonne')}`, '', t('Ajouter une colonne à droite')) + b('colDel', `${I.minus}${t('Colonne')}`, 'danger', t('Supprimer la colonne'));
+        b('colAdd', `${I.plus}${t('Colonne')}`, '', t('Ajouter une colonne à droite')) + b('colDel', `${I.minus}${t('Colonne')}`, 'danger', t('Supprimer la colonne')) + sep +
+        b('comment', I.comment, 'icon', t('Commenter le tableau'));
     } else {
       const inGrid = kind === 'fig' && grid;
       const kUp = { k: `${K.alt}↑` }, kDown = { k: `${K.alt}↓` };
@@ -1233,6 +1247,7 @@ button.cur{background:#f4f4f5;color:#18181b}
         h += sep + `<span class="lbl">${t('Colonnes')}</span>`;
         for (const n of [1, 2, 3, 4]) h += b('cols' + n, String(n), 'seg' + (String(n) === (grid.dataset.cols || '2') ? ' cur' : ''));
       }
+      if (kind === 'fig') h += sep + b('comment', I.comment, 'icon', t('Commenter l’image ({k})', { k: `${K.mod}${K.alt}M` }));
       h += sep + b('dup', I.copy, 'icon', t('Dupliquer ({k})', { k: `${K.mod}D` }));
       h += b('del', I.trash, 'icon danger', kind === 'grid' ? t('Supprimer la grille (Suppr)') : (grid ? t('Retirer de la grille (Suppr)') : t('Supprimer (Suppr)')));
     }
@@ -1285,6 +1300,7 @@ button.cur{background:#f4f4f5;color:#18181b}
     const act = btn.dataset.act;
     if (ctx.dataset.kind === 'table') {
       const cell = ctx._cell && ctx._cell.isConnected ? ctx._cell : currentCell();
+      if (cell && act === 'comment') { addComment(cell.closest('table')); return; }
       if (cell && tableOps[act]) tableOps[act](cell);
       ctx.dataset.key = '';
       return scheduleRefresh();
@@ -1298,6 +1314,7 @@ button.cur{background:#f4f4f5;color:#18181b}
     else if (act === 'add') figAct.add(t);
     else if (act === 'dup') figAct.duplicate(t);
     else if (act === 'del') figAct.remove(t);
+    else if (act === 'comment') addComment(t);
   });
 
   // Clic sur une image / une grille : sélection.
@@ -1373,7 +1390,7 @@ button.cur{background:#f4f4f5;color:#18181b}
   document.addEventListener('copy', (e) => {
     if (!st.editing || !st.selected || inCaption(e)) return;
     e.preventDefault();
-    e.clipboardData.setData('text/html', clipHTML(st.selected));
+    e.clipboardData.setData('text/html', clipHTML(noElAnchors(st.selected.cloneNode(true)))); // copier : sans le commentaire (couper le garde)
     e.clipboardData.setData('text/plain', clipText(st.selected));
   }, true);
 
@@ -1756,7 +1773,7 @@ button.cur{background:#f4f4f5;color:#18181b}
     popEl.style.left = Math.max(8, Math.min(r.x - w / 2, innerWidth - w - 8)) / z + 'px';
   };
   const showPop = (items, rect, kb = false, empty = false) => {
-    Object.assign(pop, { open: true, kb, items, path: [], idx: 0, rect, empty });
+    Object.assign(pop, { open: true, kb, items, path: [], idx: 0, rect, empty, media: null });
     renderPop();
     popEl.classList.add('on');
     positionPop();
@@ -1777,7 +1794,15 @@ button.cur{background:#f4f4f5;color:#18181b}
       showPop(items, { top: b.top, bottom: b.bottom, x: b.left }, true, true);
       return;
     }
-    if (!selText().trim()) return;
+    if (!selText().trim()) {
+      // Image seule sélectionnée : une seule action, Commenter.
+      const m = mediaIn(r);
+      if (!m) return;
+      const mb = m.getBoundingClientRect();
+      showPop([POP_COMMENT], { top: mb.top, bottom: mb.bottom, x: x ?? mb.left + mb.width / 2 }, kb);
+      pop.media = m;
+      return;
+    }
     const b = r.getBoundingClientRect();
     const items = popMain();
     if (items.length) showPop(items, { top: b.top, bottom: b.bottom, x: x ?? b.left + b.width / 2 }, kb);
@@ -1786,8 +1811,9 @@ button.cur{background:#f4f4f5;color:#18181b}
   const activate = (it) => {
     if (!it) return;
     if (it.folder) { pop.path.push(it); pop.idx = 0; renderPop(); positionPop(); return; }
-    const kb = pop.kb;
+    const kb = pop.kb, media = pop.media;
     hidePop();
+    if (it.id === 'comment' && media && media.isConnected) { addComment(media); return; } // image cliquée : sans dépendre de la sélection
     runPop(it.id, kb);
   };
 
@@ -2023,7 +2049,7 @@ button.cur{background:#f4f4f5;color:#18181b}
       d.removeAttribute('data-lhe-open');
     });
     clone.querySelectorAll('[data-lhe-flash]').forEach((el) => el.removeAttribute('data-lhe-flash'));
-    clone.querySelectorAll('span.lhe-c[data-lhe-draft]').forEach(unwrap);
+    clone.querySelectorAll('[data-lhe-c][data-lhe-draft]').forEach(dropAnchor);
     stripReadableLayer(clone);
     // Changements affichés (rouge / vert) : jamais enregistrés, même si l'affichage est en cours.
     clone.querySelectorAll('.lhe-d').forEach((el) => el.remove());
@@ -2033,6 +2059,7 @@ button.cur{background:#f4f4f5;color:#18181b}
       // Export sans la revue : commentaires et versions retirés ; anciennes suggestions ignorées (texte d'origine gardé).
       clone.querySelectorAll('ins.lhe-ins').forEach((el) => el.remove());
       clone.querySelectorAll('del.lhe-del, span.lhe-c').forEach(unwrap);
+      clone.querySelectorAll('[data-lhe-c]').forEach(dropAnchor); // images, figures, tableaux commentés
       clone.querySelector('#' + REVIEW_ID)?.remove();
       clone.querySelector('#' + REVIEW_CSS_ID)?.remove();
       clone.querySelectorAll('[data-lhe-b]').forEach((el) => el.removeAttribute('data-lhe-b')); // repères de version
@@ -2758,10 +2785,22 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
     const head = clone.querySelector('head') || body;
     // Fils ouverts, dans l'ordre du document ; le numéro suit le dernier passage commenté.
     const order = [];
-    clone.querySelectorAll('span.lhe-c[data-lhe-c]').forEach((a) => { if (!order.includes(a.dataset.lheC)) order.push(a.dataset.lheC); });
+    clone.querySelectorAll('[data-lhe-c]').forEach((a) => { if (!order.includes(a.dataset.lheC)) order.push(a.dataset.lheC); });
     const open = order.map(threadOf).filter((th) => th && th.status === 'open');
     open.forEach((th, i) => {
-      const as = [...clone.querySelectorAll(`span.lhe-c[data-lhe-c="${CSS.escape(th.id)}"]`)];
+      const as = [...clone.querySelectorAll(`[data-lhe-c="${CSS.escape(th.id)}"]`)];
+      const el = as.find(isElAnchor);
+      if (el) {
+        // Élément : le numéro dans la légende, sinon juste après (dans la figure : une grille d'images garde ses colonnes).
+        const sup = document.createElement('sup');
+        sup.className = 'lhe-x';
+        sup.innerHTML = `<a href="#lhe-x-${i + 1}">${i + 1}</a>`;
+        const cap = el.tagName === 'TABLE' ? el.querySelector(':scope > caption') : el.tagName === 'FIGURE' ? el.querySelector('figcaption') : null;
+        if (cap && cap.textContent.trim()) cap.append(sup);
+        else if (el.tagName === 'FIGURE') el.append(sup);
+        else el.after(sup);
+        return;
+      }
       // Un numéro dans le texte et un dans sa copie rouge/bleu : chacun reste visible dans sa vue.
       for (const grp of [as.filter((a) => !a.closest('.lhe-x-alt')), as.filter((a) => a.closest('.lhe-x-alt'))]) {
         if (!grp.length) continue;
@@ -2793,7 +2832,7 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
       notes.className = 'lhe-x lhe-x-notes';
       notes.id = 'lhe-x-notes';
       notes.innerHTML = `<h2>${escS(t('Commentaires'))} (${nC})</h2><ol>${open.map((th, i) => `<li id="lhe-x-${i + 1}"><span class="n">${i + 1}</span>`
-        + (th.quote ? `<q>${escS(th.quote.length > 160 ? th.quote.slice(0, 157) + '…' : th.quote)}</q>` : '')
+        + ((q) => (q ? `<q>${escS(q.length > 160 ? q.slice(0, 157) + '…' : q)}</q>` : ''))(quoteOf(th))
         + th.msgs.map((m) => `<p class="m">${escS(m.txt)}<span class="by"><b>${escS(m.a)}</b> · ${escS(when(m.t))}</span></p>`).join('') // le commentaire d'abord, puis qui et quand
         + '</li>').join('')}</ol>`;
       body.appendChild(notes);
@@ -2967,7 +3006,8 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
     try {
       const d = JSON.parse(s.textContent);
       out.threads = (Array.isArray(d.threads) ? d.threads : []).filter((t) => t && typeof t.id === 'string' && Array.isArray(t.msgs))
-        .map((t) => ({ id: t.id, quote: String(t.quote || ''), status: t.status === 'resolved' ? 'resolved' : 'open',
+        .map((t) => ({ id: t.id, quote: String(t.quote || ''), ...(t.kind === 'el' ? { kind: 'el', tag: ['img', 'figure', 'table'].includes(t.tag) ? t.tag : 'img' } : {}),
+          status: t.status === 'resolved' ? 'resolved' : 'open',
           msgs: t.msgs.map((m) => ({ a: String(m.a || 'Anonyme'), ...(m.u ? { u: String(m.u) } : {}), t: String(m.t || ''), txt: String(m.txt || '') })) }));
       out.docId = typeof d.docId === 'string' ? d.docId.slice(0, 40) : '';
       out.snaps = (Array.isArray(d.snaps) ? d.snaps : []).filter((x) => x && Array.isArray(x.blocks)).slice(-SNAP_MAX)
@@ -3006,7 +3046,7 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
     s.textContent = JSON.stringify(data).replace(/</g, '\\u003c');
   };
   const threadOf = (id) => rv.threads.find((t) => t.id === id);
-  const anchorsOf = (id) => [...document.querySelectorAll(`span.lhe-c[data-lhe-c="${CSS.escape(id)}"]`)];
+  const anchorsOf = (id) => [...document.querySelectorAll(`[data-lhe-c="${CSS.escape(id)}"]`)];
   const countSuggestions = () => new Set([...document.querySelectorAll('ins.lhe-ins, del.lhe-del')].map((el) => el.dataset.lheS || el)).size;
 
   // ================================================================ historique des versions
@@ -3400,7 +3440,60 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
   function nudge(kind) { if (Date.now() - nudgedAt < 4000) return; nudgedAt = Date.now(); toast(NUDGE[kind], 5500); }
 
   // --- outils de plage (commentaires) ----------------------------------------------------
-  const touchesMedia = (r) => !!r.cloneContents().querySelector('.doc-figure, .doc-grid, img');
+  // Élément commentable sous un nœud : la figure entière, sinon l'image, sinon le tableau (hors cellules : leur texte
+  // se commente comme un paragraphe). Rien dans la couche de lecture ni dans les changements affichés.
+  const mediaOf = (n) => {
+    const e = elOf(n);
+    if (!e || !e.closest || !inDoc(e) || e.closest('.lhe-x, .lhe-x-alt, .lhe-x-ghost, .lhe-d, svg')) return null;
+    const fig = e.closest('figure');
+    if (e.tagName === 'IMG') return fig || e;
+    if (fig && (!e.closest('figcaption') || fig.matches('.doc-figure'))) return fig;
+    const tb = e.closest('table');
+    return tb && !e.closest('td, th') ? tb : null;
+  };
+  const elTag = (el) => (el.tagName === 'TABLE' ? 'table' : el.tagName === 'FIGURE' ? 'figure' : 'img');
+  const elName = (tag) => (tag === 'table' ? t('Tableau') : t('Image'));
+  const BARE_NAMES = ['Image', 'Tableau', 'Table']; // citation par défaut (l'une ou l'autre langue) : rien à ajouter au nom
+  // Citation d'un élément : la légende, sinon le texte alternatif, sinon « Image » / « Tableau ».
+  const elQuote = (el) => {
+    const tag = elTag(el);
+    const cap = tag === 'table' ? el.querySelector(':scope > caption') : tag === 'figure' ? el.querySelector('figcaption') : null;
+    const img = tag === 'img' ? el : tag === 'figure' ? el.querySelector('img') : null;
+    return clip((cap && cap.textContent) || (img && img.getAttribute('alt')) || '', 200) || elName(tag);
+  };
+  // Texte affiché d'un fil : la citation, précédée du nom pour un élément (« Image · Logo »).
+  const quoteOf = (th) => {
+    if (th.kind !== 'el') return th.quote;
+    const q = BARE_NAMES.includes(th.quote) ? '' : th.quote;
+    return q ? `${elName(th.tag)} · ${q}` : elName(th.tag);
+  };
+  // Sélection qui touche des images ou contient un tableau entier : l'élément (un seul, sans autre texte),
+  // false s'il y a plusieurs éléments ou du texte autour, null s'il n'y en a pas (commentaire de texte).
+  const rangeHas = (r, el) => { const x = document.createRange(); x.selectNode(el); return r.compareBoundaryPoints(Range.START_TO_START, x) <= 0 && r.compareBoundaryPoints(Range.END_TO_END, x) >= 0; };
+  const mediaIn = (r) => {
+    if (r.collapsed) return null;
+    const root = elOf(r.commonAncestorContainer);
+    if (!root || !root.querySelectorAll) return null;
+    const found = new Set();
+    for (const img of root.querySelectorAll('img')) if (r.intersectsNode(img)) { const m = mediaOf(img); if (m) found.add(m); }
+    for (const el of root.querySelectorAll('figure, table')) if (rangeHas(r, el)) { const m = mediaOf(el); if (m) found.add(m); }
+    if (!found.size) return null;
+    const top = [...found].filter((x) => ![...found].some((y) => y !== x && y.contains(x)));
+    return top.length > 1 || textOutside(r, top[0]) ? false : top[0];
+  };
+  const textOutside = (r, el) => {
+    const root = r.commonAncestorContainer;
+    if (root.nodeType === Node.TEXT_NODE) return !el.contains(root) && !!r.toString().trim();
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      if (el.contains(n) || !r.intersectsNode(n)) continue;
+      const p = n.parentElement;
+      if (!p || p.closest('script, style, noscript, template, .lhe-x')) continue;
+      const a = n === r.startContainer ? r.startOffset : 0, b = n === r.endContainer ? r.endOffset : n.length;
+      if (n.nodeValue.slice(a, b).trim()) return true;
+    }
+    return false;
+  };
 
   // Nœuds texte couverts par la plage (découpés aux bornes), hors blancs de mise en page et zones non éditables.
   const LAYOUT_WS = 'ul,ol,table,thead,tbody,tfoot,tr,colgroup,dl,body,div,section,article,main,details,figure,.doc-grid,header,footer,nav,aside';
@@ -3461,11 +3554,18 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
   }
 
   // --- commentaires ----------------------------------------------------------------------
-  function addComment() {
+  // target : image, figure ou tableau à commenter (barre de l'image, + de la marge) ; sinon la sélection.
+  function addComment(target = null) {
     if (st.diffOn) { nudge('diff'); return; } // un commentaire posé sur la copie rouge/vert disparaîtrait avec elle
+    if (!target && rv.mode === 'edit' && st.selected && !st.selected.classList.contains('doc-grid')) target = st.selected; // image sélectionnée
     const r = selRange();
+    if (!target && r) {
+      const m = mediaIn(r);
+      if (m === false) { toast(t('Sélectionnez une image ou un passage, pas les deux')); return; }
+      target = m;
+    }
+    if (target) { addElComment(target); return; }
     if (!r || r.collapsed || !selText().trim()) { toast(t('Sélectionnez d’abord le passage à commenter')); return; }
-    if (touchesMedia(r)) { toast(t('Commentez du texte (une légende, par exemple), pas une image')); return; }
     hidePop();
     if (rv.draft) cancelDraft();
     // Commenter depuis le mode Éditer : on passe en mode Commenter.
@@ -3492,10 +3592,33 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
     refreshBar();
     refreshReview();
   }
+  // Commentaire d'élément : l'attribut data-lhe-c sur l'élément même, aucun enveloppement.
+  function addElComment(el) {
+    if (!el || !el.isConnected || !inDoc(el)) return;
+    if (el.hasAttribute('data-lhe-c') && threadOf(el.dataset.lheC)) { // déjà commenté : on ouvre sa discussion
+      showPanel(); rv.focus = 'c:' + el.dataset.lheC; rv.scrollFocus = true; refreshBar(); refreshReview();
+      return;
+    }
+    hidePop();
+    if (rv.draft) cancelDraft();
+    if (rv.mode === 'edit') setMode('comment', { quiet: true });
+    pushUndo();
+    ensureReviewCss();
+    const id = uid(), tag = elTag(el);
+    el.setAttribute('data-lhe-c', id);
+    el.setAttribute('data-lhe-draft', '');
+    getSelection().removeAllRanges();
+    rv.draft = { id, quote: elQuote(el), kind: 'el', tag, snap: rv.undo[rv.undo.length - 1] };
+    showPanel();
+    rv.focus = 'draft';
+    rv.focusInput = true;
+    refreshBar();
+    refreshReview();
+  }
   function cancelDraft() {
     if (!rv.draft) return;
-    const parents = new Set(anchorsOf(rv.draft.id).map((a) => a.parentNode));
-    anchorsOf(rv.draft.id).forEach(unwrap);
+    const parents = new Set(anchorsOf(rv.draft.id).filter((a) => !isElAnchor(a)).map((a) => a.parentNode));
+    anchorsOf(rv.draft.id).forEach(dropAnchor);
     parents.forEach((n) => n && n.normalize()); // recolle les morceaux de texte
     const i = rv.undo.indexOf(rv.draft.snap);
     if (i >= 0) rv.undo.splice(i, 1);
@@ -3506,9 +3629,9 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
   function submitDraft() {
     const txt = (rv.typed.draft || '').trim();
     if (!rv.draft || !txt) return;
-    const { id, quote } = rv.draft;
+    const { id, quote, kind, tag } = rv.draft;
     anchorsOf(id).forEach((s) => s.removeAttribute('data-lhe-draft'));
-    rv.threads.push({ id, quote, status: 'open', msgs: [{ a: me(), u: rv.id, t: nowISO(), txt }] });
+    rv.threads.push({ id, quote, ...(kind === 'el' ? { kind, tag } : {}), status: 'open', msgs: [{ a: me(), u: rv.id, t: nowISO(), txt }] });
     rv.draft = null;
     delete rv.typed.draft;
     rv.focus = 'c:' + id;
@@ -3544,7 +3667,7 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
     if (!confirm(!n ? t('Supprimer ce commentaire ?')
       : plural(n) ? t('Supprimer ce commentaire et ses {n} réponses ?', { n }) : t('Supprimer ce commentaire et sa réponse ?'))) return;
     pushUndo();
-    anchorsOf(id).forEach(unwrap);
+    anchorsOf(id).forEach(dropAnchor);
     rv.threads = rv.threads.filter((x) => x !== th);
     writeReview();
     markDirty({ edit: false });
@@ -3555,7 +3678,7 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
   // Fils de commentaires dans l'ordre du document ; fils sans ancre à la fin.
   function collectItems() {
     const items = [], byKey = new Set();
-    for (const el of document.body.querySelectorAll('span.lhe-c')) {
+    for (const el of document.body.querySelectorAll('[data-lhe-c]')) {
       const id = el.dataset.lheC;
       if (!id || el.hasAttribute('data-lhe-draft') || byKey.has(id)) continue;
       const th = threadOf(id);
@@ -3598,7 +3721,9 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
   const cCard = (it) => {
     const th = it.t, done = th.status === 'resolved';
     let h = `<div class="card${done ? ' done' : ''}${rv.focus === it.k ? ' focus' : ''}" data-k="${esc(it.k)}">`;
-    h += `<div class="quote${it.orphan ? ' orphan' : ''}">${it.orphan ? t('Passage supprimé') + ' · ' : ''}${esc(clip(th.quote, 200))}</div>`;
+    const gone = th.kind !== 'el' ? t('Passage supprimé') : th.tag === 'table' ? t('Tableau supprimé') : t('Image supprimée');
+    const q = it.orphan && th.kind === 'el' ? (BARE_NAMES.includes(th.quote) ? '' : th.quote) : quoteOf(th);
+    h += `<div class="quote${it.orphan ? ' orphan' : ''}">${it.orphan ? gone + (q ? ' · ' : '') : ''}${esc(clip(q, 200))}</div>`;
     for (const m of th.msgs) h += `<div class="msg"><div class="meta">${avatar(m.a)}<b>${esc(m.a)}</b><span>${esc(when(m.t))}</span></div><div class="txt">${esc(m.txt)}</div></div>`;
     if (rv.reply === th.id) {
       h += `<textarea data-r="${esc(th.id)}" placeholder="${t('Répondre… ({k} pour envoyer)', { k: `${K.mod}↵` })}"></textarea>
@@ -3734,7 +3859,8 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
       const show = nD || st.diffOn
         ? `<button class="dtog" data-a="diff" role="switch" aria-checked="${st.diffOn}"><span class="sw" aria-hidden="true"></span>${t('Afficher les changements')}</button>` : '';
       const since = !base ? '' : selfReview() ? t('Inclus dans cet export · {when}', { when: when(lastSnap().t) }) : refLabel(base);
-      h += `<div class="rv-sub rv-top"><span class="grow">${dTxt} · ${cTxt}</span>${show}${since ? `<span class="since">${esc(since)}</span>` : ''}</div>`;
+      const counts = [nD && dTxt, nC && cTxt].filter(Boolean).join(' · '); // pas de compteur à zéro
+      h += `<div class="rv-sub rv-top"><span class="grow">${counts}</span>${show}${since ? `<span class="since">${esc(since)}</span>` : ''}</div>`;
       if (nR) h += `<div class="rv-sub"><span class="grow"></span><button data-a="filter">${rv.filter === 'all' ? t('Masquer les résolus ({n})', { n: nR }) : t('Voir les résolus ({n})', { n: nR })}</button></div>`;
       h += diffHead();
     }
@@ -3745,7 +3871,7 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
         <div class="acts"><button class="ok" data-a="legacyAccept">${I.done}${t('Tout accepter')}</button><button data-a="legacyReject">${t('Tout refuser')}</button></div></div>`;
     }
     if (rv.draft) {
-      h += `<div class="card focus" data-k="draft"><div class="quote">${esc(rv.draft.quote)}</div>
+      h += `<div class="card focus" data-k="draft"><div class="quote">${esc(quoteOf(rv.draft))}</div>
         <div class="meta">${avatar(me())}<b>${esc(me())}</b></div>
         <textarea data-r="draft" placeholder="${t('Votre commentaire… ({k} pour envoyer)', { k: `${K.mod}↵` })}"></textarea>
         <div class="acts"><button class="primary" data-a="sendDraft">${t('Commenter')}</button><button data-a="cancelDraft">${t('Annuler')}</button></div></div>`;
@@ -3897,7 +4023,8 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
   // Clic sur un passage commenté (ou sur un changement affiché) : la carte correspondante.
   document.addEventListener('click', (e) => {
     if (!st.editing || e.target === host || !e.target.closest || !getSelection().isCollapsed) return;
-    const c = e.target.closest('span.lhe-c:not([data-lhe-draft])');
+    const c = e.target.closest('span.lhe-c:not([data-lhe-draft]), :is(img,figure)[data-lhe-c]:not([data-lhe-draft])')
+      || (!e.target.closest('td, th') && e.target.closest('table[data-lhe-c]:not([data-lhe-draft])'));
     if (c && threadOf(c.dataset.lheC)) {
       showPanel(); rv.focus = 'c:' + c.dataset.lheC; rv.scrollFocus = true;
       refreshBar(); refreshReview();
@@ -3922,11 +4049,12 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
     cplus.raf = 0;
     const el = shadow.getElementById('cplus'), b = cplus.block;
     if (!el) return;
-    if (!b || !b.isConnected || !st.editing || st.diffOn || rv.mode !== 'comment' || !b.textContent.trim()) { el.style.display = 'none'; return; }
+    const media = b && /^(IMG|FIGURE|TABLE)$/.test(b.tagName);
+    if (!b || !b.isConnected || !st.editing || st.diffOn || rv.mode !== 'comment' || (!media && !b.textContent.trim())) { el.style.display = 'none'; return; }
     const r = b.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight) { el.style.display = 'none'; return; }
     if (!el.firstChild) el.innerHTML = I.plus; // icône dessinée : centrée au pixel, contrairement au caractère « + »
-    el.title = t('Commenter ce paragraphe');
+    el.title = !media ? t('Commenter ce paragraphe') : b.tagName === 'TABLE' ? t('Commenter ce tableau') : t('Commenter cette image');
     el.setAttribute('aria-label', el.title);
     el.style.display = 'flex';
     el.style.top = Math.max(4, r.top + 1) + 'px';
@@ -3940,9 +4068,27 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
   const blockOf = (n) => { const e = elOf(n); const b = e && e.closest && e.closest(CBLOCK); return b && inDoc(b) && !b.closest('.doc-grid, .doc-figure') ? b : null; };
   document.addEventListener('mousemove', (e) => {
     if (!st.editing || rv.mode !== 'comment' || e.target === host) return; // sur le + lui-même : on le garde
-    const b = blockOf(e.target);
+    const b = mediaOf(e.target) || blockOf(e.target);
     if (b) aimCPlus(b);
   }, { passive: true });
+  // Clic sur une image (ou une figure) : elle est sélectionnée, la barre propose Commenter (⌘⌥M aussi).
+  // Déjà commentée : le clic ouvre sa discussion (voir plus haut).
+  document.addEventListener('mousedown', (e) => {
+    if (!st.editing || rv.mode !== 'comment' || st.diffOn || e.button !== 0 || e.target === host || !e.target.closest) return;
+    const m = mediaOf(e.target);
+    if (!m || m.tagName === 'TABLE' || (m.hasAttribute('data-lhe-c') && threadOf(m.dataset.lheC))) return;
+    if (e.target.closest('figcaption') && !m.matches('.doc-figure')) return;
+    e.preventDefault(); // pas de glisser natif de l'image
+    // Le mousedown bloqué ne donne pas le focus à la page (il peut être dans le panneau latéral) : on le donne,
+    // sinon ⌘⌥M n'arrive pas et Chrome efface la sélection en reprenant le focus.
+    focusDoc();
+    const r = document.createRange();
+    r.selectNode(m);
+    placeCaret(r);
+    const mb = m.getBoundingClientRect();
+    showPop([POP_COMMENT], { top: mb.top, bottom: mb.bottom, x: e.clientX });
+    pop.media = m;
+  }, true);
   document.addEventListener('selectionchange', () => {
     if (!st.editing || rv.mode !== 'comment') return;
     const s = getSelection();
@@ -3953,6 +4099,7 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
   shadow.getElementById('cplus').addEventListener('click', () => {
     const b = cplus.block;
     if (!b || !b.isConnected) return;
+    if (/^(IMG|FIGURE|TABLE)$/.test(b.tagName)) { addComment(b); return; }
     const r = document.createRange();
     r.selectNodeContents(b);
     placeCaret(r);
