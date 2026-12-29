@@ -46,8 +46,8 @@
         "file:///*.htm"
       ],
       "js": [
-        "settings.js",
         "i18n.js",
+        "settings.js",
         "content.js"
       ],
       "run_at": "document_idle"

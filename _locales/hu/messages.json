@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Gomme: comment and edit HTML docs"
+  },
+  "extDescription": {
+    "message": "Szerkesszen, hasonlítson össze, fűzzön megjegyzést közösen bármely HTML-dokumentumban: jelentés, artifact, helyi fájl, weboldal."
+  },
+  "actionTitle": {
+    "message": "Gomme: a dokumentum szerkesztése"
+  },
+  "commandToggle": {
+    "message": "Szerkesztés be- / kikapcsolása"
+  },
+  "menuReview": {
+    "message": "A Felülvizsgálat panel megnyitása"
+  },
+  "menuSettings": {
+    "message": "A Gomme beállításai"
+  },
+  "unavailable": {
+    "message": "A Gomme nem nyitható meg ezen az oldalon. A Chrome védi a saját oldalait, a Chrome Web Store-t és a PDF-eket. Nyisson meg egy weboldalt vagy egy .html fájlt."
+  }
+}

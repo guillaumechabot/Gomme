@@ -32,6 +32,7 @@ let KEY = globalThis.LHE_SETTINGS ? globalThis.LHE_SETTINGS.ACTION_KEY_DEFAULT :
 const SAVE = isMac ? '⌘S' : 'Ctrl+S';
 const ic = (n, extra = '') => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"${extra}>${ICONS[n]}</svg>`;
 
+// Textes de la présentation, en français ; traduits par le catalogue de la langue (i18n.js, locales/).
 const T = {
   fr: {
     tagline: 'Éditez, comparez, commentez. À plusieurs, sur n’importe quel HTML.', skip: 'Passer',
@@ -60,50 +61,17 @@ const T = {
     c4a: 'ambre : modifié', c4b: 'vert : enregistré',
     para5: 'Les participants réservent surtout depuis leur téléphone, souvent dans un temps contraint.',
     c5: 'ligne vide → +',
-    w1: 'fichier .html : enregistré dans le fichier', w2: `page web : ${SAVE} télécharge une copie`,
+    w1: 'fichier .html : enregistré dans le fichier', w2: 'page web : {save} télécharge une copie',
     row7: 'Autoriser l’accès aux URL de fichier', c7: 'à activer une fois',
     acts: ['Commenter', 'Demander à l’IA', 'Rechercher', 'Gras', 'Plus', 'Surligner', 'Souligné'], preview: 'aperçu', nameL: 'Votre nom', pseudo: 'Lisbon', typedName: 'Camille',
     c6a: 'glisser pour choisir', c6b: 'visible par vos relecteurs',
     on: 'Accès autorisé : ouvrez un fichier .html, c’est prêt.', off: 'Accès aux fichiers non autorisé.',
     open: 'Ouvrir les réglages de Gomme',
   },
-  en: {
-    tagline: 'Edit, compare, comment. Together, on any HTML.', skip: 'Skip',
-    manifest: 'Everything stays inside your file: text, comments, and history, with no account or server. Edit freely, compare changes on demand, and share a single HTML file that works even without Gomme.', next: 'Next', prev: 'Previous step', start: 'Get started', replay: 'replay', step: 'Step {n}',
-    ghLink: 'Open source on GitHub',
-    k: ['select', 'take part', 'review and share', 'save', 'go further', 'customize', 'get started', 'allow'],
-    s: [
-      'Select text to format it, comment on it or ask AI.',
-      'Edit freely, then show the changes in red and green. Or comment.',
-      'Accept or restore changes in the Review, then export, with or without the review.',
-      'On your files, everything is saved automatically.',
-      'Add an image by starting a new line and clicking +.',
-      'In the settings: your name, and the actions in your selection bar.',
-      `On an HTML file or any web page, click the eraser{key}.`,
-      'Last step: allow access to files.',
-    ],
-    demo1: ['The total price shows up ', 'too late in the journey', '.'],
-    demo2: ['The price shows up ', 'too late', ': ', 'half of them', '4 out of 6', ' drop out.'],
-    modes: ['Edit', 'Comment'], showDiff: 'Show changes',
-    note2: 'Which step exactly?',
-    c1a: 'comment · ai · search', c1b: 'formatting · link · more',
-    c2: 'red and green, on demand', c3a: 'review: 2 to handle',
-    accept: 'Accept', reject: 'Restore', reply: 'Reply', rv: 'Review', rvSub: '1 change · 1 comment', modified: 'Changed',
-    xWith: 'With the review', xWithout: 'Without the review', xRead: 'A file to review', xReadSub: 'Readable without Gomme', xFile: 'A file to share', xFileSub: 'Everything in one .html',
-    export: 'Export HTML', typed: 'Add the P3 verbatim',
-    c4a: 'amber: changed', c4b: 'green: saved',
-    para5: 'Participants mostly book from their phone, often when short on time.',
-    c5: 'empty line → +',
-    w1: '.html file: saved in the file', w2: `web page: ${SAVE} downloads a copy`,
-    row7: 'Allow access to file URLs', c7: 'turn on once',
-    acts: ['Comment', 'Ask AI', 'Search', 'Bold', 'More', 'Highlight', 'Underline'], preview: 'preview', nameL: 'Your name', pseudo: 'Lisbon', typedName: 'Camille',
-    c6a: 'drag to choose', c6b: 'seen by your reviewers',
-    on: 'Access allowed: open an .html file, you’re all set.', off: 'File access not allowed.',
-    open: 'Open Gomme’s settings',
-  },
 };
 let lang = 'fr';
-const tr = (k) => T[lang][k];
+let L = globalThis.LHE_I18N.make('fr'); // remplacé par le catalogue de la langue choisie au démarrage
+const tr = (k) => L.tr(T.fr[k]);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 // ——— Moteur de scène : une boîte de 640 × 300 au centre de la carte, mise à l'échelle si l'écran est étroit ———
@@ -399,7 +367,7 @@ const SCENES = [
         <div class="body"><i style="width:55%;height:11px;background:#e4e4e7"></i><i></i><i style="width:90%"></i><i style="width:80%"></i><i style="width:65%"></i></div>
         <div class="mb t"><div class="bar"><span class="st">${BRAND}<span class="dot"></span></span><div class="modes"><span class="th" style="width:58px"></span><span class="cur">${esc(tr('modes')[0])}</span><span>${esc(tr('modes')[1])}</span></div></div></div></div>`;
       return win('w1', 'file:///…/rapport.html') + win('w2', 'https://exemple.fr/article')
-        + `<div class="lab t" style="left:16px">${esc(tr('w1'))}</div><div class="lab t" style="right:16px">${esc(tr('w2'))}</div>${KEY ? `<span class="key t">${KEY}</span>` : ''}${CURSOR}`;
+        + `<div class="lab t" style="left:16px">${esc(tr('w1'))}</div><div class="lab t" style="right:16px">${esc(tr('w2').replace('{save}', SAVE))}</div>${KEY ? `<span class="key t">${KEY}</span>` : ''}${CURSOR}`;
     },
     steps: [
       [0, () => mv(q('.w1 .ext'), 0.5, 0.5, { dx: -120, dy: 140 })],
@@ -433,7 +401,7 @@ const SCENES = [
       .s7 .open{height:34px;padding:0 14px;border:1px solid transparent;border-radius:8px;background:var(--ink);color:#fff;font-weight:500;font-size:13.5px;transition:scale .15s ease-out}
       .s7 .open:active{scale:.96}
       .s7 .open[hidden]{display:none}`,
-    html: () => `<div class="card7"><div class="row dim"><span>${lang === 'en' ? 'Site access' : 'Accès aux sites'}</span></div>
+    html: () => `<div class="card7"><div class="row dim"><span>${esc(L.t('Accès aux sites'))}</span></div>
       <div class="row"><span>${esc(tr('row7'))}</span><span class="tg" style="flex:none"></span></div></div>
       <div class="live"><p class="state" id="state" role="status"></p><button class="open" id="open" type="button">${esc(tr('open'))}</button></div>${CURSOR}`,
     steps: [
@@ -516,7 +484,8 @@ function go(i) {
 
 function build() {
   document.documentElement.lang = lang;
-  document.title = lang === 'en' ? 'Welcome to Gomme' : 'Bienvenue dans Gomme';
+  document.documentElement.dir = L.dir;
+  document.title = L.t('Bienvenue dans Gomme');
   $('skip').textContent = tr('skip');
   $('manifest').textContent = tr('manifest');
   $('ghLink').textContent = tr('ghLink');
@@ -543,8 +512,9 @@ function finish() {
 $('next').addEventListener('click', () => { if (cur === N - 1) finish(); else go(cur + 1); });
 $('skip').addEventListener('click', () => go(N - 1));
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowRight') go(cur + 1);
-  else if (e.key === 'ArrowLeft') go(cur - 1);
+  const fwd = L.dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight'; // de droite à gauche : la flèche gauche avance
+  if (e.key === fwd) go(cur + 1);
+  else if (e.key === (fwd === 'ArrowLeft' ? 'ArrowRight' : 'ArrowLeft')) go(cur - 1);
 });
 // En revenant sur l'onglet après avoir changé le réglage de Chrome.
 document.addEventListener('visibilitychange', () => { if (!document.hidden) checkAccess(); });
@@ -562,6 +532,6 @@ const start = () => {
 if (globalThis.LHE_SETTINGS) {
   globalThis.LHE_SETTINGS.store.get('lhe-settings').then((o) => {
     lang = globalThis.LHE_SETTINGS.normalize(o && o['lhe-settings']).lang; // choisie, sinon celle du navigateur
-    start();
+    globalThis.LHE_I18N.load(lang).then((d) => { L = globalThis.LHE_I18N.make(lang, d); start(); }, start);
   }, start);
 } else start();

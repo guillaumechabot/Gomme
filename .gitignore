@@ -2,3 +2,4 @@
 .claude/
 store/dist/
 *.zip
+tools/i18n/report/

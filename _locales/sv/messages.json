@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Gomme: comment and edit HTML docs"
+  },
+  "extDescription": {
+    "message": "Redigera, jämför och kommentera tillsammans i valfritt HTML-dokument: rapporter, artifacts, lokala filer, webbsidor."
+  },
+  "actionTitle": {
+    "message": "Gomme: redigera det här dokumentet"
+  },
+  "commandToggle": {
+    "message": "Aktivera / avsluta redigering"
+  },
+  "menuReview": {
+    "message": "Öppna panelen Granskning"
+  },
+  "menuSettings": {
+    "message": "Gomme-inställningar"
+  },
+  "unavailable": {
+    "message": "Gomme kan inte öppnas på den här sidan. Chrome skyddar sina egna sidor, Chrome webbshop och PDF-filer. Öppna en webbsida eller en .html-fil."
+  }
+}

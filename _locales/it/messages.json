@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Gomme: comment and edit HTML docs"
+  },
+  "extDescription": {
+    "message": "Modifica, confronta e commenta insieme in qualsiasi documento HTML: report, artifact, file locali, pagine web."
+  },
+  "actionTitle": {
+    "message": "Gomme: modifica questo documento"
+  },
+  "commandToggle": {
+    "message": "Attiva / disattiva la modifica"
+  },
+  "menuReview": {
+    "message": "Apri il pannello Revisione"
+  },
+  "menuSettings": {
+    "message": "Impostazioni di Gomme"
+  },
+  "unavailable": {
+    "message": "Gomme non può essere aperto su questa pagina. Chrome protegge le proprie pagine, il Chrome Web Store e i PDF. Apri una pagina web o un file .html."
+  }
+}

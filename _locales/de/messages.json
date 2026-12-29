@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Gomme: comment and edit HTML docs"
+  },
+  "extDescription": {
+    "message": "Bearbeiten, vergleichen und gemeinsam kommentieren – in jedem HTML: Berichte, Artifacts, lokale Dateien, Webseiten."
+  },
+  "actionTitle": {
+    "message": "Gomme: dieses Dokument bearbeiten"
+  },
+  "commandToggle": {
+    "message": "Bearbeitung ein-/ausschalten"
+  },
+  "menuReview": {
+    "message": "Bereich „Überprüfung“ öffnen"
+  },
+  "menuSettings": {
+    "message": "Gomme-Einstellungen"
+  },
+  "unavailable": {
+    "message": "Gomme kann auf dieser Seite nicht geöffnet werden. Chrome schützt seine eigenen Seiten, den Chrome Web Store und PDFs. Öffnen Sie eine Webseite oder eine .html-Datei."
+  }
+}

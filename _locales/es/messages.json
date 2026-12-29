@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Gomme: comment and edit HTML docs"
+  },
+  "extDescription": {
+    "message": "Edita, compara y comenta en equipo cualquier HTML: informes, artifacts, archivos locales y páginas web."
+  },
+  "actionTitle": {
+    "message": "Gomme: editar este documento"
+  },
+  "commandToggle": {
+    "message": "Activar / terminar la edición"
+  },
+  "menuReview": {
+    "message": "Abrir el panel Revisión"
+  },
+  "menuSettings": {
+    "message": "Ajustes de Gomme"
+  },
+  "unavailable": {
+    "message": "Gomme no puede abrirse en esta página. Chrome protege sus propias páginas, la Chrome Web Store y los PDF. Abre una página web o un archivo .html."
+  }
+}

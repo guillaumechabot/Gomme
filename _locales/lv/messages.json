@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Gomme: comment and edit HTML docs"
+  },
+  "extDescription": {
+    "message": "Rediģējiet, salīdziniet un komentējiet kopā jebkurā HTML dokumentā: atskaitēs, artefaktos, lokālos failos, tīmekļa lapās."
+  },
+  "actionTitle": {
+    "message": "Gomme: rediģēt šo dokumentu"
+  },
+  "commandToggle": {
+    "message": "Ieslēgt / izslēgt rediģēšanu"
+  },
+  "menuReview": {
+    "message": "Atvērt paneli Pārskats"
+  },
+  "menuSettings": {
+    "message": "Gomme iestatījumi"
+  },
+  "unavailable": {
+    "message": "Gomme nevar atvērties šajā lapā. Chrome aizsargā savas lapas, Chrome Web Store un PDF failus. Atveriet tīmekļa lapu vai .html failu."
+  }
+}

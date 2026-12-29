@@ -1,3 +1,4 @@
+importScripts('i18n.js'); // langues et catalogues de traduction
 // Clic sur l'icône (ou ⌥⇧G) : bascule l'édition dans l'onglet courant.
 // Fichiers locaux : le script est déjà chargé. Pages web : il est injecté à ce moment-là seulement
 // (permission activeTab : aucun accès aux sites tant qu'on ne clique pas).
@@ -80,6 +81,12 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   // Seuls les scripts de Gomme lui-même sont écoutés (la doc : ne pas faire confiance aux messages reçus).
   if (!msg || typeof msg.type !== 'string' || sender.id !== chrome.runtime.id) return;
+  // Catalogue de traduction pour l'éditeur (un script de page ne lit pas les fichiers de l'extension lui-même).
+  if (msg.type === 'lhe-i18n') {
+    if (!globalThis.LHE_I18N || !LHE_I18N.isLang(msg.lang)) { reply({}); return; }
+    LHE_I18N.load(msg.lang).then(reply, () => reply({}));
+    return true; // réponse asynchrone
+  }
   // Réglages, éventuellement sur une section (⌘/ → Raccourcis) : la cible passe par storage.session.
   if (msg.type === 'lhe-options') {
     const goto = /^[a-z-]{1,30}$/.test(msg.goto || '') ? msg.goto : '';
@@ -168,7 +175,7 @@ chrome.action.onClicked.addListener(async (tab) => {
     await toggle(tab.id);
   } catch {
     try {
-      await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['settings.js', 'i18n.js', 'content.js'] });
+      await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['i18n.js', 'settings.js', 'content.js'] });
       await toggle(tab.id);
     } catch {
       chrome.action.setBadgeBackgroundColor({ tabId: tab.id, color: '#dc2626' });

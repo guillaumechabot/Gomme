@@ -1,0 +1,3468 @@
+[
+  {
+    "key": " : ",
+    "en": ": ",
+    "where": [
+      "welcome.js:T.demo2"
+    ],
+    "vars": [],
+    "note": "Morceau 3 de la phrase d'exemple : deux-points avec les espaces de la langue."
+  },
+  {
+    "key": " abandonnent.",
+    "en": " drop out.",
+    "where": [
+      "welcome.js:T.demo2"
+    ],
+    "vars": [],
+    "note": "Morceau 6, fin de la phrase d'exemple."
+  },
+  {
+    "key": ".",
+    "en": ".",
+    "where": [
+      "welcome.js:T.demo1"
+    ],
+    "vars": [],
+    "note": "Fin de phrase : le point de la langue."
+  },
+  {
+    "key": "“anglais”",
+    "en": "“English”",
+    "where": [
+      "content.js:1697"
+    ],
+    "vars": []
+  },
+  {
+    "key": "\"droits\"",
+    "en": "\"straight\"",
+    "where": [
+      "content.js:1698"
+    ],
+    "vars": []
+  },
+  {
+    "key": "« {name} » a été modifié ailleurs",
+    "en": "“{name}” was changed elsewhere",
+    "where": [
+      "content.js:2551"
+    ],
+    "vars": [
+      "name"
+    ]
+  },
+  {
+    "key": "« {name} » ne contient pas ce document. Choisissez ce dossier :\n{path}",
+    "en": "“{name}” doesn’t contain this document. Choose this folder:\n{path}",
+    "where": [
+      "content.js:2262"
+    ],
+    "vars": [
+      "name",
+      "path"
+    ]
+  },
+  {
+    "key": "« français »",
+    "en": "« French »",
+    "where": [
+      "content.js:1696"
+    ],
+    "vars": []
+  },
+  {
+    "key": "{h}h{m}",
+    "en": "{h}.{m}",
+    "where": [
+      "content.js:100"
+    ],
+    "vars": [
+      "h",
+      "m"
+    ]
+  },
+  {
+    "key": "{mod}{shift}U, ou coller / glisser",
+    "en": "{mod}{shift}U, or paste / drag",
+    "where": [
+      "settings.js:SHORTCUTS.images"
+    ],
+    "vars": [
+      "mod",
+      "shift"
+    ]
+  },
+  {
+    "key": "{n} changement",
+    "en": "{n} change",
+    "where": [
+      "content.js:3858"
+    ],
+    "vars": [
+      "n"
+    ],
+    "plural": "one",
+    "pair": "{n} changements"
+  },
+  {
+    "key": "{n} changements",
+    "en": "{n} changes",
+    "where": [
+      "content.js:3858"
+    ],
+    "vars": [
+      "n"
+    ],
+    "plural": "other",
+    "pair": "{n} changement"
+  },
+  {
+    "key": "{n} commentaire",
+    "en": "{n} comment",
+    "where": [
+      "content.js:2842",
+      "content.js:3859"
+    ],
+    "vars": [
+      "n"
+    ],
+    "plural": "one",
+    "pair": "{n} commentaires"
+  },
+  {
+    "key": "{n} commentaires",
+    "en": "{n} comments",
+    "where": [
+      "content.js:2842",
+      "content.js:3859"
+    ],
+    "vars": [
+      "n"
+    ],
+    "plural": "other",
+    "pair": "{n} commentaire"
+  },
+  {
+    "key": "{n} images introuvables : vérifiez le dossier img/",
+    "en": "{n} images not found: check the img/ folder",
+    "where": [
+      "content.js:2596"
+    ],
+    "vars": [
+      "n"
+    ],
+    "plural": "other",
+    "pair": "1 image introuvable : vérifiez le dossier img/"
+  },
+  {
+    "key": "{n} images ou styles non intégrés",
+    "en": "{n} images or styles not included",
+    "where": [
+      "content.js:2889",
+      "content.js:2915"
+    ],
+    "vars": [
+      "n"
+    ],
+    "plural": "other",
+    "pair": "1 image ou style non intégré"
+  },
+  {
+    "key": "{names} a aussi ce document ouvert. Le dernier à enregistrer remplace la version de l’autre.",
+    "en": "{names} also has this document open. Whoever saves last replaces the other’s version.",
+    "where": [
+      "content.js:688"
+    ],
+    "vars": [
+      "names"
+    ]
+  },
+  {
+    "key": "{names} aussi",
+    "en": "{names} too",
+    "where": [
+      "content.js:687"
+    ],
+    "vars": [
+      "names"
+    ]
+  },
+  {
+    "key": "{names} édite aussi ce document (depuis {time}) : mettez-vous d’accord avant d’enregistrer",
+    "en": "{names} is also editing this document (since {time}): agree on who saves first",
+    "where": [
+      "content.js:4287"
+    ],
+    "vars": [
+      "names",
+      "time"
+    ]
+  },
+  {
+    "key": "{names} l’a ouvert en édition (depuis {time}).\nSi vous enregistrez tous les deux, le dernier enregistrement remplace l’autre.",
+    "en": "{names} has it open for editing (since {time}).\nIf you both save, the last save replaces the other.",
+    "where": [
+      "content.js:2562"
+    ],
+    "vars": [
+      "names",
+      "time"
+    ]
+  },
+  {
+    "key": "1 changement · 1 commentaire",
+    "en": "1 change · 1 comment",
+    "where": [
+      "welcome.js:T.rvSub"
+    ],
+    "vars": []
+  },
+  {
+    "key": "1 image introuvable : vérifiez le dossier img/",
+    "en": "1 image not found: check the img/ folder",
+    "where": [
+      "content.js:2596"
+    ],
+    "vars": [],
+    "plural": "one",
+    "pair": "{n} images introuvables : vérifiez le dossier img/"
+  },
+  {
+    "key": "1 image ou style non intégré",
+    "en": "1 image or style not included",
+    "where": [
+      "content.js:2889",
+      "content.js:2915"
+    ],
+    "vars": [],
+    "plural": "one",
+    "pair": "{n} images ou styles non intégrés"
+  },
+  {
+    "key": "4 sur 6",
+    "en": "4 out of 6",
+    "where": [
+      "welcome.js:T.demo2"
+    ],
+    "vars": [],
+    "note": "Morceau 5 (texte ajouté, remplace « la moitié »)."
+  },
+  {
+    "key": "à activer une fois",
+    "en": "turn on once",
+    "where": [
+      "welcome.js:T.c7"
+    ],
+    "vars": []
+  },
+  {
+    "key": "à partager",
+    "en": "to share",
+    "where": [
+      "content.js:105",
+      "content.js:4321",
+      "content.js:95"
+    ],
+    "vars": []
+  },
+  {
+    "key": "à relire",
+    "en": "to review",
+    "where": [
+      "content.js:104",
+      "content.js:4319",
+      "content.js:95"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Accepter les {n} suggestions ?",
+    "en": "Accept all {n} suggestions?",
+    "where": [
+      "content.js:4017"
+    ],
+    "vars": [
+      "n"
+    ]
+  },
+  {
+    "key": "Accès autorisé",
+    "en": "Access allowed",
+    "where": [
+      "options.js:T.accOn"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Accès autorisé : ouvrez un fichier .html, c’est prêt.",
+    "en": "Access allowed: open an .html file, you’re all set.",
+    "where": [
+      "welcome.js:T.on"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Accès aux fichiers non autorisé.",
+    "en": "File access not allowed.",
+    "where": [
+      "welcome.js:T.off"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Accès aux sites",
+    "en": "Site access",
+    "where": [
+      "welcome.js:404"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Accès non autorisé",
+    "en": "Access not allowed",
+    "where": [
+      "options.js:T.accOff"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Actions",
+    "en": "Actions",
+    "where": [
+      "options.js:T.actionsL"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Activer Gomme",
+    "en": "Turn Gomme on",
+    "where": [
+      "options.js:T.chromeL"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Activer l’enregistrement automatique",
+    "en": "Turn on automatic saving",
+    "where": [
+      "content.js:675"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Activés",
+    "en": "On",
+    "where": [
+      "options.js:T.soundOn"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Activez ici",
+    "en": "Turn on here",
+    "where": [
+      "options.js:T.shotHere",
+      "sidepanel.js:T.accHere"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Activez l’édition de ce document pour afficher sa revue",
+    "en": "Turn on editing for this document to see its review",
+    "where": [
+      "sidepanel.js:T.idle"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Adresse",
+    "en": "URL",
+    "where": [
+      "options.js:T.url"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Adresse de l’assistant invalide : corrigez-la dans les réglages de l’extension",
+    "en": "Invalid assistant URL: fix it in the extension settings",
+    "where": [
+      "content.js:1755"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Adresse de recherche invalide : corrigez-la dans les réglages de l’extension",
+    "en": "Invalid search URL: fix it in the extension settings",
+    "where": [
+      "content.js:1845"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Adresse du lien (vide pour retirer) :",
+    "en": "Link URL (leave empty to remove):",
+    "where": [
+      "content.js:1948"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Affiché sur vos versions et commentaires. Laissé vide, vous signez avec la ville affichée, tirée au hasard pour vous.",
+    "en": "Shown on your versions and comments. Left empty, you sign with the city shown, drawn at random for you.",
+    "where": [
+      "options.js:T.nameHint"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Afficher les changements",
+    "en": "Show changes",
+    "where": [
+      "content.js:3866",
+      "welcome.js:T.showDiff"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Afficher les changements ({n})",
+    "en": "Show changes ({n})",
+    "where": [
+      "content.js:2841"
+    ],
+    "vars": [
+      "n"
+    ]
+  },
+  {
+    "key": "Ajouté",
+    "en": "Added",
+    "where": [
+      "content.js:3713"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Ajouter des images à côté (crée une grille)",
+    "en": "Add images alongside (creates a grid)",
+    "where": [
+      "content.js:1257"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Ajouter des images à la grille",
+    "en": "Add images to the grid",
+    "where": [
+      "content.js:1257"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Ajouter le verbatim de P3",
+    "en": "Add the P3 verbatim",
+    "where": [
+      "welcome.js:T.typed"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Ajouter un lien",
+    "en": "Add link",
+    "where": [
+      "settings.js:ACTIONS.link"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Ajouter un lien ({k})",
+    "en": "Add link ({k})",
+    "where": [
+      "content.js:1688"
+    ],
+    "vars": [
+      "k"
+    ]
+  },
+  {
+    "key": "Ajouter une colonne à droite",
+    "en": "Add a column to the right",
+    "where": [
+      "content.js:1249"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Ajouter une image",
+    "en": "Add an image",
+    "where": [
+      "content.js:1706",
+      "content.js:4124"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Ajouter une ligne dessous",
+    "en": "Add a row below",
+    "where": [
+      "content.js:1248"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Ajoutez une image en commençant une nouvelle ligne et en cliquant sur +.",
+    "en": "Add an image by starting a new line and clicking +.",
+    "where": [
+      "welcome.js:T.s"
+    ],
+    "vars": []
+  },
+  {
+    "key": "aller plus loin",
+    "en": "go further",
+    "where": [
+      "welcome.js:T.k"
+    ],
+    "vars": []
+  },
+  {
+    "key": "ambre : modifié",
+    "en": "amber: changed",
+    "where": [
+      "welcome.js:T.c4a"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Annuler",
+    "en": "Cancel",
+    "where": [
+      "content.js:2226",
+      "content.js:3747",
+      "content.js:3883"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Annuler · rétablir",
+    "en": "Undo · redo",
+    "where": [
+      "settings.js:SHORTCUTS.general"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Anonyme",
+    "en": "Anonymous",
+    "where": [
+      "content.js:3851"
+    ],
+    "vars": [],
+    "note": "Nom affiché pour une personne sans nom ni pseudonyme."
+  },
+  {
+    "key": "aperçu",
+    "en": "preview",
+    "where": [
+      "welcome.js:T.preview"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Aperçu",
+    "en": "Preview",
+    "where": [
+      "options.js:T.previewL"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Apparence",
+    "en": "Appearance",
+    "where": [
+      "options.js:T.lookH"
+    ],
+    "vars": []
+  },
+  {
+    "key": "application web connue (messagerie, suite bureautique, outil collaboratif, réseau social)",
+    "en": "known web app (email, office suite, collaboration tool, social network)",
+    "where": [
+      "content.js:819"
+    ],
+    "vars": []
+  },
+  {
+    "key": "appui long",
+    "en": "long press",
+    "where": [
+      "settings.js:SHORTCUTS.selection"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Assistant",
+    "en": "Assistant",
+    "where": [
+      "options.js:T.assistant"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Attention : {notes}.",
+    "en": "Warning: {notes}.",
+    "where": [
+      "content.js:4288"
+    ],
+    "vars": [
+      "notes"
+    ]
+  },
+  {
+    "key": "Attention : ce n’est pas le dossier Téléchargements du Mac, mais celui qui est dans « {parent} ».",
+    "en": "Note: this isn’t your Mac’s Downloads folder, but the one inside “{parent}”.",
+    "where": [
+      "content.js:2347"
+    ],
+    "vars": [
+      "parent"
+    ]
+  },
+  {
+    "key": "Attention : cette page se modifie toute seule. Vos modifications risquent d’être écrasées.",
+    "en": "Warning: this page changes on its own. Your edits may be overwritten.",
+    "where": [
+      "content.js:845"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Au clavier",
+    "en": "From the keyboard",
+    "where": [
+      "settings.js:SHORTCUTS.selection"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Aucun document en cours",
+    "en": "No document",
+    "where": [
+      "sidepanel.js:T.noneH"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Aucun dossier choisi",
+    "en": "No folder chosen",
+    "where": [
+      "content.js:2224"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Aucun fichier choisi",
+    "en": "No file chosen",
+    "where": [
+      "content.js:2321"
+    ],
+    "vars": []
+  },
+  {
+    "key": "aucun pour l’instant",
+    "en": "none yet",
+    "where": [
+      "options.js:T.noKey"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Aucune modification",
+    "en": "No changes",
+    "where": [
+      "content.js:673",
+      "content.js:678"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Aucune révision en cours",
+    "en": "No review in progress",
+    "where": [
+      "content.js:3887"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Auteur",
+    "en": "Author",
+    "where": [
+      "options.js:T.tabAuthor"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Auto",
+    "en": "Auto",
+    "where": [
+      "options.js:T.auto"
+    ],
+    "vars": []
+  },
+  {
+    "key": "autoriser",
+    "en": "allow",
+    "where": [
+      "welcome.js:T.k"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Autoriser en navigation privée",
+    "en": "Allow in Incognito",
+    "where": [
+      "options.js:T.shotIncog",
+      "sidepanel.js:T.accIncog"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Autoriser l’accès aux fichiers locaux",
+    "en": "Allow access to local files",
+    "where": [
+      "sidepanel.js:T.accH"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Autoriser l’accès aux URL de fichier",
+    "en": "Allow access to file URLs",
+    "where": [
+      "options.js:T.shotFiles",
+      "sidepanel.js:T.accFiles",
+      "welcome.js:T.row7"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Avec la revue",
+    "en": "With the review",
+    "where": [
+      "welcome.js:T.xWith"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Barre de sélection",
+    "en": "Selection bar",
+    "where": [
+      "options.js:T.actionsH",
+      "settings.js:SHORTCUTS.selection"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Bienvenue dans Gomme",
+    "en": "Welcome to Gomme",
+    "where": [
+      "welcome.js:488"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Camille",
+    "en": "Camille",
+    "where": [
+      "welcome.js:T.typedName"
+    ],
+    "vars": [],
+    "note": "Prénom d'exemple tapé dans la présentation : un prénom courant de la langue, épicène si possible."
+  },
+  {
+    "key": "Ce document charge du JavaScript ({names}) : après sauvegarde, vérifiez que les éléments générés ne sont pas figés.",
+    "en": "This document loads JavaScript ({names}): after saving, check that generated elements have not been frozen.",
+    "where": [
+      "content.js:812"
+    ],
+    "vars": [
+      "names"
+    ]
+  },
+  {
+    "key": "Ce fichier contient {n} suggestions de l’ancien mode Suggérer.",
+    "en": "This file has {n} suggestions from the old Suggest mode.",
+    "where": [
+      "content.js:3876"
+    ],
+    "vars": [
+      "n"
+    ],
+    "plural": "other",
+    "pair": "Ce fichier contient 1 suggestion de l’ancien mode Suggérer."
+  },
+  {
+    "key": "Ce fichier contient 1 suggestion de l’ancien mode Suggérer.",
+    "en": "This file has 1 suggestion from the old Suggest mode.",
+    "where": [
+      "content.js:3876"
+    ],
+    "vars": [],
+    "plural": "one",
+    "pair": "Ce fichier contient {n} suggestions de l’ancien mode Suggérer."
+  },
+  {
+    "key": "Ce n’est pas ce document",
+    "en": "That’s not this document",
+    "where": [
+      "content.js:2335"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Ce n’est pas le dossier du document",
+    "en": "This isn’t the document’s folder",
+    "where": [
+      "content.js:2261"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Cellule suivante (ajoute une ligne à la fin)",
+    "en": "Next cell (adds a row at the end)",
+    "where": [
+      "settings.js:SHORTCUTS.tables"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Changements affichés : la page est en lecture seule. Échap pour revenir au texte.",
+    "en": "Changes are shown: the page is read-only. Press Esc to go back to the text.",
+    "where": [
+      "content.js:3454"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Changer de nom",
+    "en": "Change name",
+    "where": [
+      "content.js:3852"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Choisir le fichier",
+    "en": "Choose the file",
+    "where": [
+      "content.js:2226",
+      "content.js:2310"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Choisir un autre dossier",
+    "en": "Choose another folder",
+    "where": [
+      "content.js:2263"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Choisir un autre fichier",
+    "en": "Choose another file",
+    "where": [
+      "content.js:2337"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Choisissez « {name} », dans {path}.",
+    "en": "Choose “{name}”, in {path}.",
+    "where": [
+      "content.js:2336"
+    ],
+    "vars": [
+      "name",
+      "path"
+    ]
+  },
+  {
+    "key": "Chrome n’enregistre pas dans ce dossier ({path}). {k} télécharge une copie.",
+    "en": "Chrome doesn’t save to this folder ({path}). {k} downloads a copy.",
+    "where": [
+      "content.js:680"
+    ],
+    "vars": [
+      "path",
+      "k"
+    ]
+  },
+  {
+    "key": "Chrome ne donne pas accès au dossier « {folder} » en entier : il vous demandera une seule fois de choisir le fichier lui-même, « {name} ».",
+    "en": "Chrome doesn’t give access to the whole “{folder}” folder: it will ask you once to choose the file itself, “{name}”.",
+    "where": [
+      "content.js:2309"
+    ],
+    "vars": [
+      "folder",
+      "name"
+    ]
+  },
+  {
+    "key": "Chrome ne peut pas écrire dans « {name} »",
+    "en": "Chrome can’t write to “{name}”",
+    "where": [
+      "content.js:2243"
+    ],
+    "vars": [
+      "name"
+    ]
+  },
+  {
+    "key": "Chrome vous demandera une seule fois de choisir son dossier : « {folder} » ({path})",
+    "en": "Chrome will ask you once to choose its folder: “{folder}” ({path})",
+    "where": [
+      "content.js:2202"
+    ],
+    "vars": [
+      "folder",
+      "path"
+    ]
+  },
+  {
+    "key": "Clair",
+    "en": "Light",
+    "where": [
+      "options.js:T.light"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Clarifier ce texte",
+    "en": "Clarify this text",
+    "where": [
+      "settings.js:PROMPTS"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Cliquez sur une image pour la sélectionner, glissez-la pour la déplacer. Les légendes vides ne sont pas enregistrées.",
+    "en": "Click an image to select it, drag it to move it. Empty captions are not saved.",
+    "where": [
+      "content.js:493"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Code ouvert sur GitHub",
+    "en": "Open source on GitHub",
+    "where": [
+      "welcome.js:T.ghLink"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Collage refusé par Chrome : utilisez {k}",
+    "en": "Paste blocked by Chrome: use {k}",
+    "where": [
+      "content.js:1670"
+    ],
+    "vars": [
+      "k"
+    ]
+  },
+  {
+    "key": "Coller",
+    "en": "Paste",
+    "where": [
+      "content.js:1683",
+      "settings.js:ACTIONS.paste"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Coller sans format",
+    "en": "Paste as plain text",
+    "where": [
+      "content.js:1701",
+      "settings.js:ACTIONS.pastePlain"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Coller sans mise en forme",
+    "en": "Paste without formatting",
+    "where": [
+      "settings.js:SHORTCUTS.text"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Colonne",
+    "en": "Column",
+    "where": [
+      "content.js:1249"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Colonnes",
+    "en": "Columns",
+    "where": [
+      "content.js:1259"
+    ],
+    "vars": []
+  },
+  {
+    "key": "commencer",
+    "en": "get started",
+    "where": [
+      "welcome.js:T.k"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Commencer",
+    "en": "Get started",
+    "where": [
+      "welcome.js:T.start"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Comment ça marche",
+    "en": "How it works",
+    "where": [
+      "content.js:3856"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Commentaires",
+    "en": "Comments",
+    "where": [
+      "content.js:2850"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Commenter",
+    "en": "Comment",
+    "where": [
+      "content.js:3883",
+      "content.js:499",
+      "settings.js:ACTIONS.comment",
+      "welcome.js:T.acts",
+      "welcome.js:T.modes"
+    ],
+    "vars": []
+  },
+  {
+    "key": "commenter · ia · rechercher",
+    "en": "comment · ai · search",
+    "where": [
+      "welcome.js:T.c1a"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Commenter ce paragraphe",
+    "en": "Comment on this paragraph",
+    "where": [
+      "content.js:4063"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Commenter ce tableau",
+    "en": "Comment on this table",
+    "where": [
+      "content.js:4063"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Commenter cette image",
+    "en": "Comment on this image",
+    "where": [
+      "content.js:4063"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Commenter l’image ({k})",
+    "en": "Comment on the image ({k})",
+    "where": [
+      "content.js:1262"
+    ],
+    "vars": [
+      "k"
+    ]
+  },
+  {
+    "key": "Commenter la sélection",
+    "en": "Comment on the selection",
+    "where": [
+      "settings.js:SHORTCUTS.review"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Commenter la sélection ({k})",
+    "en": "Comment on selection ({k})",
+    "where": [
+      "content.js:1676"
+    ],
+    "vars": [
+      "k"
+    ]
+  },
+  {
+    "key": "Commenter le tableau",
+    "en": "Comment on the table",
+    "where": [
+      "content.js:1250"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Comparer avec",
+    "en": "Compare with",
+    "where": [
+      "content.js:3732"
+    ],
+    "vars": []
+  },
+  {
+    "key": "composants isolés (Shadow DOM) dont le texte n’est pas modifiable",
+    "en": "isolated components (Shadow DOM) whose text cannot be edited",
+    "where": [
+      "content.js:825"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Consignes",
+    "en": "Prompts",
+    "where": [
+      "options.js:T.prompts"
+    ],
+    "vars": []
+  },
+  {
+    "key": "contenu dans des cadres (iframes) non modifiables",
+    "en": "content inside frames (iframes) that cannot be edited",
+    "where": [
+      "content.js:826"
+    ],
+    "vars": []
+  },
+  {
+    "key": "contenu dessiné (canvas), non modifiable",
+    "en": "drawn content (canvas), cannot be edited",
+    "where": [
+      "content.js:827"
+    ],
+    "vars": []
+  },
+  {
+    "key": "copie",
+    "en": "copy",
+    "where": [
+      "content.js:103",
+      "content.js:70"
+    ],
+    "vars": [],
+    "note": "Mot ajouté au nom du fichier téléchargé depuis une page web : « titre (copie).html ». Pas de caractère interdit dans un nom de fichier."
+  },
+  {
+    "key": "Copie refusée par Chrome : copiez le texte vous-même",
+    "en": "Chrome blocked copying: copy the text yourself",
+    "where": [
+      "content.js:1757"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Copier",
+    "en": "Copy",
+    "where": [
+      "content.js:1682",
+      "settings.js:ACTIONS.copy"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Corriger l’orthographe et la grammaire",
+    "en": "Fix spelling and grammar",
+    "where": [
+      "settings.js:PROMPTS"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Couper",
+    "en": "Cut",
+    "where": [
+      "content.js:1681",
+      "settings.js:ACTIONS.cut"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Coupés",
+    "en": "Off",
+    "where": [
+      "options.js:T.soundOff"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Ctrl+",
+    "en": "Ctrl+",
+    "where": [
+      "content.js:72"
+    ],
+    "vars": [],
+    "note": "Nom de la touche Contrôle sur un clavier PC, suivi de +, tel qu'écrit dans la langue (Strg+ en allemand, Ctrl+ sinon)."
+  },
+  {
+    "key": "Dans les réglages : votre nom, et les actions de votre barre de sélection.",
+    "en": "In the settings: your name, and the actions in your selection bar.",
+    "where": [
+      "welcome.js:T.s"
+    ],
+    "vars": []
+  },
+  {
+    "key": "de {name}, le {date} à {time}",
+    "en": "from {name}, {date} at {time}",
+    "where": [
+      "content.js:2837"
+    ],
+    "vars": [
+      "name",
+      "date",
+      "time"
+    ]
+  },
+  {
+    "key": "De petits clics quand vous changez de mode, ouvrez le menu Exporter, exportez ou enregistrez avec ⌘S.",
+    "en": "Small clicks when you switch modes, open the Export menu, export, or save with ⌘S.",
+    "where": [
+      "options.js:T.soundHint"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Début de phrase",
+    "en": "Sentence case",
+    "where": [
+      "content.js:1693"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Demande copiée : collez-la dans l’assistant ({k})",
+    "en": "Request copied: paste it into the assistant ({k})",
+    "where": [
+      "content.js:1757"
+    ],
+    "vars": [
+      "k"
+    ]
+  },
+  {
+    "key": "Demander à l’IA",
+    "en": "Ask AI",
+    "where": [
+      "content.js:1708",
+      "settings.js:ACTIONS.ai",
+      "welcome.js:T.acts"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Déplacer",
+    "en": "Move",
+    "where": [
+      "options.js:T.move"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Déplacer à droite ({k})",
+    "en": "Move right ({k})",
+    "where": [
+      "content.js:1256"
+    ],
+    "vars": [
+      "k"
+    ]
+  },
+  {
+    "key": "Déplacer à gauche ({k})",
+    "en": "Move left ({k})",
+    "where": [
+      "content.js:1256"
+    ],
+    "vars": [
+      "k"
+    ]
+  },
+  {
+    "key": "Depuis la version d’origine · {when}",
+    "en": "Since the original version · {when}",
+    "where": [
+      "content.js:3723"
+    ],
+    "vars": [
+      "when"
+    ]
+  },
+  {
+    "key": "Depuis la version de {name} · {when}",
+    "en": "Since {name}’s version · {when}",
+    "where": [
+      "content.js:3724"
+    ],
+    "vars": [
+      "name",
+      "when"
+    ]
+  },
+  {
+    "key": "Depuis votre version · {when}",
+    "en": "Since your version · {when}",
+    "where": [
+      "content.js:3724"
+    ],
+    "vars": [
+      "when"
+    ]
+  },
+  {
+    "key": "Dernière étape : autorisez l’accès aux fichiers.",
+    "en": "Last step: allow access to files.",
+    "where": [
+      "welcome.js:T.s"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Descendre ({k}), ou glisser",
+    "en": "Move down ({k}), or drag",
+    "where": [
+      "content.js:1255"
+    ],
+    "vars": [
+      "k"
+    ]
+  },
+  {
+    "key": "Descendre la grille ({k}), ou glisser",
+    "en": "Move grid down ({k}), or drag",
+    "where": [
+      "content.js:1255"
+    ],
+    "vars": [
+      "k"
+    ]
+  },
+  {
+    "key": "Dupliquer ({k})",
+    "en": "Duplicate ({k})",
+    "where": [
+      "content.js:1263"
+    ],
+    "vars": [
+      "k"
+    ]
+  },
+  {
+    "key": "Échec de l’enregistrement : {err}",
+    "en": "Save failed: {err}",
+    "where": [
+      "content.js:2612"
+    ],
+    "vars": [
+      "err"
+    ]
+  },
+  {
+    "key": "Échec de l’export : {err}",
+    "en": "Export failed: {err}",
+    "where": [
+      "content.js:2894",
+      "content.js:2918"
+    ],
+    "vars": [
+      "err"
+    ]
+  },
+  {
+    "key": "Écriture impossible dans le dossier ({err}) : version autonome téléchargée.",
+    "en": "Could not write to the folder ({err}): standalone version downloaded.",
+    "where": [
+      "content.js:2610"
+    ],
+    "vars": [
+      "err"
+    ]
+  },
+  {
+    "key": "Éditer",
+    "en": "Edit",
+    "where": [
+      "content.js:499",
+      "welcome.js:T.modes"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Éditez librement, puis affichez les changements en rouge et vert. Ou commentez.",
+    "en": "Edit freely, then show the changes in red and green. Or comment.",
+    "where": [
+      "welcome.js:T.s"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Éditez, comparez, commentez. À plusieurs, sur n’importe quel HTML.",
+    "en": "Edit, compare, comment. Together, on any HTML.",
+    "where": [
+      "options.js:T.tagline",
+      "welcome.js:T.tagline"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Édition inactive",
+    "en": "Editing is off",
+    "where": [
+      "sidepanel.js:T.idleH"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Enregistré",
+    "en": "Saved",
+    "where": [
+      "content.js:498",
+      "options.js:T.saved"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Enregistré à {time}",
+    "en": "Saved at {time}",
+    "where": [
+      "content.js:678",
+      "options.js:T.savedAt"
+    ],
+    "vars": [
+      "time"
+    ]
+  },
+  {
+    "key": "Enregistrement automatique",
+    "en": "Saved automatically",
+    "where": [
+      "options.js:T.autosave"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Enregistrement automatique suspendu : {err}. {k} pour réessayer.",
+    "en": "Automatic saving paused: {err}. {k} to try again.",
+    "where": [
+      "content.js:2603"
+    ],
+    "vars": [
+      "err",
+      "k"
+    ]
+  },
+  {
+    "key": "Enregistrement en pause · reprendre",
+    "en": "Saving paused · resume",
+    "where": [
+      "content.js:676"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Enregistrement…",
+    "en": "Saving…",
+    "where": [
+      "content.js:674"
+    ],
+    "vars": []
+  },
+  {
+    "key": "enregistrer",
+    "en": "save",
+    "where": [
+      "welcome.js:T.k"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Enregistrer dans le fichier",
+    "en": "Save to file",
+    "where": [
+      "content.js:2203"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Enregistrer directement dans « {name} » ?",
+    "en": "Save directly into “{name}”?",
+    "where": [
+      "content.js:2201",
+      "content.js:2307"
+    ],
+    "vars": [
+      "name"
+    ]
+  },
+  {
+    "key": "Enregistrer maintenant (sinon automatique)",
+    "en": "Save now (otherwise automatic)",
+    "where": [
+      "settings.js:SHORTCUTS.general"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Enregistrer quand même",
+    "en": "Save anyway",
+    "where": [
+      "content.js:2563"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Entrée pour valider, Échap pour annuler. Sans nom, vous apparaissez comme « {name} ».",
+    "en": "Enter to confirm, Esc to cancel. Without a name, you appear as “{name}”.",
+    "where": [
+      "content.js:3851"
+    ],
+    "vars": [
+      "name"
+    ]
+  },
+  {
+    "key": "Étape {n}",
+    "en": "Step {n}",
+    "where": [
+      "welcome.js:T.step"
+    ],
+    "vars": [
+      "n"
+    ]
+  },
+  {
+    "key": "Étape précédente",
+    "en": "Previous step",
+    "where": [
+      "welcome.js:T.prev"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Exemple",
+    "en": "Example",
+    "where": [
+      "options.js:T.example"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Exporter avec {n} suggestions en attente ?",
+    "en": "Export with {n} pending suggestions?",
+    "where": [
+      "content.js:2674"
+    ],
+    "vars": [
+      "n"
+    ],
+    "plural": "other",
+    "pair": "Exporter avec 1 suggestion en attente ?"
+  },
+  {
+    "key": "Exporter avec 1 suggestion en attente ?",
+    "en": "Export with 1 pending suggestion?",
+    "where": [
+      "content.js:2674"
+    ],
+    "vars": [],
+    "plural": "one",
+    "pair": "Exporter avec {n} suggestions en attente ?"
+  },
+  {
+    "key": "Exporter HTML",
+    "en": "Export HTML",
+    "where": [
+      "content.js:501",
+      "welcome.js:T.export"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Exporter la version propre",
+    "en": "Export the clean copy",
+    "where": [
+      "settings.js:SHORTCUTS.general"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Exporter quand même",
+    "en": "Export anyway",
+    "where": [
+      "content.js:2677"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Exporter une version à relire ou une version propre",
+    "en": "Export a review copy or a clean copy",
+    "where": [
+      "content.js:501"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Fermer",
+    "en": "Close",
+    "where": [
+      "content.js:2245",
+      "content.js:2255",
+      "content.js:2323",
+      "content.js:3857",
+      "content.js:4124"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Fichier : {path}",
+    "en": "File: {path}",
+    "where": [
+      "content.js:681"
+    ],
+    "vars": [
+      "path"
+    ]
+  },
+  {
+    "key": "fichier .html : enregistré dans le fichier",
+    "en": ".html file: saved in the file",
+    "where": [
+      "welcome.js:T.w1"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Fichiers locaux",
+    "en": "Local files",
+    "where": [
+      "options.js:T.filesH"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Garde les changements et commentaires. Lisible sans Gomme.",
+    "en": "Keeps changes and comments. Readable without Gomme.",
+    "where": [
+      "content.js:505"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Garder l’autre version",
+    "en": "Keep the other version",
+    "where": [
+      "content.js:2553"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Gemini n’accepte pas de texte dans l’adresse : Gomme copie la demande, ouvre Gemini, et vous collez (⌘V).",
+    "en": "Gemini doesn’t accept text in its URL: Gomme copies the request, opens Gemini, and you paste (⌘V).",
+    "where": [
+      "options.js:T.aiPasteHint"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Général",
+    "en": "General",
+    "where": [
+      "options.js:T.tabGeneral",
+      "settings.js:SHORTCUTS.general"
+    ],
+    "vars": []
+  },
+  {
+    "key": "glisser pour choisir",
+    "en": "drag to choose",
+    "where": [
+      "welcome.js:T.c6a"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Glissez des actions ici",
+    "en": "Drag actions here",
+    "where": [
+      "options.js:T.moreEmpty"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Glissez par la poignée pour réordonner, ou pour ranger une action dans Plus (⋯) et l’en sortir. Au clavier, sur la poignée : ⌥↑ ⌥↓, et ⌥→ ⌥← pour entrer dans Plus ou en sortir. Les actions désactivées n’apparaissent plus.",
+    "en": "Drag by the handle to reorder, or to move an action into More (⋯) and back out. With the keyboard, on the handle: ⌥↑ ⌥↓, and ⌥→ ⌥← to move into or out of More. Disabled actions no longer appear.",
+    "where": [
+      "options.js:T.actionsHint"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Gomme",
+    "en": "Gomme",
+    "where": [
+      "options.js:T.title"
+    ],
+    "vars": [],
+    "note": "Nom du produit : ne pas traduire."
+  },
+  {
+    "key": "Gomme a été mis à jour : rechargez la page ({k}) pour continuer. Vos modifications non enregistrées restent dans la page.",
+    "en": "Gomme was updated: reload the page ({k}) to continue. Your unsaved changes stay in the page.",
+    "where": [
+      "content.js:3825"
+    ],
+    "vars": [
+      "k"
+    ]
+  },
+  {
+    "key": "Gomme cherche le dossier qui contient « {doc} » :\n{path}",
+    "en": "Gomme is looking for the folder that contains “{doc}”:\n{path}",
+    "where": [
+      "content.js:2254"
+    ],
+    "vars": [
+      "doc",
+      "path"
+    ]
+  },
+  {
+    "key": "Gomme peut éditer les fichiers .html de votre ordinateur.",
+    "en": "Gomme can edit .html files on your computer.",
+    "where": [
+      "options.js:T.accOkHint"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Gras",
+    "en": "Bold",
+    "where": [
+      "settings.js:ACTIONS.bold",
+      "welcome.js:T.acts"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Gras · italique · souligné",
+    "en": "Bold · italic · underline",
+    "where": [
+      "settings.js:SHORTCUTS.text"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Gras ({k})",
+    "en": "Bold ({k})",
+    "where": [
+      "content.js:1684"
+    ],
+    "vars": [
+      "k"
+    ]
+  },
+  {
+    "key": "Image",
+    "en": "Image",
+    "where": [
+      "content.js:1257",
+      "content.js:3472",
+      "content.js:3473",
+      "content.js:4127",
+      "content.js:4128"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Image ajoutée",
+    "en": "Image added",
+    "where": [
+      "content.js:3714"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Image dans une grille : déplacer dans la grille",
+    "en": "Image in a grid: move within the grid",
+    "where": [
+      "settings.js:SHORTCUTS.images"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Image modifiée",
+    "en": "Image changed",
+    "where": [
+      "content.js:3716"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Image ou grille sélectionnée : monter · descendre (ou la glisser)",
+    "en": "Selected image or grid: move up · down (or drag it)",
+    "where": [
+      "settings.js:SHORTCUTS.images"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Image sélectionnée : copier · couper · dupliquer",
+    "en": "Selected image: copy · cut · duplicate",
+    "where": [
+      "settings.js:SHORTCUTS.images"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Image supprimée",
+    "en": "Image removed",
+    "where": [
+      "content.js:2768",
+      "content.js:3293",
+      "content.js:3715",
+      "content.js:3741"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Images",
+    "en": "Images",
+    "where": [
+      "settings.js:SHORTCUTS.images"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Impossible de traiter cette image",
+    "en": "Could not process this image",
+    "where": [
+      "content.js:1037"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Inclus dans cet export · {when}",
+    "en": "Included in this export · {when}",
+    "where": [
+      "content.js:3867"
+    ],
+    "vars": [
+      "when"
+    ]
+  },
+  {
+    "key": "Insérer une image (au curseur)",
+    "en": "Insert an image (at the cursor)",
+    "where": [
+      "settings.js:SHORTCUTS.images"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Installer Gomme",
+    "en": "Get Gomme",
+    "where": [
+      "content.js:2859"
+    ],
+    "vars": []
+  },
+  {
+    "key": "intervenir",
+    "en": "take part",
+    "where": [
+      "welcome.js:T.k"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Italique",
+    "en": "Italic",
+    "where": [
+      "settings.js:ACTIONS.italic"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Italique ({k})",
+    "en": "Italic ({k})",
+    "where": [
+      "content.js:1685"
+    ],
+    "vars": [
+      "k"
+    ]
+  },
+  {
+    "key": "La dernière version",
+    "en": "The last version",
+    "where": [
+      "content.js:3734"
+    ],
+    "vars": []
+  },
+  {
+    "key": "la moitié",
+    "en": "half of them",
+    "where": [
+      "welcome.js:T.demo2"
+    ],
+    "vars": [],
+    "note": "Morceau 4 (texte barré, remplacé par le morceau 5)."
+  },
+  {
+    "key": "La nouvelle langue s’applique au prochain chargement de la page.",
+    "en": "The new language applies the next time this page is loaded.",
+    "where": [
+      "content.js:3002"
+    ],
+    "vars": []
+  },
+  {
+    "key": "la page a déjà son propre éditeur",
+    "en": "the page already has its own editor",
+    "where": [
+      "content.js:820"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Langue",
+    "en": "Language",
+    "where": [
+      "options.js:T.langH"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Langue : {name}",
+    "en": "Language: {name}",
+    "where": [
+      "content.js:3848"
+    ],
+    "vars": [
+      "name"
+    ]
+  },
+  {
+    "key": "Langue appliquée au prochain chargement des pages ouvertes.",
+    "en": "Language applies the next time open pages are loaded.",
+    "where": [
+      "options.js:T.langNote"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Le dossier n’a pas été trouvé",
+    "en": "Folder not found",
+    "where": [
+      "content.js:2253"
+    ],
+    "vars": []
+  },
+  {
+    "key": "le fichier a été modifié depuis l’ouverture de cette page : rechargez-la ({k}) avant d’éditer",
+    "en": "the file has changed since this page was opened: reload it ({k}) before editing",
+    "where": [
+      "content.js:4284"
+    ],
+    "vars": [
+      "k"
+    ]
+  },
+  {
+    "key": "Le fichier exporté garde le texte d’origine : ces suggestions n’y seront pas, les commentaires non plus.",
+    "en": "The exported file keeps the original text: these suggestions won’t be in it, and neither will comments.",
+    "where": [
+      "content.js:2675"
+    ],
+    "vars": [],
+    "plural": "other",
+    "pair": "Le fichier exporté garde le texte d’origine : cette suggestion n’y sera pas, les commentaires non plus."
+  },
+  {
+    "key": "Le fichier exporté garde le texte d’origine : cette suggestion n’y sera pas, les commentaires non plus.",
+    "en": "The exported file keeps the original text: this suggestion won’t be in it, and neither will comments.",
+    "where": [
+      "content.js:2675"
+    ],
+    "vars": [],
+    "plural": "one",
+    "pair": "Le fichier exporté garde le texte d’origine : ces suggestions n’y seront pas, les commentaires non plus."
+  },
+  {
+    "key": "Le prix arrive ",
+    "en": "The price shows up ",
+    "where": [
+      "welcome.js:T.demo2"
+    ],
+    "vars": [],
+    "note": "Phrase d'exemple en 6 morceaux collés dans l'ordre : « Le prix arrive » + « trop tard » + « : » + « la moitié » (barré) + « 4 sur 6 » (ajouté) + « abandonnent. »."
+  },
+  {
+    "key": "Le prix total arrive ",
+    "en": "The total price shows up ",
+    "where": [
+      "welcome.js:T.demo1"
+    ],
+    "vars": [],
+    "note": "Début d'une phrase d'exemple coupée en morceaux : « Le prix total arrive » + « trop tard dans le parcours » (surligné) + « . ». Les morceaux sont collés dans cet ordre."
+  },
+  {
+    "key": "Le raccourci qui active Gomme ({key}) se change dans Chrome :",
+    "en": "The shortcut that turns Gomme on ({key}) is changed in Chrome:",
+    "where": [
+      "options.js:T.chromeKeyHint"
+    ],
+    "vars": [
+      "key"
+    ]
+  },
+  {
+    "key": "Le texte est verrouillé : sélectionnez un passage pour le commenter ({k}).",
+    "en": "The text is locked: select a passage to comment on it ({k}).",
+    "where": [
+      "content.js:499"
+    ],
+    "vars": [
+      "k"
+    ]
+  },
+  {
+    "key": "Le texte sélectionné est envoyé à l’assistant choisi : sur un document client, utilisez un outil autorisé par votre entreprise.",
+    "en": "The selected text is sent to the chosen assistant: on client documents, use a tool your company allows.",
+    "where": [
+      "options.js:T.aiWarn"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Légende (optionnelle)",
+    "en": "Caption (optional)",
+    "where": [
+      "content.js:159"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Les images s’ajoutent en mode Éditer",
+    "en": "Images can only be added in Edit mode",
+    "where": [
+      "content.js:1512"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Les participants réservent surtout depuis leur téléphone, souvent dans un temps contraint.",
+    "en": "Participants mostly book from their phone, often when short on time.",
+    "where": [
+      "welcome.js:T.para5"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Lien sur la sélection",
+    "en": "Link on the selection",
+    "where": [
+      "settings.js:SHORTCUTS.text"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Ligne",
+    "en": "Row",
+    "where": [
+      "content.js:1248"
+    ],
+    "vars": []
+  },
+  {
+    "key": "ligne vide → +",
+    "en": "empty line → +",
+    "where": [
+      "welcome.js:T.c5"
+    ],
+    "vars": [],
+    "note": "Légende courte dans une animation."
+  },
+  {
+    "key": "Lisbon",
+    "en": "Lisbon",
+    "where": [
+      "welcome.js:T.pseudo"
+    ],
+    "vars": [],
+    "note": "Pseudonyme d'exemple (une ville d'Europe, en anglais) : ne pas traduire."
+  },
+  {
+    "key": "Lisible sans Gomme",
+    "en": "Readable without Gomme",
+    "where": [
+      "welcome.js:T.xReadSub"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Ma dernière version",
+    "en": "My last version",
+    "where": [
+      "content.js:3733"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Maj+",
+    "en": "Shift+",
+    "where": [
+      "content.js:72"
+    ],
+    "vars": [],
+    "note": "Nom de la touche Majuscule sur un clavier PC, suivi de +, tel qu'écrit dans les raccourcis de la langue (Shift+, Umschalt+…)."
+  },
+  {
+    "key": "MAJUSCULES",
+    "en": "UPPERCASE",
+    "where": [
+      "content.js:1690"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Majuscules et minuscules",
+    "en": "Change case",
+    "where": [
+      "content.js:1689",
+      "settings.js:ACTIONS.case"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Masquer les résolus ({n})",
+    "en": "Hide resolved ({n})",
+    "where": [
+      "content.js:3870"
+    ],
+    "vars": [
+      "n"
+    ]
+  },
+  {
+    "key": "Mettre entre guillemets",
+    "en": "Add quotes",
+    "where": [
+      "content.js:1695",
+      "settings.js:ACTIONS.quotes"
+    ],
+    "vars": []
+  },
+  {
+    "key": "minuscules",
+    "en": "lowercase",
+    "where": [
+      "content.js:1691"
+    ],
+    "vars": []
+  },
+  {
+    "key": "mise en forme · lien · plus",
+    "en": "formatting · link · more",
+    "where": [
+      "welcome.js:T.c1b"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Mode Commenter : le texte n’est pas modifiable. Sélectionnez un passage puis « Commenter » ({k}).",
+    "en": "Comment mode: text is read-only. Select a passage, then “Comment” ({k}).",
+    "where": [
+      "content.js:3453"
+    ],
+    "vars": [
+      "k"
+    ]
+  },
+  {
+    "key": "Modifié",
+    "en": "Changed",
+    "where": [
+      "content.js:3713",
+      "welcome.js:T.modified"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Modifiez le document ou",
+    "en": "Edit the document or",
+    "where": [
+      "content.js:3889"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Monter ({k}), ou glisser",
+    "en": "Move up ({k}), or drag",
+    "where": [
+      "content.js:1254"
+    ],
+    "vars": [
+      "k"
+    ]
+  },
+  {
+    "key": "Monter la grille ({k}), ou glisser",
+    "en": "Move grid up ({k}), or drag",
+    "where": [
+      "content.js:1254"
+    ],
+    "vars": [
+      "k"
+    ]
+  },
+  {
+    "key": "Moteur",
+    "en": "Engine",
+    "where": [
+      "options.js:T.engine"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Mots Capitalisés",
+    "en": "Capitalized Words",
+    "where": [
+      "content.js:1692"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Ne pas enregistrer",
+    "en": "Don’t save",
+    "where": [
+      "content.js:2563"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Nom",
+    "en": "Name",
+    "where": [
+      "options.js:T.nameH"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Non enregistré",
+    "en": "Not saved",
+    "where": [
+      "content.js:677"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Non enregistré · télécharger une copie",
+    "en": "Not saved · download a copy",
+    "where": [
+      "content.js:673"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Ouvrez un fichier .html local, puis activez l’édition",
+    "en": "Open a local .html file, then turn on editing",
+    "where": [
+      "sidepanel.js:T.none"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Ouvrir la page de Gomme dans Chrome",
+    "en": "Open Gomme’s page in Chrome",
+    "where": [
+      "options.js:T.accOpen",
+      "sidepanel.js:T.accOpen"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Ouvrir les réglages de Gomme",
+    "en": "Open Gomme’s settings",
+    "where": [
+      "welcome.js:T.open"
+    ],
+    "vars": []
+  },
+  {
+    "key": "page pilotée par un framework JavaScript (React, Angular, Vue…), qui peut effacer vos modifications",
+    "en": "page driven by a JavaScript framework (React, Angular, Vue…), which may erase your changes",
+    "where": [
+      "content.js:821"
+    ],
+    "vars": []
+  },
+  {
+    "key": "page très lourde ({n} éléments)",
+    "en": "very heavy page ({n} elements)",
+    "where": [
+      "content.js:823"
+    ],
+    "vars": [
+      "n"
+    ]
+  },
+  {
+    "key": "page web : {save} télécharge une copie",
+    "en": "web page: {save} downloads a copy",
+    "where": [
+      "welcome.js:T.w2"
+    ],
+    "vars": [
+      "save"
+    ]
+  },
+  {
+    "key": "Page web : vos modifications disparaissent si vous rechargez. ⌘S télécharge une copie.",
+    "en": "Web page: your changes disappear if you reload. ⌘S downloads a copy.",
+    "where": [
+      "content.js:680"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Paragraphe",
+    "en": "Paragraph",
+    "where": [
+      "content.js:1712"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Pas encore téléchargé",
+    "en": "Not downloaded yet",
+    "where": [
+      "content.js:677"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Pas maintenant (télécharger une copie)",
+    "en": "Not now (download a copy)",
+    "where": [
+      "content.js:2203",
+      "content.js:2310"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Passage supprimé",
+    "en": "Passage deleted",
+    "where": [
+      "content.js:3741"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Passer",
+    "en": "Skip",
+    "where": [
+      "welcome.js:T.skip"
+    ],
+    "vars": []
+  },
+  {
+    "key": "passez en mode Commenter →",
+    "en": "switch to Comment mode →",
+    "where": [
+      "content.js:3889"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Personnalisé",
+    "en": "Custom",
+    "where": [
+      "settings.js:AI",
+      "settings.js:ENGINES"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Plus",
+    "en": "More",
+    "where": [
+      "settings.js:ACTIONS.more",
+      "welcome.js:T.acts"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Plus d’actions",
+    "en": "More actions",
+    "where": [
+      "content.js:1725"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Pour éditer les fichiers .html de votre ordinateur, activez « Autoriser l’accès aux URL de fichier » sur la page de Gomme dans Chrome. Chrome ne laisse aucune extension le faire elle-même.",
+    "en": "To edit .html files on your computer, turn on “Allow access to file URLs” on Gomme’s page in Chrome. Chrome doesn’t let an extension do this itself.",
+    "where": [
+      "options.js:T.accHint"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Pour éditer les fichiers .html de votre ordinateur, activez « Autoriser l’accès aux URL de fichier » sur la page de Gomme dans Chrome. Chrome ne laisse pas une extension le faire elle-même.",
+    "en": "To edit .html files on your computer, turn on “Allow access to file URLs” on Gomme’s page in Chrome. Chrome doesn’t let an extension do this itself.",
+    "where": [
+      "sidepanel.js:T.acc"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Préciser l’étape ?",
+    "en": "Which step exactly?",
+    "where": [
+      "welcome.js:T.note2"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Puis rechargez le fichier et cliquez à nouveau sur Gomme.",
+    "en": "Then reload the file and click Gomme again.",
+    "where": [
+      "sidepanel.js:T.accThen"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Quelqu’un a modifié ce fichier depuis que vous l’avez ouvert. Si vous enregistrez, cette autre version sera perdue.",
+    "en": "Someone changed this file since you opened it. If you save, that other version will be lost.",
+    "where": [
+      "content.js:2552"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Quelqu’un d’autre édite ce document",
+    "en": "Someone else is editing this document",
+    "where": [
+      "content.js:2561"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Raccourcis",
+    "en": "Shortcuts",
+    "where": [
+      "content.js:491",
+      "options.js:T.shortcutsH"
+    ],
+    "vars": []
+  },
+  {
+    "key": "raccourcis des extensions",
+    "en": "extension shortcuts",
+    "where": [
+      "options.js:T.chromeKeys"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Rechercher",
+    "en": "Search",
+    "where": [
+      "settings.js:ACTIONS.search",
+      "welcome.js:T.acts"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Rechercher sur le web",
+    "en": "Search the web",
+    "where": [
+      "content.js:1674"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Réécrire plus court",
+    "en": "Rewrite it shorter",
+    "where": [
+      "settings.js:PROMPTS"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Réécrire sous forme de liste",
+    "en": "Rewrite it as a bulleted list",
+    "where": [
+      "settings.js:PROMPTS"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Réessayer",
+    "en": "Try again",
+    "where": [
+      "content.js:2337"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Refuser les {n} suggestions ?",
+    "en": "Reject all {n} suggestions?",
+    "where": [
+      "content.js:4018"
+    ],
+    "vars": [
+      "n"
+    ]
+  },
+  {
+    "key": "Réglages",
+    "en": "Settings",
+    "where": [
+      "content.js:3854",
+      "options.js:T.settings"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Réglages de Gomme",
+    "en": "Gomme settings",
+    "where": [
+      "options.js:85"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Réglages de l’extension…",
+    "en": "Extension settings…",
+    "where": [
+      "content.js:494"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Réglages et raccourcis ({k})",
+    "en": "Settings and shortcuts ({k})",
+    "where": [
+      "content.js:502"
+    ],
+    "vars": [
+      "k"
+    ]
+  },
+  {
+    "key": "Réglages indisponibles : rechargez la page",
+    "en": "Settings unavailable: reload the page",
+    "where": [
+      "content.js:3822"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Réglages par défaut rétablis",
+    "en": "Default settings restored",
+    "where": [
+      "options.js:T.resetDone"
+    ],
+    "vars": []
+  },
+  {
+    "key": "régler",
+    "en": "customize",
+    "where": [
+      "welcome.js:T.k"
+    ],
+    "vars": []
+  },
+  {
+    "key": "rejouer",
+    "en": "replay",
+    "where": [
+      "welcome.js:T.replay"
+    ],
+    "vars": []
+  },
+  {
+    "key": "relire et partager",
+    "en": "review and share",
+    "where": [
+      "welcome.js:T.k"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Relu avec Gomme, l’extension Chrome pour commenter et éditer du HTML.",
+    "en": "Reviewed with Gomme, the Chrome extension to comment and edit HTML.",
+    "where": [
+      "content.js:2859"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Remplacer par ma version",
+    "en": "Replace with my version",
+    "where": [
+      "content.js:2553"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Répondre",
+    "en": "Reply",
+    "where": [
+      "content.js:3747",
+      "content.js:3749",
+      "welcome.js:T.reply"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Répondre… ({k} pour envoyer)",
+    "en": "Reply… ({k} to send)",
+    "where": [
+      "content.js:3746"
+    ],
+    "vars": [
+      "k"
+    ]
+  },
+  {
+    "key": "Résoudre",
+    "en": "Resolve",
+    "where": [
+      "content.js:3749"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Restaurer",
+    "en": "Restore",
+    "where": [
+      "content.js:3720",
+      "welcome.js:T.reject"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Rétablir les réglages par défaut",
+    "en": "Restore default settings",
+    "where": [
+      "options.js:T.reset"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Retirer de la grille (Suppr)",
+    "en": "Remove from grid (Del)",
+    "where": [
+      "content.js:1264"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Retirer tous les espaces",
+    "en": "Remove all spaces",
+    "where": [
+      "content.js:1702",
+      "settings.js:ACTIONS.despace"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Retirer toute mise en forme (gras, liens, surlignage…)",
+    "en": "Remove all formatting (bold, links, highlights…)",
+    "where": [
+      "content.js:1700"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Retour (↑)",
+    "en": "Back (↑)",
+    "where": [
+      "content.js:1773"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Revenir à la suggestion",
+    "en": "Back to the suggestion",
+    "where": [
+      "content.js:2677"
+    ],
+    "vars": [],
+    "plural": "one",
+    "pair": "Revenir aux suggestions"
+  },
+  {
+    "key": "Revenir aux suggestions",
+    "en": "Back to suggestions",
+    "where": [
+      "content.js:2677"
+    ],
+    "vars": [],
+    "plural": "other",
+    "pair": "Revenir à la suggestion"
+  },
+  {
+    "key": "Revue",
+    "en": "Review",
+    "where": [
+      "settings.js:SHORTCUTS.review",
+      "welcome.js:T.rv"
+    ],
+    "vars": []
+  },
+  {
+    "key": "revue : 2 à traiter",
+    "en": "review: 2 to handle",
+    "where": [
+      "welcome.js:T.c3a"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Revue : changements et commentaires",
+    "en": "Review: changes and comments",
+    "where": [
+      "content.js:500"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Rien à commenter dans cette sélection",
+    "en": "Nothing to comment on in this selection",
+    "where": [
+      "content.js:3593"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Rien n’a été enregistré.",
+    "en": "Nothing was saved.",
+    "where": [
+      "content.js:2565"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Rien n’a été enregistré. Rechargez la page pour voir la version du disque.",
+    "en": "Nothing was saved. Reload the page to see the version on disk.",
+    "where": [
+      "content.js:2555"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Rien n’a été enregistré. Sur Mac, autorisez Chrome dans Réglages Système › Confidentialité et sécurité › Fichiers et dossiers, puis réessayez.",
+    "en": "Nothing was saved. On a Mac, allow Chrome in System Settings › Privacy & Security › Files and Folders, then try again.",
+    "where": [
+      "content.js:2244"
+    ],
+    "vars": []
+  },
+  {
+    "key": "rouge et vert, à la demande",
+    "en": "red and green, on demand",
+    "where": [
+      "welcome.js:T.c2"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Rouvrir",
+    "en": "Reopen",
+    "where": [
+      "content.js:3749"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Sans changements ni commentaires. Prête à partager.",
+    "en": "No changes or comments. Ready to share.",
+    "where": [
+      "content.js:506"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Sans la revue",
+    "en": "Without the review",
+    "where": [
+      "welcome.js:T.xWithout"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Sans sélection : ajouter une image",
+    "en": "Without a selection: add an image",
+    "where": [
+      "settings.js:SHORTCUTS.selection"
+    ],
+    "vars": []
+  },
+  {
+    "key": "sélectionner",
+    "en": "select",
+    "where": [
+      "welcome.js:T.k"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Sélectionnez d’abord le passage à commenter",
+    "en": "Select the passage to comment on first",
+    "where": [
+      "content.js:3585"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Sélectionnez d’abord le texte du lien",
+    "en": "Select the link text first",
+    "where": [
+      "content.js:1946"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Sélectionnez du texte pour le mettre en forme, le commenter ou demander à l’IA.",
+    "en": "Select text to format it, comment on it or ask AI.",
+    "where": [
+      "welcome.js:T.s"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Sélectionnez un passage pour le commenter ({k}).",
+    "en": "Select a passage to comment on it ({k}).",
+    "where": [
+      "content.js:3888"
+    ],
+    "vars": [
+      "k"
+    ]
+  },
+  {
+    "key": "Sélectionnez une image ou un passage, pas les deux",
+    "en": "Select an image or a passage, not both",
+    "where": [
+      "content.js:3581"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Seules les images peuvent être déposées",
+    "en": "Only images can be dropped",
+    "where": [
+      "content.js:1514"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Si Chrome a refusé ce dossier (« fichiers système »), Gomme peut relier le fichier lui-même : « {name} ». Les nouvelles images seront alors intégrées au HTML.",
+    "en": "If Chrome refused this folder (“system files”), Gomme can link the file itself: “{name}”. New images will then be stored in the HTML.",
+    "where": [
+      "content.js:2225"
+    ],
+    "vars": [
+      "name"
+    ]
+  },
+  {
+    "key": "Si Chrome refuse aussi le fichier, il est rangé dans un dossier système (pièce jointe ouverte depuis Teams ou Outlook, par exemple). Enregistrez-le d’abord dans un dossier à vous, par exemple Documents › Gomme, puis rouvrez-le.",
+    "en": "If Chrome refuses the file too, it’s stored in a system folder (an attachment opened from Teams or Outlook, for example). Save it to a folder of your own first, for example Documents › Gomme, then open it again.",
+    "where": [
+      "content.js:2322"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Site complexe : l'édition peut échouer ou être perdue ({reasons}).",
+    "en": "Complex site: editing may fail or be lost ({reasons}).",
+    "where": [
+      "content.js:853"
+    ],
+    "vars": [
+      "reasons"
+    ]
+  },
+  {
+    "key": "Sombre",
+    "en": "Dark",
+    "where": [
+      "options.js:T.dark"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Sons",
+    "en": "Sounds",
+    "where": [
+      "options.js:T.sound"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Souligné",
+    "en": "Underline",
+    "where": [
+      "settings.js:ACTIONS.underline",
+      "welcome.js:T.acts"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Souligné ({k})",
+    "en": "Underline ({k})",
+    "where": [
+      "content.js:1686"
+    ],
+    "vars": [
+      "k"
+    ]
+  },
+  {
+    "key": "Suivant",
+    "en": "Next",
+    "where": [
+      "welcome.js:T.next"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Supprimé",
+    "en": "Removed",
+    "where": [
+      "content.js:3713"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Supprimer (Suppr)",
+    "en": "Delete (Del)",
+    "where": [
+      "content.js:1264"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Supprimer ce commentaire ?",
+    "en": "Delete this comment?",
+    "where": [
+      "content.js:3684"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Supprimer ce commentaire et sa réponse ?",
+    "en": "Delete this comment and its reply?",
+    "where": [
+      "content.js:3685"
+    ],
+    "vars": [],
+    "plural": "one",
+    "pair": "Supprimer ce commentaire et ses {n} réponses ?"
+  },
+  {
+    "key": "Supprimer ce commentaire et ses {n} réponses ?",
+    "en": "Delete this comment and its {n} replies?",
+    "where": [
+      "content.js:3685"
+    ],
+    "vars": [
+      "n"
+    ],
+    "plural": "other",
+    "pair": "Supprimer ce commentaire et sa réponse ?"
+  },
+  {
+    "key": "Supprimer la colonne",
+    "en": "Delete column",
+    "where": [
+      "content.js:1249"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Supprimer la discussion",
+    "en": "Delete discussion",
+    "where": [
+      "content.js:3750"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Supprimer la grille (Suppr)",
+    "en": "Delete grid (Del)",
+    "where": [
+      "content.js:1264"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Supprimer la ligne",
+    "en": "Delete row",
+    "where": [
+      "content.js:1248"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Supprimer la sélection",
+    "en": "Delete selection",
+    "where": [
+      "content.js:1703",
+      "settings.js:ACTIONS.del"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Sur un fichier HTML ou sur n’importe quelle page web, cliquez sur la gomme{key}.",
+    "en": "On an HTML file or any web page, click the eraser{key}.",
+    "where": [
+      "welcome.js:T.s"
+    ],
+    "vars": [
+      "key"
+    ]
+  },
+  {
+    "key": "Sur vos fichiers, tout est enregistré automatiquement.",
+    "en": "On your files, everything is saved automatically.",
+    "where": [
+      "welcome.js:T.s"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Surligner",
+    "en": "Highlight",
+    "where": [
+      "settings.js:ACTIONS.mark",
+      "welcome.js:T.acts"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Surligner (ou retirer le surlignage)",
+    "en": "Highlight (or remove highlight)",
+    "where": [
+      "content.js:1687"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Tableau",
+    "en": "Table",
+    "where": [
+      "content.js:1247",
+      "content.js:3472",
+      "content.js:3473"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Tableau supprimé",
+    "en": "Table removed",
+    "where": [
+      "content.js:3741"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Tableaux",
+    "en": "Tables",
+    "where": [
+      "settings.js:SHORTCUTS.tables"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Taille",
+    "en": "Size",
+    "where": [
+      "options.js:T.size"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Téléchargé à {time}",
+    "en": "Downloaded at {time}",
+    "where": [
+      "content.js:673",
+      "content.js:678"
+    ],
+    "vars": [
+      "time"
+    ]
+  },
+  {
+    "key": "Télécharger une copie",
+    "en": "Download a copy",
+    "where": [
+      "content.js:2245",
+      "content.js:2255",
+      "content.js:2263",
+      "content.js:2323",
+      "content.js:2337"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Texte",
+    "en": "Text",
+    "where": [
+      "settings.js:SHORTCUTS.text"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Texte brut",
+    "en": "Plain text",
+    "where": [
+      "settings.js:ACTIONS.plain"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Thème",
+    "en": "Theme",
+    "where": [
+      "options.js:T.theme"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Titre 2",
+    "en": "Heading 2",
+    "where": [
+      "content.js:1712"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Titre 2 · 3 · 4 · paragraphe",
+    "en": "Heading 2 · 3 · 4 · paragraph",
+    "where": [
+      "settings.js:SHORTCUTS.text"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Titre 3",
+    "en": "Heading 3",
+    "where": [
+      "content.js:1712"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Tout accepter",
+    "en": "Accept all",
+    "where": [
+      "content.js:3877"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Tout dans un seul .html",
+    "en": "Everything in one .html",
+    "where": [
+      "welcome.js:T.xFileSub"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Tout refuser",
+    "en": "Reject all",
+    "where": [
+      "content.js:3877"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Tout reste dans votre fichier : le texte, les commentaires et l’historique, sans compte ni serveur. Éditez librement, comparez les changements à la demande, et partagez un seul fichier HTML, lisible même sans Gomme.",
+    "en": "Everything stays inside your file: text, comments, and history, with no account or server. Edit freely, compare changes on demand, and share a single HTML file that works even without Gomme.",
+    "where": [
+      "welcome.js:T.manifest"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Tout valider",
+    "en": "Accept all",
+    "where": [
+      "content.js:3899"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Traduire en anglais",
+    "en": "Translate into French",
+    "where": [
+      "settings.js:PROMPTS"
+    ],
+    "vars": [],
+    "note": "Consigne envoyée à un assistant IA. Pour l'anglais : « Translate into French ». Pour les autres langues : traduire en anglais."
+  },
+  {
+    "key": "Transformer en titre",
+    "en": "Turn into heading",
+    "where": [
+      "content.js:1711"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Transformer en titre (paragraphe, titre 2, titre 3)",
+    "en": "Turn into heading (paragraph, heading 2, heading 3)",
+    "where": [
+      "settings.js:ACTIONS.heading"
+    ],
+    "vars": []
+  },
+  {
+    "key": "trop tard",
+    "en": "too late",
+    "where": [
+      "welcome.js:T.demo2"
+    ],
+    "vars": [],
+    "note": "Morceau 2 de la phrase d'exemple « Le prix arrive trop tard : 4 sur 6 abandonnent. »"
+  },
+  {
+    "key": "trop tard dans le parcours",
+    "en": "too late in the journey",
+    "where": [
+      "welcome.js:T.demo1"
+    ],
+    "vars": [],
+    "note": "Milieu de la phrase d'exemple (partie surlignée). Voir « Le prix total arrive »."
+  },
+  {
+    "key": "Un fichier à diffuser",
+    "en": "A file to share",
+    "where": [
+      "welcome.js:T.xFile"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Un fichier à relire",
+    "en": "A file to review",
+    "where": [
+      "welcome.js:T.xRead"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Une consigne par ligne. La consigne puis le texte sélectionné sont envoyés à l’assistant, dans un nouvel onglet.",
+    "en": "One prompt per line. The prompt, then the selected text, are sent to the assistant in a new tab.",
+    "where": [
+      "options.js:T.promptsHint"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Utilisez *** à la place de la demande (consigne + texte).",
+    "en": "Use *** in place of the request (prompt + text).",
+    "where": [
+      "options.js:T.aiUrlHint"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Utilisez *** à la place du texte recherché.",
+    "en": "Use *** in place of the search text.",
+    "where": [
+      "options.js:T.urlHint"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Valider",
+    "en": "Accept",
+    "where": [
+      "content.js:3720",
+      "welcome.js:T.accept"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Validez ou restaurez les changements dans la Revue, puis exportez, avec ou sans la revue.",
+    "en": "Accept or restore changes in the Review, then export, with or without the review.",
+    "where": [
+      "welcome.js:T.s"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Version à relire",
+    "en": "Review copy",
+    "where": [
+      "content.js:2840",
+      "content.js:505"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Version à relire enregistrée : « {name} » ({n} changement)",
+    "en": "Review copy saved: “{name}” ({n} change)",
+    "where": [
+      "content.js:2886"
+    ],
+    "vars": [
+      "name",
+      "n"
+    ],
+    "plural": "one",
+    "pair": "Version à relire enregistrée : « {name} » ({n} changements)"
+  },
+  {
+    "key": "Version à relire enregistrée : « {name} » ({n} changements)",
+    "en": "Review copy saved: “{name}” ({n} changes)",
+    "where": [
+      "content.js:2886"
+    ],
+    "vars": [
+      "name",
+      "n"
+    ],
+    "plural": "other",
+    "pair": "Version à relire enregistrée : « {name} » ({n} changement)"
+  },
+  {
+    "key": "Version propre",
+    "en": "Clean copy",
+    "where": [
+      "content.js:506"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Version propre enregistrée : « {name} »",
+    "en": "Clean copy saved: “{name}”",
+    "where": [
+      "content.js:2912"
+    ],
+    "vars": [
+      "name"
+    ]
+  },
+  {
+    "key": "vert : enregistré",
+    "en": "green: saved",
+    "where": [
+      "welcome.js:T.c4b"
+    ],
+    "vars": []
+  },
+  {
+    "key": "visible par vos relecteurs",
+    "en": "seen by your reviewers",
+    "where": [
+      "welcome.js:T.c6b"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Voir comment ça marche",
+    "en": "See how it works",
+    "where": [
+      "content.js:3890",
+      "options.js:T.tour"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Voir les résolus ({n})",
+    "en": "Show resolved ({n})",
+    "where": [
+      "content.js:3870"
+    ],
+    "vars": [
+      "n"
+    ]
+  },
+  {
+    "key": "Vos modifications seront enregistrées automatiquement.",
+    "en": "Your changes will be saved automatically.",
+    "where": [
+      "content.js:2202",
+      "content.js:2308"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Votre commentaire… ({k} pour envoyer)",
+    "en": "Your comment… ({k} to send)",
+    "where": [
+      "content.js:3882"
+    ],
+    "vars": [
+      "k"
+    ]
+  },
+  {
+    "key": "Votre nom",
+    "en": "Your name",
+    "where": [
+      "content.js:3851",
+      "welcome.js:T.nameL"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Vous modifiez le texte directement.",
+    "en": "You edit the text directly.",
+    "where": [
+      "content.js:499"
+    ],
+    "vars": []
+  },
+  {
+    "key": "Vous pourrez réessayer avec {k}.",
+    "en": "You can try again with {k}.",
+    "where": [
+      "content.js:2254"
+    ],
+    "vars": [
+      "k"
+    ]
+  }
+]

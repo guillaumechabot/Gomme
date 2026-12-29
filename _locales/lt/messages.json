@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Gomme: comment and edit HTML docs"
+  },
+  "extDescription": {
+    "message": "Redaguokite, lyginkite ir komentuokite kartu bet kokį HTML: ataskaitas, artefaktus, vietinius failus, tinklalapius."
+  },
+  "actionTitle": {
+    "message": "Gomme: redaguoti šį dokumentą"
+  },
+  "commandToggle": {
+    "message": "Įjungti / baigti redagavimą"
+  },
+  "menuReview": {
+    "message": "Atidaryti skydelį „Peržiūra“"
+  },
+  "menuSettings": {
+    "message": "Gomme nustatymai"
+  },
+  "unavailable": {
+    "message": "Gomme negali atsidaryti šiame puslapyje. Chrome saugo savo puslapius, Chrome Web Store ir PDF failus. Atidarykite tinklalapį arba .html failą."
+  }
+}

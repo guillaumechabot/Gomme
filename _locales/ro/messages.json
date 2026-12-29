@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Gomme: comment and edit HTML docs"
+  },
+  "extDescription": {
+    "message": "Editează, compară și comentează împreună orice document HTML: rapoarte, artefacte, fișiere locale, pagini web."
+  },
+  "actionTitle": {
+    "message": "Gomme: editează acest document"
+  },
+  "commandToggle": {
+    "message": "Activează / încheie editarea"
+  },
+  "menuReview": {
+    "message": "Deschide panoul Revizuire"
+  },
+  "menuSettings": {
+    "message": "Setări Gomme"
+  },
+  "unavailable": {
+    "message": "Gomme nu se poate deschide pe această pagină. Chrome își protejează propriile pagini, Magazinul web Chrome și fișierele PDF. Deschide o pagină web sau un fișier .html."
+  }
+}

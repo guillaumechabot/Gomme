@@ -1,0 +1,23 @@
+{
+ "extName": {
+  "message": "Gomme: comment and edit HTML docs"
+ },
+ "extDescription": {
+  "message": "Редактирайте, сравнявайте и коментирайте заедно във всеки HTML документ: отчети, артефакти, локални файлове, уеб страници."
+ },
+ "actionTitle": {
+  "message": "Gomme: редактиране на този документ"
+ },
+ "commandToggle": {
+  "message": "Включване / изключване на редактирането"
+ },
+ "menuReview": {
+  "message": "Отваряне на панела „Преглед“"
+ },
+ "menuSettings": {
+  "message": "Настройки на Gomme"
+ },
+ "unavailable": {
+  "message": "Gomme не може да се отвори на тази страница. Chrome защитава собствените си страници, Chrome Web Store и PDF файловете. Отворете уеб страница или .html файл."
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Gomme: comment and edit HTML docs"
+  },
+  "extDescription": {
+    "message": "Urejajte, primerjajte in komentirajte skupaj v katerem koli dokumentu HTML: poročila, artefakti, lokalne datoteke, spletne strani."
+  },
+  "actionTitle": {
+    "message": "Gomme: uredi ta dokument"
+  },
+  "commandToggle": {
+    "message": "Vklopi / izklopi urejanje"
+  },
+  "menuReview": {
+    "message": "Odpri podokno Pregled"
+  },
+  "menuSettings": {
+    "message": "Nastavitve Gomme"
+  },
+  "unavailable": {
+    "message": "Gomme se ne more odpreti na tej strani. Chrome ščiti svoje strani, Chrome Web Store in datoteke PDF. Odprite spletno stran ali datoteko .html."
+  }
+}

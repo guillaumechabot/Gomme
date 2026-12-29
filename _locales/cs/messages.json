@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Gomme: comment and edit HTML docs"
+  },
+  "extDescription": {
+    "message": "Upravujte, porovnávejte a komentujte společně v libovolném dokumentu HTML: zprávy, artefakty, místní soubory, webové stránky."
+  },
+  "actionTitle": {
+    "message": "Gomme: upravit tento dokument"
+  },
+  "commandToggle": {
+    "message": "Zapnout / vypnout úpravy"
+  },
+  "menuReview": {
+    "message": "Otevřít panel Revize"
+  },
+  "menuSettings": {
+    "message": "Nastavení Gomme"
+  },
+  "unavailable": {
+    "message": "Gomme na této stránce nemůže běžet. Chrome chrání své vlastní stránky, Internetový obchod Chrome a soubory PDF. Otevřete webovou stránku nebo soubor .html."
+  }
+}

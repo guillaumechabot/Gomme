@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Gomme: comment and edit HTML docs"
+  },
+  "extDescription": {
+    "message": "Upravujte, porovnávajte a komentujte spoločne v akomkoľvek dokumente HTML: správy, artefakty, miestne súbory, webové stránky."
+  },
+  "actionTitle": {
+    "message": "Gomme: upraviť tento dokument"
+  },
+  "commandToggle": {
+    "message": "Zapnúť / ukončiť úpravy"
+  },
+  "menuReview": {
+    "message": "Otvoriť panel Revízia"
+  },
+  "menuSettings": {
+    "message": "Nastavenia Gomme"
+  },
+  "unavailable": {
+    "message": "Gomme sa na tejto stránke nedá otvoriť. Chrome chráni svoje vlastné stránky, Chrome Web Store a súbory PDF. Otvorte webovú stránku alebo súbor .html."
+  }
+}

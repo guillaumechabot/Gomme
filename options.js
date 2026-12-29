@@ -3,9 +3,10 @@
 const { ENGINES, AI, ACTIONS, DEFAULTS, ZOOM, normalize, pseudoFor, promptsOf, SHORTCUTS, shortcutKeys, KEY } = globalThis.LHE_SETTINGS;
 const AUTHOR = 'lhe-author', AUTHOR_ID = 'lhe-author-id';
 
+// Textes de la page, en français ; traduits par le catalogue de la langue choisie (i18n.js, locales/).
 const T = {
   fr: {
-    filesH: 'Fichiers locaux', accOkHint: 'Gomme peut éditer les fichiers .html de votre ordinateur.', accOn: 'Accès autorisé', accOff: 'Accès non autorisé', accOpen: 'Ouvrir la page de Gomme dans Chrome', shotIncog: 'Autoriser en mode navigation privée', shotFiles: 'Autoriser l’accès aux URL de fichier', shotHere: 'Activez ici',
+    filesH: 'Fichiers locaux', accOkHint: 'Gomme peut éditer les fichiers .html de votre ordinateur.', accOn: 'Accès autorisé', accOff: 'Accès non autorisé', accOpen: 'Ouvrir la page de Gomme dans Chrome', shotIncog: 'Autoriser en navigation privée', shotFiles: 'Autoriser l’accès aux URL de fichier', shotHere: 'Activez ici',
     accHint: 'Pour éditer les fichiers .html de votre ordinateur, activez « Autoriser l’accès aux URL de fichier » sur la page de Gomme dans Chrome. Chrome ne laisse aucune extension le faire elle-même.',
     title: 'Gomme', tagline: 'Éditez, comparez, commentez. À plusieurs, sur n’importe quel HTML.', nameH: 'Nom', langH: 'Langue', lookH: 'Apparence', actionsH: 'Barre de sélection',
     nameHint: 'Affiché sur vos versions et commentaires. Laissé vide, vous signez avec la ville affichée, tirée au hasard pour vous.',
@@ -23,26 +24,6 @@ const T = {
     aiWarn: 'Le texte sélectionné est envoyé à l’assistant choisi : sur un document client, utilisez un outil autorisé par votre entreprise.',
     settings: 'Réglages', move: 'Déplacer',
     tabGeneral: 'Général', tabAuthor: 'Auteur', previewL: 'Aperçu', actionsL: 'Actions', chromeL: 'Activer Gomme',
-  },
-  en: {
-    filesH: 'Local files', accOkHint: 'Gomme can edit .html files on your computer.', accOn: 'Access allowed', accOff: 'Access not allowed', accOpen: 'Open Gomme’s page in Chrome', shotIncog: 'Allow in Incognito', shotFiles: 'Allow access to file URLs', shotHere: 'Turn on here',
-    accHint: 'To edit .html files on your computer, turn on “Allow access to file URLs” on Gomme’s page in Chrome. Chrome doesn’t let an extension do this itself.',
-    title: 'Gomme', tagline: 'Edit, compare, comment. Together, on any HTML.', nameH: 'Name', langH: 'Language', lookH: 'Appearance', actionsH: 'Selection bar',
-    nameHint: 'Shown on your versions and comments. Left empty, you sign with the city shown, drawn at random for you.',
-    theme: 'Theme', auto: 'Auto', light: 'Light', dark: 'Dark', size: 'Size', example: 'Example',
-    sound: 'Sounds', soundOn: 'On', soundOff: 'Off', soundHint: 'Small clicks when you switch modes, open the Export menu, export, or save with ⌘S.',
-    actionsHint: 'Drag by the handle to reorder, or to move an action into More (⋯) and back out. With the keyboard, on the handle: ⌥↑ ⌥↓, and ⌥→ ⌥← to move into or out of More. Disabled actions no longer appear.',
-    moreEmpty: 'Drag actions here',
-    tour: 'See how it works', reset: 'Restore default settings', saved: 'Saved', resetDone: 'Default settings restored',
-    autosave: 'Saved automatically', savedAt: 'Saved at {time}',
-    noKey: 'none yet', shortcutsH: 'Shortcuts', chromeKeyHint: 'The shortcut that turns Gomme on ({key}) is changed in Chrome:', chromeKeys: 'extension shortcuts',
-    langNote: 'Language applies the next time open pages are loaded.',
-    engine: 'Engine', url: 'URL', urlHint: 'Use *** in place of the search text.',
-    assistant: 'Assistant', prompts: 'Prompts', promptsHint: 'One prompt per line. The prompt, then the selected text, are sent to the assistant in a new tab.',
-    aiUrlHint: 'Use *** in place of the request (prompt + text).', aiPasteHint: 'Gemini doesn’t accept text in its URL: Gomme copies the request, opens Gemini, and you paste (⌘V).',
-    aiWarn: 'The selected text is sent to the chosen assistant: on client documents, use a tool your company allows.',
-    settings: 'Settings', move: 'Move',
-    tabGeneral: 'General', tabAuthor: 'Author', previewL: 'Preview', actionsL: 'Actions', chromeL: 'Turn Gomme on',
   },
 };
 
@@ -75,33 +56,38 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 let S = normalize(null), author = '', authorId = '', openCfg = null;
-const t = (k) => T[S.lang][k];
-const label = (a) => a[S.lang];
-const engineLabel = (k) => (typeof ENGINES[k].label === 'string' ? ENGINES[k].label : ENGINES[k].label[S.lang]);
+const I18N = globalThis.LHE_I18N;
+let L = I18N.make('fr'); // remplacé dès que le catalogue de la langue choisie est lu
+const useLang = (code) => I18N.load(code).then((d) => { if (S.lang === code) L = I18N.make(code, d); });
+const t = (k) => L.t(T.fr[k]);
+const label = (a) => L.t(a.fr);
+const engineLabel = (k) => (typeof ENGINES[k].label === 'string' ? ENGINES[k].label : L.t(ENGINES[k].label.fr));
 
 let statusTimer = 0;
 // Statut toujours visible en haut à droite : le message du moment, puis l'heure du dernier enregistrement.
 let savedAt = null;
-const restStatus = () => { $('status').textContent = savedAt ? t('savedAt').replace('{time}', savedAt.toLocaleTimeString(S.lang === 'en' ? 'en-GB' : 'fr-FR', { hour: '2-digit', minute: '2-digit' })) : t('autosave'); };
+const restStatus = () => { $('status').textContent = savedAt ? t('savedAt').replace('{time}', savedAt.toLocaleTimeString(L.loc, { hour: '2-digit', minute: '2-digit' })) : t('autosave'); };
 const status = (msg) => { savedAt = new Date(); $('status').textContent = msg; clearTimeout(statusTimer); statusTimer = setTimeout(restStatus, 2500); };
 const { store } = globalThis.LHE_SETTINGS;
 const save = (msg = t('saved')) => { store.set({ [KEY]: S }); status(msg); };
 
 function renderShortcuts() {
   // Une ligne par section : son titre dans la colonne des libellés, ses raccourcis à droite.
-  $('shortcuts').innerHTML = SHORTCUTS.map((sec) => `<div class="f"><span class="l">${esc(sec[S.lang])}</span><div class="c">`
-    + sec.items.map((it) => `<div class="k"><span>${esc(it[S.lang])}</span><kbd>${esc(shortcutKeys(it.keys, S.lang))}</kbd></div>`).join('')
+  $('shortcuts').innerHTML = SHORTCUTS.map((sec) => `<div class="f"><span class="l">${esc(L.t(sec.fr))}</span><div class="c">`
+    + sec.items.map((it) => `<div class="k"><span>${esc(L.t(it.fr))}</span><kbd>${esc(shortcutKeys(it.keys, L.t))}</kbd></div>`).join('')
     + '</div></div>').join('');
   $('chromeKeyHint').textContent = t('chromeKeyHint').replace('{key}', actionKeyNow || (actionKeyNow === '' ? t('noKey') : globalThis.LHE_SETTINGS.ACTION_KEY_DEFAULT));
 }
 
 function renderStatic() {
   document.documentElement.lang = S.lang;
-  document.title = S.lang === 'en' ? 'Gomme settings' : 'Réglages de Gomme';
+  document.documentElement.dir = L.dir;
+  document.title = L.t('Réglages de Gomme');
   document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
   paintAccess();
   $('name').placeholder = pseudoFor(authorId);
-  for (const g of ['lang', 'theme', 'sound']) $(g).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === S[g])));
+  $('lang').value = S.lang;
+  for (const g of ['theme', 'sound']) $(g).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === S[g])));
   $('size').value = String(SIZES.indexOf(S.size));
   $('size').setAttribute('aria-label', t('size'));
 }
@@ -151,7 +137,7 @@ function searchCfg() {
     <p class="hint">${esc(t('urlHint'))}</p></div>`;
 }
 
-const aiLabel = (k) => (typeof AI[k].label === 'string' ? AI[k].label : AI[k].label[S.lang]);
+const aiLabel = (k) => (typeof AI[k].label === 'string' ? AI[k].label : L.t(AI[k].label.fr));
 function aiCfg() {
   const e = S.ai.engine;
   const opts = Object.keys(AI).map((k) => `<option value="${k}" ${k === e ? 'selected' : ''}>${esc(aiLabel(k))}</option>`).join('');
@@ -161,7 +147,7 @@ function aiCfg() {
     <div class="row"><label for="aiEngine">${esc(t('assistant'))}</label><select id="aiEngine">${opts}</select></div>
     <div class="row"><label for="aiUrl">${esc(t('url'))}</label><input type="url" id="aiUrl" value="${esc(url)}" placeholder="https://example.com/chat?q=***" ${e === 'custom' ? '' : 'disabled'}></div>
     <p class="hint">${esc(hint)}</p>
-    <div class="row" style="align-items:flex-start"><label for="aiPrompts" style="padding-top:6px">${esc(t('prompts'))}</label><textarea id="aiPrompts" rows="5">${esc(promptsOf(S).join('\n'))}</textarea></div>
+    <div class="row" style="align-items:flex-start"><label for="aiPrompts" style="padding-top:6px">${esc(t('prompts'))}</label><textarea id="aiPrompts" rows="5">${esc(promptsOf(S, L.t).join('\n'))}</textarea></div>
     <p class="hint">${esc(t('promptsHint'))}</p>
     <p class="hint">⚠︎ ${esc(t('aiWarn'))}</p></div>`;
 }
@@ -213,15 +199,23 @@ $('name').addEventListener('input', () => {
   store.set({ [AUTHOR]: author });
   status(t('saved'));
 });
-for (const g of ['lang', 'theme', 'sound']) {
+for (const g of ['theme', 'sound']) {
   $(g).addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b || S[g] === b.dataset.v) return;
     S[g] = b.dataset.v;
     renderAll();
-    save(g === 'lang' ? t('langNote') : t('saved'));
+    save(t('saved'));
   });
 }
+// Langue : liste des langues, chacune écrite dans sa propre langue. Cette page change tout de suite.
+$('lang').innerHTML = I18N.LANGS.map((l) => `<option value="${l.code}" lang="${l.code}" dir="${l.dir || 'ltr'}">${esc(l.name)}</option>`).join('');
+$('lang').addEventListener('change', () => {
+  const code = $('lang').value;
+  if (S.lang === code) return;
+  S.lang = code;
+  useLang(code).then(() => { renderAll(); save(t('langNote')); });
+});
 $('size').addEventListener('input', () => { S.size = SIZES[+$('size').value] || 'm'; renderPreview(); save(); });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderPreview);
 
@@ -377,8 +371,7 @@ store.get([KEY, AUTHOR, AUTHOR_ID]).then((o) => {
   authorId = o[AUTHOR_ID] || '';
   if (!authorId) { authorId = newId(); store.set({ [AUTHOR_ID]: authorId }); }
   $('name').value = author;
-  renderAll();
-  takeGoto();
+  useLang(S.lang).then(() => { renderAll(); takeGoto(); });
 });
 // Nom changé depuis le panneau Revue pendant que la page est ouverte.
 store.onChanged((ch) => {

@@ -8,7 +8,7 @@
     bing: { label: 'Bing', url: 'https://www.bing.com/search?q=***' },
     qwant: { label: 'Qwant', url: 'https://www.qwant.com/?q=***' },
     ecosia: { label: 'Ecosia', url: 'https://www.ecosia.org/search?q=***' },
-    custom: { label: { fr: 'Personnalisé', en: 'Custom' }, url: '' },
+    custom: { label: { fr: 'Personnalisé' }, url: '' },
   };
 
   // Assistants IA : l'adresse reçoit la consigne et le texte à la place de ***.
@@ -19,41 +19,41 @@
     gemini: { label: 'Gemini', url: 'https://gemini.google.com/app', paste: true },
     mistral: { label: 'Le Chat (Mistral)', url: 'https://chat.mistral.ai/chat?q=***' },
     perplexity: { label: 'Perplexity', url: 'https://www.perplexity.ai/search?q=***' },
-    custom: { label: { fr: 'Personnalisé', en: 'Custom' }, url: '' },
+    custom: { label: { fr: 'Personnalisé' }, url: '' },
   };
-  const PROMPTS = {
-    fr: ['Clarifier ce texte', 'Réécrire plus court', 'Réécrire sous forme de liste', 'Corriger l’orthographe et la grammaire', 'Traduire en anglais'],
-    en: ['Clarify this text', 'Rewrite it shorter', 'Rewrite it as a bulleted list', 'Fix spelling and grammar', 'Translate into French'],
-  };
+  // Consignes par défaut, traduites dans la langue choisie (« Traduire en anglais » : vers l'autre langue de travail).
+  const PROMPTS = ['Clarifier ce texte', 'Réécrire plus court', 'Réécrire sous forme de liste', 'Corriger l’orthographe et la grammaire', 'Traduire en anglais'];
 
   // Actions de la barre de sélection, dans l'ordre par défaut. `cog` : l'action a des réglages.
   // `in: 'more'` : rangée par défaut dans le sous-menu Plus (⋯) ; `off` : désactivée par défaut.
   // Gomme reste minimal : la barre est courte, le reste est dans Plus, et les raccourcis couvrent couper/copier/coller.
   const ACTIONS = [
-    { id: 'comment', fr: 'Commenter', en: 'Comment' },
-    { id: 'ai', fr: 'Demander à l’IA', en: 'Ask AI', cog: true },
-    { id: 'search', fr: 'Rechercher', en: 'Search', cog: true },
-    { id: 'bold', fr: 'Gras', en: 'Bold' },
-    { id: 'italic', fr: 'Italique', en: 'Italic' },
-    { id: 'link', fr: 'Ajouter un lien', en: 'Add link' },
-    { id: 'more', fr: 'Plus', en: 'More', group: true },
-    { id: 'mark', fr: 'Surligner', en: 'Highlight', in: 'more' },
-    { id: 'heading', fr: 'Transformer en titre (paragraphe, titre 2, titre 3)', en: 'Turn into heading (paragraph, heading 2, heading 3)', in: 'more' },
-    { id: 'underline', fr: 'Souligné', en: 'Underline', in: 'more' },
-    { id: 'case', fr: 'Majuscules et minuscules', en: 'Change case', in: 'more' },
-    { id: 'quotes', fr: 'Mettre entre guillemets', en: 'Add quotes', in: 'more' },
-    { id: 'plain', fr: 'Texte brut', en: 'Plain text', in: 'more' },
-    { id: 'pastePlain', fr: 'Coller sans format', en: 'Paste unformatted', in: 'more' },
-    { id: 'despace', fr: 'Retirer tous les espaces', en: 'Remove all spaces', in: 'more' },
-    { id: 'del', fr: 'Supprimer la sélection', en: 'Delete selection', in: 'more' },
-    { id: 'cut', fr: 'Couper', en: 'Cut', in: 'more', off: true },
-    { id: 'copy', fr: 'Copier', en: 'Copy', in: 'more', off: true },
-    { id: 'paste', fr: 'Coller', en: 'Paste', in: 'more', off: true },
+    { id: 'comment', fr: 'Commenter' },
+    { id: 'ai', fr: 'Demander à l’IA', cog: true },
+    { id: 'search', fr: 'Rechercher', cog: true },
+    { id: 'bold', fr: 'Gras' },
+    { id: 'italic', fr: 'Italique' },
+    { id: 'link', fr: 'Ajouter un lien' },
+    { id: 'more', fr: 'Plus', group: true },
+    { id: 'mark', fr: 'Surligner', in: 'more' },
+    { id: 'heading', fr: 'Transformer en titre (paragraphe, titre 2, titre 3)', in: 'more' },
+    { id: 'underline', fr: 'Souligné', in: 'more' },
+    { id: 'case', fr: 'Majuscules et minuscules', in: 'more' },
+    { id: 'quotes', fr: 'Mettre entre guillemets', in: 'more' },
+    { id: 'plain', fr: 'Texte brut', in: 'more' },
+    { id: 'pastePlain', fr: 'Coller sans format', in: 'more' },
+    { id: 'despace', fr: 'Retirer tous les espaces', in: 'more' },
+    { id: 'del', fr: 'Supprimer la sélection', in: 'more' },
+    { id: 'cut', fr: 'Couper', in: 'more', off: true },
+    { id: 'copy', fr: 'Copier', in: 'more', off: true },
+    { id: 'paste', fr: 'Coller', in: 'more', off: true },
   ];
   const VERSION = 3; // 3 : groupe Plus réglable (actions + more)
 
-  // Langue par défaut, tant qu'aucune n'est choisie : celle du navigateur (français si Chrome est en français, anglais sinon).
-  const BROWSER_LANG = (() => { try { return /^fr\b/i.test(navigator.language || '') ? 'fr' : 'en'; } catch { return 'fr'; } })();
+  // Langue par défaut, tant qu'aucune n'est choisie : celle du navigateur si Gomme la connaît, anglais sinon (i18n.js).
+  const I18N = () => globalThis.LHE_I18N;
+  const BROWSER_LANG = (() => { try { return I18N() ? I18N().browserLang() : /^fr\b/i.test(navigator.language || '') ? 'fr' : 'en'; } catch { return 'fr'; } })();
+  const isLang = (c) => (I18N() ? I18N().isLang(c) : c === 'fr' || c === 'en');
   const DEFAULTS = {
     v: VERSION,
     lang: BROWSER_LANG,
@@ -72,7 +72,7 @@
     const ai = s.ai && typeof s.ai === 'object' ? s.ai : {};
     const out = {
       v: VERSION,
-      lang: s.lang === 'en' || s.lang === 'fr' ? s.lang : BROWSER_LANG,
+      lang: typeof s.lang === 'string' && isLang(s.lang) ? s.lang : BROWSER_LANG,
       theme: ['auto', 'light', 'dark'].includes(s.theme) ? s.theme : 'auto',
       size: ZOOM[s.size] ? s.size : 'm',
       sound: s.sound === 'off' ? 'off' : 'on',
@@ -110,11 +110,12 @@
     return out;
   };
 
-  const promptsOf = (s) => (s.ai.prompts && s.ai.prompts.length ? s.ai.prompts : PROMPTS[s.lang]);
+  // t : traduction de la langue de l'interface (i18n.js) ; sans elle, les consignes françaises.
+  const promptsOf = (s, t = (x) => x) => (s.ai.prompts && s.ai.prompts.length ? s.ai.prompts : PROMPTS.map((p) => t(p)));
   // Demande à l'IA : { url, text, paste }. paste : à coller soi-même (assistant sans pré-remplissage,
   // ou texte trop long pour une adresse). url null : adresse personnalisée invalide.
   const aiRequest = (s, prompt, text) => {
-    const full = `${prompt}${s.lang === 'en' ? ':' : ' :'}\n\n${text}`;
+    const full = `${prompt}${s.lang === 'fr' ? ' :' : ':'}\n\n${text}`; // espace avant les deux-points en français seulement
     const def = AI[s.ai.engine];
     const tpl = s.ai.engine === 'custom' ? s.ai.url : def.url;
     if (!/^https?:\/\//i.test(tpl || '')) return { url: null, text: full, paste: false };
@@ -162,40 +163,41 @@
   };
 
   // Raccourcis clavier, rangés par sections (affichés dans les réglages, et dans l'aide de secours de l'éditeur).
-  // {mod} {shift} {alt} : ⌘ ⇧ ⌥ sur Mac, Ctrl+ Maj+/Shift+ Alt+ ailleurs.
+  // {mod} {shift} {alt} : ⌘ ⇧ ⌥ sur Mac, Ctrl+ Maj+/Shift+… Alt+ ailleurs. Libellés en français, traduits à l'affichage.
   const SHORTCUTS = [
-    { id: 'general', fr: 'Général', en: 'General', items: [
-      { fr: 'Enregistrer maintenant (sinon automatique)', en: 'Save now (otherwise automatic)', keys: '{mod}S' },
-      { fr: 'Exporter la version propre', en: 'Export the clean copy', keys: '{mod}{shift}S' },
-      { fr: 'Annuler · rétablir', en: 'Undo · redo', keys: '{mod}Z · {mod}{shift}Z' },
+    { id: 'general', fr: 'Général', items: [
+      { fr: 'Enregistrer maintenant (sinon automatique)', keys: '{mod}S' },
+      { fr: 'Exporter la version propre', keys: '{mod}{shift}S' },
+      { fr: 'Annuler · rétablir', keys: '{mod}Z · {mod}{shift}Z' },
     ] },
-    { id: 'review', fr: 'Revue', en: 'Review', items: [
-      { fr: 'Commenter la sélection', en: 'Comment on the selection', keys: '{mod}{alt}M' },
+    { id: 'review', fr: 'Revue', items: [
+      { fr: 'Commenter la sélection', keys: '{mod}{alt}M' },
     ] },
-    { id: 'text', fr: 'Texte', en: 'Text', items: [
-      { fr: 'Gras · italique · souligné', en: 'Bold · italic · underline', keys: '{mod}B · {mod}I · {mod}U' },
-      { fr: 'Lien sur la sélection', en: 'Link on the selection', keys: '{mod}K' },
-      { fr: 'Titre 2 · 3 · 4 · paragraphe', en: 'Heading 2 · 3 · 4 · paragraph', keys: '{mod}{alt}2 · 3 · 4 · 0' },
-      { fr: 'Coller sans mise en forme', en: 'Paste without formatting', keys: '{mod}{shift}V' },
+    { id: 'text', fr: 'Texte', items: [
+      { fr: 'Gras · italique · souligné', keys: '{mod}B · {mod}I · {mod}U' },
+      { fr: 'Lien sur la sélection', keys: '{mod}K' },
+      { fr: 'Titre 2 · 3 · 4 · paragraphe', keys: '{mod}{alt}2 · 3 · 4 · 0' },
+      { fr: 'Coller sans mise en forme', keys: '{mod}{shift}V' },
     ] },
-    { id: 'images', fr: 'Images', en: 'Images', items: [
-      { fr: 'Insérer une image (au curseur)', en: 'Insert an image (at the cursor)', keys: { fr: '{mod}{shift}U, ou coller / glisser', en: '{mod}{shift}U, or paste / drag' } },
-      { fr: 'Image sélectionnée : copier · couper · dupliquer', en: 'Selected image: copy · cut · duplicate', keys: '{mod}C · {mod}X · {mod}D' },
-      { fr: 'Image ou grille sélectionnée : monter · descendre (ou la glisser)', en: 'Selected image or grid: move up · down (or drag it)', keys: '{alt}↑ · {alt}↓' },
-      { fr: 'Image dans une grille : déplacer dans la grille', en: 'Image in a grid: move within the grid', keys: '{alt}← · {alt}→' },
+    { id: 'images', fr: 'Images', items: [
+      { fr: 'Insérer une image (au curseur)', keys: { fr: '{mod}{shift}U, ou coller / glisser' } },
+      { fr: 'Image sélectionnée : copier · couper · dupliquer', keys: '{mod}C · {mod}X · {mod}D' },
+      { fr: 'Image ou grille sélectionnée : monter · descendre (ou la glisser)', keys: '{alt}↑ · {alt}↓' },
+      { fr: 'Image dans une grille : déplacer dans la grille', keys: '{alt}← · {alt}→' },
     ] },
-    { id: 'tables', fr: 'Tableaux', en: 'Tables', items: [
-      { fr: 'Cellule suivante (ajoute une ligne à la fin)', en: 'Next cell (adds a row at the end)', keys: 'Tab · {shift}Tab' },
+    { id: 'tables', fr: 'Tableaux', items: [
+      { fr: 'Cellule suivante (ajoute une ligne à la fin)', keys: 'Tab · {shift}Tab' },
     ] },
-    { id: 'selection', fr: 'Barre de sélection', en: 'Selection bar', items: [
-      { fr: 'Au clavier', en: 'From the keyboard', keys: '{mod}{shift}K' },
-      { fr: 'Sans sélection : ajouter une image', en: 'Without a selection: add an image', keys: { fr: 'appui long', en: 'long press' } },
+    { id: 'selection', fr: 'Barre de sélection', items: [
+      { fr: 'Au clavier', keys: '{mod}{shift}K' },
+      { fr: 'Sans sélection : ajouter une image', keys: { fr: 'appui long' } },
     ] },
   ];
   const IS_MAC = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
-  const shortcutKeys = (keys, lang) => {
-    const tpl = typeof keys === 'string' ? keys : keys[lang] || keys.fr;
-    const k = IS_MAC ? { mod: '⌘', shift: '⇧', alt: '⌥' } : { mod: 'Ctrl+', shift: lang === 'en' ? 'Shift+' : 'Maj+', alt: 'Alt+' };
+  // t : traduction de la langue de l'interface (i18n.js).
+  const shortcutKeys = (keys, t = (x) => x) => {
+    const tpl = typeof keys === 'string' ? keys : t(keys.fr);
+    const k = IS_MAC ? { mod: '⌘', shift: '⇧', alt: '⌥' } : { mod: t('Ctrl+'), shift: t('Maj+'), alt: 'Alt+' };
     return tpl.replace(/\{(mod|shift|alt)\}/g, (m, n) => k[n]);
   };
 

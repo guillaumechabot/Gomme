@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Gomme: comment and edit HTML docs"
+  },
+  "extDescription": {
+    "message": "Bewerk, vergelijk en plaats samen opmerkingen in elk HTML-document: rapporten, artifacts, lokale bestanden, webpagina’s."
+  },
+  "actionTitle": {
+    "message": "Gomme: dit document bewerken"
+  },
+  "commandToggle": {
+    "message": "Bewerken in-/uitschakelen"
+  },
+  "menuReview": {
+    "message": "Het paneel Beoordeling openen"
+  },
+  "menuSettings": {
+    "message": "Instellingen van Gomme"
+  },
+  "unavailable": {
+    "message": "Gomme kan op deze pagina niet worden geopend. Chrome beschermt zijn eigen pagina’s, de Chrome Web Store en pdf’s. Open een webpagina of een .html-bestand."
+  }
+}

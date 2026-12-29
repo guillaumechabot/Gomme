@@ -75,7 +75,8 @@
   .dots button.warn::after { content: ""; position: absolute; top: 3px; right: 3px; width: 5px; height: 5px; border-radius: 50%; background: #f59e0b; }
   .next { height: 36px; padding: 0 16px; border: 1px solid transparent; border-radius: 8px; background: var(--card); box-shadow: var(--lift);
     font-weight: 500; font-size: 14px; display: flex; align-items: center; gap: 4px; transition: scale .15s ease-out; }
-  .next svg { width: 16px; height: 16px; margin-right: -4px; }
+  .next svg { width: 16px; height: 16px; margin-inline-end: -4px; }
+  [dir="rtl"] .next svg, [dir="rtl"] #prev svg { transform: scaleX(-1); }
   .next:not(:disabled):active { scale: .96; }
   .next.go { background: var(--ink); color: #fff; box-shadow: none; }
   :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -162,7 +163,7 @@
       <p class="kicker" id="kicker"></p>
       <h1 class="say" id="say"></h1>
     </div>
-    <div class="stage" id="stage"></div>
+    <div class="stage" id="stage" dir="ltr"></div><!-- scènes : coordonnées calculées de gauche à droite, même en arabe -->
   </section>
   <footer class="nav">
     <button class="arrow" id="prev" type="button"></button>
@@ -171,6 +172,7 @@
     <button class="skip" id="skip" type="button">Passer</button>
   </footer>
 </main>
+<script src="i18n.js"></script>
 <script src="settings.js"></script>
 <script src="welcome.js"></script>
 </body>

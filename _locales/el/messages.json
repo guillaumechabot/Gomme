@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Gomme: comment and edit HTML docs"
+  },
+  "extDescription": {
+    "message": "Επεξεργαστείτε, συγκρίνετε και σχολιάστε μαζί, σε οποιοδήποτε έγγραφο HTML: αναφορές, artifacts, τοπικά αρχεία, ιστοσελίδες."
+  },
+  "actionTitle": {
+    "message": "Gomme: επεξεργασία αυτού του εγγράφου"
+  },
+  "commandToggle": {
+    "message": "Ενεργοποίηση / ολοκλήρωση της επεξεργασίας"
+  },
+  "menuReview": {
+    "message": "Άνοιγμα του πλαισίου Αναθεώρησης"
+  },
+  "menuSettings": {
+    "message": "Ρυθμίσεις του Gomme"
+  },
+  "unavailable": {
+    "message": "Το Gomme δεν μπορεί να ανοίξει σε αυτή τη σελίδα. Το Chrome προστατεύει τις δικές του σελίδες, το Chrome Web Store και τα PDF. Ανοίξτε μια ιστοσελίδα ή ένα αρχείο .html."
+  }
+}

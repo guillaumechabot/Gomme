@@ -35,21 +35,25 @@
   new Promise((res) => {
     try { if (HAS_EXT && chrome.storage && globalThis.LHE_SETTINGS) { globalThis.LHE_SETTINGS.store.get(KEYS).then(res); return; } } catch { /* contexte invalidé */ }
     try { res({ 'lhe-settings': JSON.parse(localStorage.getItem('lhe-settings') || 'null') }); } catch { res({}); }
-  }).then(main);
+  }).then((STORED) => {
+    // Catalogue de la langue choisie, lu avant de construire l'interface (français : rien à lire).
+    const I18N = globalThis.LHE_I18N, SET0 = globalThis.LHE_SETTINGS;
+    const lang = SET0 ? SET0.normalize(STORED['lhe-settings']).lang : 'fr';
+    if (!I18N || !HAS_EXT) { main(STORED, {}); return; }
+    I18N.load(lang).then((d) => main(STORED, d), () => main(STORED, {}));
+  });
 
-  function main(STORED) {
+  function main(STORED, DICT) {
   const SET = globalThis.LHE_SETTINGS;
   let S = SET ? SET.normalize(STORED['lhe-settings']) : { lang: 'fr', theme: 'auto', size: 'm', actions: [], search: { engine: 'google', url: '' } };
-  // Traduction : les textes sont écrits en français ; en anglais, LHE_EN (i18n.js) donne l'équivalent.
-  // t('… {n} …', { n }) remplace les {clés}.
+  // Traduction : les textes sont écrits en français ; le catalogue de la langue (i18n.js, locales/) donne l'équivalent.
+  // t('… {n} …', { n }) remplace les {clés} ; tn(n, 'singulier', 'pluriel', vars) choisit la forme selon la langue.
   const LANG = S.lang;
-  const t = (s, vars) => {
-    let out = (LANG === 'en' && globalThis.LHE_EN && globalThis.LHE_EN[s]) || s;
-    if (vars) out = out.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
-    return out;
-  };
-  // Pluriel : en français à partir de 2, en anglais dès que n ≠ 1.
-  const plural = (n) => (LANG === 'en' ? n !== 1 : n > 1);
+  const L10N = globalThis.LHE_I18N ? globalThis.LHE_I18N.make(LANG, DICT || {}) : null;
+  const t = L10N ? L10N.t : (s, vars) => (vars ? s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m)) : s);
+  const tn = L10N ? L10N.tn : (n, one, other, vars) => t(n > 1 ? other : one, { n, ...vars });
+  const LOC = L10N ? L10N.loc : 'fr-FR'; // dates, heures, nombres
+  const DIR = L10N ? L10N.dir : 'ltr'; // sens d'écriture de l'interface
 
   // ================================================================ constantes
   const HOST_ID = 'lhe-host';
@@ -63,9 +67,9 @@
   const IS_EXT = !!(window.chrome && chrome.runtime && chrome.runtime.id);
   // Page web : pas de fichier à écraser, ⌘S télécharge une copie autonome.
   const IS_FILE = location.protocol === 'file:';
-  const webName = () => `${(document.title || location.hostname).replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '-').replace(/\s+/g, ' ').trim().slice(0, 80) || 'page'} (copie).html`;
+  const webName = () => `${(document.title || location.hostname).replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '-').replace(/\s+/g, ' ').trim().slice(0, 80) || 'page'} (${t('copie')}).html`;
   const IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform);
-  const K = IS_MAC ? { mod: '⌘', shift: '⇧', alt: '⌥' } : { mod: 'Ctrl+', shift: t('Maj+'), alt: 'Alt+' };
+  const K = IS_MAC ? { mod: '⌘', shift: '⇧', alt: '⌥' } : { mod: t('Ctrl+'), shift: t('Maj+'), alt: 'Alt+' };
 
   const docName = decodeURIComponent(location.pathname.split('/').pop() || 'document.html');
   const docBase = docName.replace(/\.[^.]+$/, '');
@@ -87,13 +91,16 @@
   //   à partager « rapport - 2026-12-21 14h32 - à partager.html » (en : « … 14.32 - to share.html »)
   // Mêmes mots que le menu Exporter. On retire d'abord une date ou un suffixe déjà présents, dans les deux langues
   // et y compris les anciens (.partage, .relecture, sans revue) : jamais « - à relire - à relire.html ».
-  const cleanBase = docBase.replace(/(\.(partage|relecture)| - (relecture|autonome|sans revue|no review|à relire|à diffuser|à partager|to review|to share)| - \d{4}-\d{2}-\d{2} \d{2}[h.]\d{2})+$/i, '') || docBase;
+  // Suffixes reconnus : français, anglais, anciens, et ceux de la langue de l'interface (traduits). Heure : 14h32 ou 14.32.
+  const SUFFIXES = ['relecture', 'autonome', 'sans revue', 'no review', 'à relire', 'à diffuser', 'à partager', 'to review', 'to share', t('à relire'), t('à partager')]
+    .map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  const cleanBase = docBase.replace(new RegExp(`(\\.(partage|relecture)| - (${SUFFIXES})| - \\d{4}-\\d{2}-\\d{2} \\d{2}[h.]\\d{2})+$`, 'i'), '') || docBase;
   const exportStamp = (d = new Date()) => {
     const p = (n) => String(n).padStart(2, '0');
     return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ` + t('{h}h{m}', { h: p(d.getHours()), m: p(d.getMinutes()) });
   };
   // Sur le web, la base est le titre de la page (lu au moment de l'export).
-  const exportBase = () => IS_FILE ? cleanBase : webName().replace(/ \(copie\)\.html$/, '');
+  const exportBase = () => IS_FILE ? cleanBase : webName().slice(0, -` (${t('copie')}).html`.length);
   const reviewName = () => `${exportBase()} - ${exportStamp()} - ${t('à relire')}.html`;
   const shareName = () => `${exportBase()} - ${exportStamp()} - ${t('à partager')}.html`;
   const docDirKey =location.protocol + '//' + location.host + decodeURIComponent(location.pathname.replace(/[^/]*$/, ''));
@@ -247,13 +254,16 @@ img[data-lhe-c]{outline:2px solid #C9A23F;outline-offset:3px;border-radius:4px}
   // ================================================================ interface (Shadow DOM, hors <body>)
   const host = document.createElement('div');
   host.id = HOST_ID;
+  // Langue et sens d'écriture de l'interface (arabe : de droite à gauche) ; le CSS ci-dessous utilise des propriétés logiques.
+  host.lang = LANG;
+  host.dir = DIR;
   const shadow = host.attachShadow({ mode: 'open' });
   // Raccourcis : liste partagée avec la page de réglages (settings.js). Ici, seulement pour l'aide de secours
   // (hors extension) ; dans l'extension, ⌘/ ouvre la section Raccourcis des réglages.
   // (échappement local : esc() est défini plus bas dans le fichier)
   const escS = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const shortcutRows = SET ? SET.SHORTCUTS.flatMap((sec) => [[`<b>${escS(sec[LANG])}</b>`, ''],
-    ...sec.items.map((it) => [escS(it[LANG]), escS(SET.shortcutKeys(it.keys, LANG))])]) : [];
+  const shortcutRows = SET ? SET.SHORTCUTS.flatMap((sec) => [[`<b>${escS(t(sec.fr))}</b>`, ''],
+    ...sec.items.map((it) => [escS(t(it.fr)), escS(SET.shortcutKeys(it.keys, t))])]) : [];
   shadow.innerHTML = `
 <style>
 :host{all:initial}
@@ -261,7 +271,7 @@ img[data-lhe-c]{outline:2px solid #C9A23F;outline-offset:3px;border-radius:4px}
 .panel{background:#fff;color:#27272a;border:1px solid rgba(0,0,0,.08);border-radius:10px;
   box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.07)}
 .bar,.ctx{position:fixed;z-index:2147483647;display:none;align-items:center;gap:2px;padding:4px;font-size:12.5px;user-select:none}
-.bar{right:16px;bottom:16px}
+.bar{inset-inline-end:16px;bottom:16px}
 .on{display:flex !important}
 [hidden]{display:none !important}
 button{appearance:none;border:0;background:transparent;color:#52525b;height:28px;min-width:28px;padding:0 8px;border-radius:6px;
@@ -305,7 +315,7 @@ button.seg.cur{background:#eff6ff;color:#1d4ed8}
 .eplus [data-tip]{position:relative}
 .eplus [data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#18181b;color:#fafafa;font-size:11.5px;font-weight:500;line-height:1;padding:6px 9px;border-radius:7px;pointer-events:none;animation:lhe-fade .12s .4s both}
 @keyframes lhe-fade{from{opacity:0}to{opacity:1}}
-.toast{position:fixed;left:16px;bottom:16px;z-index:2147483647;display:flex;align-items:center;gap:8px;transform:translateY(6px);text-align:left;
+.toast{position:fixed;inset-inline-start:16px;bottom:16px;z-index:2147483647;display:flex;align-items:center;gap:8px;transform:translateY(6px);text-align:start;
   background:#18181b;color:#fafafa;padding:7px 12px;border-radius:8px;font-size:12.5px;max-width:min(420px,calc(100vw - 32px));opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
 .toast.show{opacity:1;transform:none;pointer-events:auto}
 .dlg{position:fixed;inset:0;z-index:2147483647;display:none;align-items:center;justify-content:center;background:rgba(255,255,255,.55);backdrop-filter:blur(2px)}
@@ -319,7 +329,7 @@ button.seg.cur{background:#eff6ff;color:#1d4ed8}
 .help h2{margin:0 0 10px;font-size:13px;font-weight:600;color:#18181b}
 .help table{width:100%;border-collapse:collapse;font-size:12.5px}
 .help td{padding:5px 0;border-top:1px solid #f4f4f5;color:#3f3f46}
-.help td:last-child{text-align:right;color:#71717a;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:16px}
+.help td:last-child{text-align:end;color:#71717a;font-variant-numeric:tabular-nums;white-space:nowrap;padding-inline-start:16px}
 .help p{margin:12px 0 0;font-size:11.5px;color:#a1a1aa}
 .help button.settings{height:auto;min-width:0;padding:0;font-size:11.5px;font-weight:400;color:inherit;text-decoration:underline;text-underline-offset:3px;background:none}
 /* Barre de sélection : claire par défaut (thème clair), sombre dans le thème sombre (voir DARK). */
@@ -330,10 +340,11 @@ button.seg.cur{background:#eff6ff;color:#1d4ed8}
 .pop button+button{box-shadow:inset 1px 0 0 rgba(0,0,0,.07)}
 .pop button:hover+button,.pop button.kb+button{box-shadow:none}
 .pop .chev{opacity:.45;font-size:11px}
+ .pop .chev,.pop .back .g{direction:ltr;unicode-bidi:isolate-override} /* sens choisi en JS (CHEV), sans miroir automatique */
 .pop.col{flex-direction:column;align-items:stretch;max-width:340px}
-.pop.col button{justify-content:flex-start;white-space:normal;text-align:left;height:auto;min-height:32px;padding:6px 12px}
+.pop.col button{justify-content:flex-start;white-space:normal;text-align:start;height:auto;min-height:32px;padding:6px 12px}
 .pop.col button+button{box-shadow:inset 0 1px 0 rgba(0,0,0,.07)}
-.pop .mi{display:inline-flex;align-items:center;justify-content:center;width:16px;margin-right:9px;flex:none;opacity:.85}
+.pop .mi{display:inline-flex;align-items:center;justify-content:center;width:16px;margin-inline-end:9px;flex:none;opacity:.85}
 .pop .back{min-width:28px;padding:0 9px;color:#71717a}
 .pop b,.pop i,.pop u{font-size:13.5px}
 .pop i{font-family:Georgia,serif}
@@ -344,12 +355,12 @@ button.cur{background:#f4f4f5;color:#18181b}
 .bar .modes button{position:relative;z-index:1;height:26px;padding:0 14px 0 12px;border-radius:4px;background:transparent;color:#3f3f46;font-size:12px;font-weight:500;letter-spacing:normal;text-transform:none;transition:color .15s,background-color .15s}
 @media (hover: hover){.bar .modes button:not(.cur):hover{background:#e2e2e5;color:#18181b}}
 .bar .modes button.cur,.bar .modes button.cur:hover{background:transparent;color:#18181b}
-.bar .modes button.cur::before{content:"";position:absolute;top:6px;right:5px;width:4px;height:4px;border-radius:50%;background:#18181b}
+.bar .modes button.cur::before{content:"";position:absolute;top:6px;inset-inline-end:5px;width:4px;height:4px;border-radius:50%;background:#18181b}
 .status[data-act]{cursor:default}
 .status.act{cursor:pointer;color:#18181b;text-decoration:underline;text-underline-offset:3px}
 .xmenu{position:fixed;z-index:2147483647;display:none;flex-direction:column;padding:4px;width:300px}
 /* Chaque export dit à quoi il sert (envoyer / publier) et ce qu'il produit (nom du fichier, dossier). */
-.xmenu button{height:auto;align-items:flex-start;gap:10px;padding:9px 10px;text-align:left;white-space:normal}
+.xmenu button{height:auto;align-items:flex-start;gap:10px;padding:9px 10px;text-align:start;white-space:normal}
 .xmenu .xi{flex:none;display:inline-flex;margin-top:1px;color:#52525b;font-style:normal}
 .xmenu .xt{display:flex;flex-direction:column;gap:2px;min-width:0}
 .xmenu b{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;color:#18181b;font-size:12.5px}
@@ -372,11 +383,11 @@ button.cur{background:#f4f4f5;color:#18181b}
 @keyframes lhe-bar-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
 /* Infobulles de la barre (au-dessus, la barre étant en bas). */
 .bar [data-tip]{position:relative}
-.bar [data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);z-index:3;width:max-content;max-width:240px;white-space:normal;text-align:left;
+.bar [data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);z-index:3;width:max-content;max-width:240px;white-space:normal;text-align:start;
   background:#18181b;color:#fafafa;font-size:11.5px;font-weight:500;line-height:1.35;letter-spacing:normal;text-transform:none;font-variant:normal;padding:6px 9px;border-radius:7px;pointer-events:none;animation:lhe-fade .12s .35s both}
-.bar .end[data-tip]:hover::after{left:auto;right:0;transform:none}
-.bar .xbtn[data-tip]:hover::after{right:-1px} /* bordure transparente du bouton : on s'aligne sur son bord visible */
-.bar .status[data-tip]:hover::after{left:0;transform:none;max-width:280px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
+.bar .end[data-tip]:hover::after{left:auto;inset-inline-start:auto;inset-inline-end:0;transform:none}
+.bar .xbtn[data-tip]:hover::after{inset-inline-end:-1px} /* bordure transparente du bouton : on s'aligne sur son bord visible */
+.bar .status[data-tip]:hover::after{left:auto;inset-inline-start:0;transform:none;max-width:280px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
 @media (prefers-reduced-motion: reduce){.bar.on,.bar [data-tip]:hover::after,.brand.rub img{animation:none}.crumbs{display:none}.bar .modes .thumb,.bar .modes button{transition:none}}
 .bar:not([data-mode="edit"]) .x{display:none}
 .lock{color:#b45309}
@@ -385,19 +396,19 @@ button.cur{background:#f4f4f5;color:#18181b}
 .count.on{background:#B4533D;color:#fff}
 .bar .rvb{gap:7px;padding:0 6px;color:#18181b}
 /* Exporter : l'action principale, seul bouton en relief. La bordure transparente garde un contour en mode contraste forcé. */
-.bar button.xbtn{height:28px;padding:0 12px;margin-left:4px;background:#fff;color:#18181b;font-weight:500;border:1px solid transparent;
+.bar button.xbtn{height:28px;padding:0 12px;margin-inline-start:4px;background:#fff;color:#18181b;font-weight:500;border:1px solid transparent;
   box-shadow:0 0 0 1px oklch(0 0 0 / 0.1),0 1px 2px -1px oklch(0 0 0 / 0.1),0 2px 4px 0 oklch(0 0 0 / 0.06);transition:box-shadow .15s ease-out}
 @media (hover: hover){.bar button.xbtn:hover{background:#fff;color:#18181b;box-shadow:0 0 0 1px oklch(0 0 0 / 0.14),0 1px 2px -1px oklch(0 0 0 / 0.12),0 3px 6px 0 oklch(0 0 0 / 0.08)}}
 .bar button.xbtn:active{box-shadow:0 0 0 1px oklch(0 0 0 / 0.12)}
 /* Réglages : une touche carrée de la hauteur des touches de mode, à l'écart (sans séparateur). */
-.bar button.cap{width:30px;min-width:0;height:28px;padding:0;margin-left:8px;border-radius:6px;background:#ececee;color:#27272a}
+.bar button.cap{width:30px;min-width:0;height:28px;padding:0;margin-inline-start:8px;border-radius:6px;background:#ececee;color:#27272a}
 @media (hover: hover){.bar button.cap:hover{background:#e2e2e5;color:#18181b}}
-.rv{position:fixed;z-index:2147483646;right:16px;top:16px;bottom:64px;width:320px;display:none;flex-direction:column;font-size:12.5px;color:#27272a;overflow:hidden}
+.rv{position:fixed;z-index:2147483646;inset-inline-end:16px;top:16px;bottom:64px;width:320px;display:none;flex-direction:column;font-size:12.5px;color:#27272a;overflow:hidden}
 .rv-h{position:relative;display:flex;align-items:center;gap:2px;padding:8px 8px 8px 10px;border-bottom:1px solid #f4f4f5}
 .rv-h [data-tip]{position:relative}
 /* Nom, à gauche du panneau : l'infobulle part de son bord gauche (sinon elle sort du panneau). */
-.rv-h .who[data-tip]:hover::after{left:0;right:auto}
-.rv-h [data-tip]:hover::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);right:0;z-index:3;white-space:nowrap;background:#18181b;color:#fafafa;font-size:11.5px;font-weight:500;line-height:1;padding:6px 9px;border-radius:7px;pointer-events:none;animation:lhe-tip .12s .4s both}
+.rv-h .who[data-tip]:hover::after{inset-inline-start:0;inset-inline-end:auto}
+.rv-h [data-tip]:hover::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:3;white-space:nowrap;background:#18181b;color:#fafafa;font-size:11.5px;font-weight:500;line-height:1;padding:6px 9px;border-radius:7px;pointer-events:none;animation:lhe-tip .12s .4s both}
 @keyframes lhe-tip{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:none}}
 .rv-h .grow{flex:1}
 .rv-sub{display:flex;align-items:center;gap:4px;min-height:34px;padding:3px 8px 3px 14px;border-bottom:1px solid #f4f4f5;color:#71717a;font-size:11.5px}
@@ -409,9 +420,10 @@ button.cur{background:#f4f4f5;color:#18181b}
    La position du curseur dit l'état sans la couleur ; terracotta #B4533D quand il est allumé. */
 .rv-sub button.dtog{flex:none;height:26px;padding:0 4px;gap:8px;border-radius:6px;color:#3f3f46;background:none;box-shadow:none;font-weight:500}
 .rv-sub button.dtog .sw{position:relative;flex:none;width:28px;height:16px;border-radius:4px;background:#8C8780;transition:background-color .15s ease-out}
-.rv-sub button.dtog .sw::before{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:2px;background:#fff;transition:transform .15s ease-out}
+.rv-sub button.dtog .sw::before{content:"";position:absolute;top:2px;inset-inline-start:2px;width:12px;height:12px;border-radius:2px;background:#fff;transition:transform .15s ease-out}
 .rv-sub button.dtog[aria-checked="true"] .sw{background:#B4533D}
 .rv-sub button.dtog[aria-checked="true"] .sw::before{transform:translateX(12px)}
+ :host([dir="rtl"]) .rv-sub button.dtog[aria-checked="true"] .sw::before{transform:translateX(-12px)}
 .rv-sub button.dtog:focus-visible{outline:2px solid #B4533D;outline-offset:2px}
 @media (hover:hover){.rv-sub button.dtog:hover{color:#18181b;background:none}}
 @media (prefers-reduced-motion:reduce){.rv-sub button.dtog .sw,.rv-sub button.dtog .sw::before{transition:none}}
@@ -435,23 +447,23 @@ button.cur{background:#f4f4f5;color:#18181b}
 .meta{display:flex;align-items:center;gap:6px;color:#a1a1aa;font-size:11.5px;min-width:0}
 .meta b{color:#27272a;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .av{width:18px;height:18px;border-radius:50%;color:#fff;font-size:9px;font-weight:600;line-height:1;letter-spacing:0;text-indent:0;display:inline-grid;place-items:center;flex:none;font-variant-numeric:normal}
-.kind{margin-left:auto;font-size:11.5px}
-.meta .kind:first-child{margin-left:0;color:#52525b;font-weight:500}
+.kind{margin-inline-start:auto;font-size:11.5px}
+.meta .kind:first-child{margin-inline-start:0;color:#52525b;font-weight:500}
 .card.legacy .txt{margin:0 0 2px;color:#52525b}
 .rv-sub button[aria-pressed="true"]{background:#f4f4f5;color:#18181b;font-weight:600}
-.quote{margin:0 0 7px;padding-left:8px;border-left:2px solid #C9A23F;color:#71717a;font-size:12px;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.quote.orphan{border-left-color:#e4e4e7;font-style:italic}
+.quote{margin:0 0 7px;padding-inline-start:8px;border-inline-start:2px solid #C9A23F;color:#71717a;font-size:12px;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.quote.orphan{border-inline-start-color:#e4e4e7;font-style:italic}
 .diff{margin:6px 0 0;line-height:1.5;word-break:break-word}
 .diff del{color:#7A2E1D;background:#F9ECE9;text-decoration:line-through;text-decoration-color:#C0563E}
-.diff del+ins{margin-left:3px}
+.diff del+ins{margin-inline-start:3px}
 .diff ins{color:inherit;background:#EBF1F6;text-decoration:none;border-bottom:1.5px solid #5E83A3}
 .msg+.msg{margin-top:8px}
 .txt{margin:3px 0 0 24px;white-space:pre-wrap;line-height:1.45;word-break:break-word;color:#27272a}
 .acts{display:flex;align-items:center;gap:2px;margin:6px 0 0 -6px}
 .acts button{height:24px;font-size:12px;padding:0 6px;gap:4px}
-.acts button.primary{padding:0 10px;margin-left:6px}
+.acts button.primary{padding:0 10px;margin-inline-start:6px}
 .acts .ok{color:#18181b;font-weight:500}
-.acts .danger{margin-left:auto}
+.acts .danger{margin-inline-start:auto}
 .acts svg{width:14px;height:14px}
 .rv textarea{display:block;width:100%;min-height:58px;resize:vertical;margin-top:6px;padding:6px 8px;border:1px solid #e4e4e7;border-radius:6px;font-size:12.5px;line-height:1.4;color:#18181b;outline:none;background:#fff}
 .rv textarea:focus{border-color:#93c5fd;box-shadow:0 0 0 3px #eff6ff}
@@ -459,7 +471,7 @@ button.cur{background:#f4f4f5;color:#18181b}
 .rv-h input.name{width:150px;height:26px;padding:0 8px;border:1px solid #93c5fd;border-radius:6px;font-size:12.5px;color:#18181b;outline:none;box-shadow:0 0 0 3px #eff6ff;background:#fff}
 .who span:last-child{overflow:hidden;text-overflow:ellipsis}
 .empty{text-align:center;padding:28px 16px 12px;line-height:1.5}
-.empty .ghost{margin:0 auto 18px;width:190px;padding:8px 11px;border:1px dashed #e4e4e7;border-radius:8px;text-align:left}
+.empty .ghost{margin:0 auto 18px;width:190px;padding:8px 11px;border:1px dashed #e4e4e7;border-radius:8px;text-align:start}
 .empty .ghost i{display:block;height:7px;border-radius:4px;background:#f0f0f1;margin:5px 0}
 .empty .ghost i:nth-child(1){width:38%}.empty .ghost i:nth-child(2){width:92%}.empty .ghost i:nth-child(3){width:64%}
 .empty .et{margin:0;color:#27272a;font-weight:600;font-size:13px}
@@ -650,7 +662,7 @@ button.cur{background:#f4f4f5;color:#18181b}
     bar.classList.toggle('on', st.editing || st.dirty);
     bar.classList.toggle('editing', st.editing);
     bar.classList.toggle('dirty', st.dirty);
-    const hhmm = st.savedAt ? st.savedAt.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : '';
+    const hhmm = st.savedAt ? st.savedAt.toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' }) : '';
     // Statut de l'enregistrement automatique ; cliquable quand il attend l'utilisateur (autorisation, pause).
     // Premier passage : tant que le fichier n'est pas relié, le statut propose de l'activer (même sans modification).
     // Dossier bloqué par Chrome : rien à activer ; le statut ne propose que la copie, et seulement s'il y a des modifications.
@@ -808,7 +820,7 @@ button.cur{background:#f4f4f5;color:#18181b}
     if (document.querySelector('[contenteditable]:not(body):not(.doc-figure):not(.doc-grid):not(.doc-figure figcaption), [role="textbox"], .ProseMirror, .ql-editor, .CodeMirror, .monaco-editor, .cm-editor')) reasons.push(t('la page a déjà son propre éditeur'));
     if (document.querySelector('#__next, #__nuxt, #___gatsby, [data-reactroot], [ng-version], [data-v-app], [data-server-rendered], astro-island')) reasons.push(t('page pilotée par un framework JavaScript (React, Angular, Vue…), qui peut effacer vos modifications'));
     const n = document.getElementsByTagName('*').length;
-    if (n > 6000) reasons.push(t('page très lourde ({n} éléments)', { n: n.toLocaleString(LANG === 'en' ? 'en' : 'fr-FR') }));
+    if (n > 6000) reasons.push(t('page très lourde ({n} éléments)', { n: n.toLocaleString(LOC) }));
     const shadowHosts = [...document.querySelectorAll('*')].filter((el) => el.shadowRoot && el !== host).length;
     if (shadowHosts > 10) reasons.push(t('composants isolés (Shadow DOM) dont le texte n’est pas modifiable'));
     if (document.querySelectorAll('iframe').length > 2) reasons.push(t('contenu dans des cadres (iframes) non modifiables'));
@@ -1560,8 +1572,10 @@ button.cur{background:#f4f4f5;color:#18181b}
   };
 
   const isLetter = (c) => /\p{L}/u.test(c);
-  const up = (c) => c.toLocaleUpperCase('fr-FR');
-  const low = (c) => c.toLocaleLowerCase('fr-FR');
+  // Casse selon la langue du document (règles du turc, du néerlandais IJ…), sinon celle de l'interface.
+  const CASE_LOC = (() => { try { const l = document.documentElement.lang; return l && Intl.getCanonicalLocales(l)[0]; } catch { return null; } })() || LOC;
+  const up = (c) => c.toLocaleUpperCase(CASE_LOC);
+  const low = (c) => c.toLocaleLowerCase(CASE_LOC);
   const CASES = {
     upper: (t) => up(t),
     lower: (t) => low(t),
@@ -1694,7 +1708,7 @@ button.cur{background:#f4f4f5;color:#18181b}
   const POP_EMPTY = [{ id: 'media', html: `<span class="mi">${I.image}</span><span>${t('Ajouter une image')}</span>` }];
   // IA : une consigne par entrée, lues dans les réglages à chaque ouverture (modifiables à chaud).
   const popAI = () => ({ id: 'ai', html: I.ai, tip: t('Demander à l’IA'), vertical: true,
-    folder: (SET ? SET.promptsOf(S) : []).map((p, i) => ({ id: 'ai:' + i, html: esc(p) })) });
+    folder: (SET ? SET.promptsOf(S, t) : []).map((p, i) => ({ id: 'ai:' + i, html: esc(p) })) });
   // Titre : balises nues, qui prennent le style que le document prévoit déjà (aucune classe ajoutée).
   const POP_HEADING = { id: 'heading', html: I.heading, tip: t('Transformer en titre'), folder: [
     { id: 'h-p', html: t('Paragraphe') }, { id: 'h-h2', html: t('Titre 2') }, { id: 'h-h3', html: t('Titre 3') },
@@ -1703,7 +1717,7 @@ button.cur{background:#f4f4f5;color:#18181b}
   // Dans Plus, chaque action est écrite en toutes lettres (liste verticale), pas en icône.
   const allowed = (id, only) => !only || only.includes(id);
   const usable = (p) => p && (!p.folder || p.folder.length);
-  const shortLabel = (id) => { const d = SET && SET.ACTIONS.find((a) => a.id === id); return d ? esc(d[LANG].replace(/\s*\(.*\)$/, '')) : ''; };
+  const shortLabel = (id) => { const d = SET && SET.ACTIONS.find((a) => a.id === id); return d ? esc(t(d.fr).replace(/\s*\(.*\)$/, '')) : ''; };
   const popItem = (id, only) => {
     if (id === 'ai') return popAI();
     if (id === 'heading') return POP_HEADING;
@@ -1737,7 +1751,7 @@ button.cur{background:#f4f4f5;color:#18181b}
   function askAI(i) {
     const text = selText().trim();
     if (!text || !SET) return;
-    const prompt = SET.promptsOf(S)[i];
+    const prompt = SET.promptsOf(S, t)[i];
     if (!prompt) return;
     const req = SET.aiRequest(S, prompt, text.slice(0, 20000));
     if (!req.url) { toast(t('Adresse de l’assistant invalide : corrigez-la dans les réglages de l’extension')); return; }
@@ -1756,8 +1770,10 @@ button.cur{background:#f4f4f5;color:#18181b}
   const popList = () => (pop.path.length ? pop.path[pop.path.length - 1].folder : pop.items);
   const renderPop = () => {
     const list = popList();
-    let h = pop.path.length ? `<button data-i="back" class="back" title="${t('Retour (↑)')}">‹</button>` : '';
-    h += list.map((it, i) => `<button data-i="${i}" class="${pop.kb && i === pop.idx ? 'kb' : ''}" title="${esc(it.tip || '')}">${it.html}${it.folder ? '<span class="chev">›</span>' : ''}</button>`).join('');
+    // Chevrons : retour vers le début de la ligne, sous-menu vers la fin (inversés de droite à gauche).
+    const CHEV = DIR === 'rtl' ? { back: '›', open: '‹' } : { back: '‹', open: '›' };
+    let h = pop.path.length ? `<button data-i="back" class="back" title="${t('Retour (↑)')}"><span class="g">${CHEV.back}</span></button>` : '';
+    h += list.map((it, i) => `<button data-i="${i}" class="${pop.kb && i === pop.idx ? 'kb' : ''}" title="${esc(it.tip || '')}">${it.html}${it.folder ? `<span class="chev">${CHEV.open}</span>` : ''}</button>`).join('');
     popEl.innerHTML = h;
     labelIcons(popEl);
     const cur = pop.path[pop.path.length - 1];
@@ -2579,7 +2595,7 @@ button.cur{background:#f4f4f5;color:#18181b}
       rubLogo();
       if (!auto) sfx.success();
       // Enregistré : le témoin vert et la gomme suffisent. Seul un problème d'images se signale.
-      if (unreachable) toast(plural(unreachable) ? t('{n} images introuvables : vérifiez le dossier img/', { n: unreachable }) : t('1 image introuvable : vérifiez le dossier img/'), 6000);
+      if (unreachable) toast(tn(unreachable, '1 image introuvable : vérifiez le dossier img/', '{n} images introuvables : vérifiez le dossier img/'), 6000);
     } catch (err) {
       if (err.name === 'AbortError') return;
       if (err.name === 'NotNow') { st.declined = true; await downloadCopy(); return; }
@@ -2657,11 +2673,10 @@ button.cur{background:#f4f4f5;color:#18181b}
   async function confirmPending(nS) {
     if (!nS) return true;
     return ask({
-      title: plural(nS) ? t('Exporter avec {n} suggestions en attente ?', { n: nS }) : t('Exporter avec 1 suggestion en attente ?'),
-      body: plural(nS)
-        ? t('Le fichier exporté garde le texte d’origine : ces suggestions n’y seront pas, les commentaires non plus.')
-        : t('Le fichier exporté garde le texte d’origine : cette suggestion n’y sera pas, les commentaires non plus.'),
-      ok: t('Exporter quand même'), cancel: plural(nS) ? t('Revenir aux suggestions') : t('Revenir à la suggestion'),
+      title: tn(nS, 'Exporter avec 1 suggestion en attente ?', 'Exporter avec {n} suggestions en attente ?'),
+      body: tn(nS, 'Le fichier exporté garde le texte d’origine : cette suggestion n’y sera pas, les commentaires non plus.',
+        'Le fichier exporté garde le texte d’origine : ces suggestions n’y seront pas, les commentaires non plus.'),
+      ok: t('Exporter quand même'), cancel: tn(nS, 'Revenir à la suggestion', 'Revenir aux suggestions'),
     });
   }
 
@@ -2684,23 +2699,24 @@ button.cur{background:#f4f4f5;color:#18181b}
 .lhe-x-toggle,.lhe-x-btn{display:inline-flex;align-items:center;gap:8px;height:36px;border:1px solid transparent;border-radius:6px;font:500 15px/1 system-ui,-apple-system,'Segoe UI',sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s ease-out}
 .lhe-x-toggle{padding:0 14px 0 9px;background:#fff;border-color:#E8C6BD;color:#7A2E1D}
 .lhe-x-toggle input{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:32px;height:18px;margin:0;border-radius:4px;background:#8C8780;cursor:pointer;transition:background-color .15s ease-out}
-.lhe-x-toggle input::before{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:2px;background:#fff;transition:transform .15s ease-out}
+.lhe-x-toggle input::before{content:"";position:absolute;top:2px;inset-inline-start:2px;width:14px;height:14px;border-radius:2px;background:#fff;transition:transform .15s ease-out}
 .lhe-x-toggle input:checked{background:#B4533D}
 .lhe-x-toggle input:checked::before{transform:translateX(14px)}
+[dir="rtl"] .lhe-x-toggle input:checked::before{transform:translateX(-14px)}
 .lhe-x-toggle:has(input:focus-visible),.lhe-x-btn:focus-visible{outline:2px solid #B4533D;outline-offset:2px}
 .lhe-x-toggle input:focus-visible{outline:none}
 .lhe-x-btn{padding:0 14px 0 12px;background:#B4533D;color:#fff}
 .lhe-x-btn svg{width:16px;height:16px;flex:none}
 @media (hover:hover){.lhe-x-toggle:hover{background:#FBEEEA}.lhe-x-btn:hover{background:#9E4734}}
 @media (prefers-reduced-motion:reduce){.lhe-x-toggle,.lhe-x-btn,.lhe-x-toggle input,.lhe-x-toggle input::before{transition:none}}
-sup.lhe-x{display:inline-block;margin-left:3px;font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;vertical-align:super}
+sup.lhe-x{display:inline-block;margin-inline-start:3px;font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;vertical-align:super}
 sup.lhe-x a{display:inline-block;padding:2px 4px;border:1px solid #E5E5E0;border-radius:3px;background:#F7F7F4;color:#111110;text-decoration:none}
 .lhe-x-notes{max-width:760px;margin:40px auto 0;padding:22px 24px 0;border-top:1px solid #E5E5E0;scroll-margin-top:72px}
 .lhe-x-notes h2{margin:0 0 14px;font-size:15px;font-weight:600;color:#111110}
 .lhe-x-notes ol{margin:0;padding:0;list-style:none}
 .lhe-x-notes li{margin:0;padding:12px 0;border-top:1px solid #E5E5E0;scroll-margin-top:72px}
 .lhe-x-notes li:first-child{border-top:0;padding-top:0}
-.lhe-x-notes .n{display:inline-block;margin-right:7px;padding:1px 5px;border-radius:3px;background:#111110;color:#fff;font:600 13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
+.lhe-x-notes .n{display:inline-block;margin-inline-end:7px;padding:1px 5px;border-radius:3px;background:#111110;color:#fff;font:600 13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
 .lhe-x-notes q{color:#5C5B57;font-style:italic}
 .lhe-x-notes .m{margin:6px 0 0;color:#27272a}
 .lhe-x-notes .by{display:block;margin-top:4px;font-size:13px;color:#5C5B57}
@@ -2709,7 +2725,7 @@ sup.lhe-x a{display:inline-block;padding:2px 4px;border:1px solid #E5E5E0;border
 .lhe-x-made .lhe-x-logo{width:16px;height:16px}
 .lhe-x-made a{color:#1A1918;font-weight:500;text-decoration:underline;text-underline-offset:2px}
 .lhe-x-alt,.lhe-x-ghost{display:none}
-.lhe-x-del+.lhe-x-ins{margin-left:3px}
+.lhe-x-del+.lhe-x-ins{margin-inline-start:3px}
 .lhe-x-del{color:#7A2E1D;background:#F9ECE9;text-decoration:line-through;text-decoration-color:#C0563E}
 .lhe-x-ins{color:inherit;background:#EBF1F6;text-decoration:none;border-bottom:1.5px solid #5E83A3}
 body:has(#lhe-x-diff:checked) [data-lhe-x-mod],body:has(#lhe-x-diff:checked) [data-lhe-x-orig]{display:none}
@@ -2817,19 +2833,21 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
     head.appendChild(style);
     const top = document.createElement('aside');
     top.className = 'lhe-x lhe-x-top';
+    top.lang = LANG; top.dir = DIR; // langue de la personne qui exporte
     // Qui l'envoie et quand (date complète : le fichier est souvent ouvert un autre jour), puis les deux actions.
     const sent = lastSnap(), sd = sent ? new Date(sent.t) : null;
-    const from = sd && !isNaN(sd) ? ' ' + escS(t('de {name}, le {date} à {time}', { name: sent.a, date: sd.toLocaleDateString(S.lang === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }), time: hhmm(sd) })) : '';
+    const from = sd && !isNaN(sd) ? ' ' + escS(t('de {name}, le {date} à {time}', { name: sent.a, date: sd.toLocaleDateString(LOC, { day: 'numeric', month: 'long', year: 'numeric' }), time: hhmm(sd) })) : '';
     const nC = open.length;
     const bubble = I.comment; // la même icône que « Commenter » dans Gomme (Remix Icon)
     top.innerHTML = `<span class="who"><span><b>${escS(t('Version à relire'))}</b>${from}</span></span><span class="acts">`
       + (nD ? `<label class="lhe-x-toggle"><input type="checkbox" id="lhe-x-diff" role="switch" checked>${escS(t('Afficher les changements ({n})', { n: nD }))}</label>` : '')
-      + (nC ? `<a class="lhe-x-btn" href="#lhe-x-notes">${bubble}${escS(plural(nC) ? t('{n} commentaires', { n: nC }) : t('{n} commentaire', { n: nC }))}</a>` : '')
+      + (nC ? `<a class="lhe-x-btn" href="#lhe-x-notes">${bubble}${escS(tn(nC, '{n} commentaire', '{n} commentaires'))}</a>` : '')
       + '</span>';
     if (nD || nC) body.prepend(top); // rien à relire : pas de barre
     if (nC) {
       const notes = document.createElement('section');
       notes.className = 'lhe-x lhe-x-notes';
+    notes.lang = LANG; notes.dir = DIR; // langue de la personne qui exporte
       notes.id = 'lhe-x-notes';
       notes.innerHTML = `<h2>${escS(t('Commentaires'))} (${nC})</h2><ol>${open.map((th, i) => `<li id="lhe-x-${i + 1}"><span class="n">${i + 1}</span>`
         + ((q) => (q ? `<q>${escS(q.length > 160 ? q.slice(0, 157) + '…' : q)}</q>` : ''))(quoteOf(th))
@@ -2839,6 +2857,7 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
     }
     const made = document.createElement('div'); // pas <footer> : le document peut déjà le styler
     made.className = 'lhe-x lhe-x-made';
+    made.lang = LANG; made.dir = DIR; // langue de la personne qui exporte
     made.innerHTML = `<span class="lhe-x-logo" aria-hidden="true"></span><span>${escS(t('Relu avec Gomme, l’extension Chrome pour commenter et éditer du HTML.'))}</span><a href="${STORE_URL}" target="_blank" rel="noreferrer">${escS(t('Installer Gomme'))}</a>`;
     body.appendChild(made);
   }
@@ -2866,10 +2885,10 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
       captureSnap({ base: base ? base.id : '' });
       const html = await buildShareHTML(dir, { web: !IS_FILE, keepReview: true, readable: true, changes });
       const nM = html.missing.length;
-      if (dir && !dir.fileOnly) { await writeFile(dir, name, String(html)); toast(plural(changes.length) ? t('Version à relire enregistrée : « {name} » ({n} changements)', { name, n: changes.length }) : t('Version à relire enregistrée : « {name} » ({n} changement)', { name, n: changes.length }), 6000); }
+      if (dir && !dir.fileOnly) { await writeFile(dir, name, String(html)); toast(tn(changes.length, 'Version à relire enregistrée : « {name} » ({n} changement)', 'Version à relire enregistrée : « {name} » ({n} changements)', { name }), 6000); }
       else download(name, String(html), 'text/html;charset=utf-8');
       sfx.success(); // Chrome montre le téléchargement ; dans le dossier, le message et le son confirment l'écriture
-      if (nM) toast(plural(nM) ? t('{n} images ou styles non intégrés', { n: nM }) : t('1 image ou style non intégré'), 6000);
+      if (nM) toast(tn(nM, '1 image ou style non intégré', '{n} images ou styles non intégrés'), 6000);
     } catch (err) {
       // Rien n'est parti : la version prise pour cet export est retirée, les validations reviennent.
       if (before) { Object.assign(rv, before); writeReview(); }
@@ -2895,7 +2914,7 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
       if (dir && !dir.fileOnly) { await writeFile(dir, name, String(html)); toast(t('Version propre enregistrée : « {name} »', { name }), 5000); }
       else download(name, String(html), 'text/html;charset=utf-8');
       sfx.success();
-      if (nM) toast(plural(nM) ? t('{n} images ou styles non intégrés', { n: nM }) : t('1 image ou style non intégré'), 6000);
+      if (nM) toast(tn(nM, '1 image ou style non intégré', '{n} images ou styles non intégrés'), 6000);
     } catch (err) {
       console.error('[Gomme]', err);
       toast(t('Échec de l’export : {err}', { err: err.message || err.name }), 8000);
@@ -2912,11 +2931,11 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
   const panelEl = $('rv');
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const nowISO = () => new Date().toISOString();
-  function hhmm(d) { return new Date(d).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); }
+  function hhmm(d) { return new Date(d).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' }); }
   const when = (iso) => {
     const d = new Date(iso);
     if (isNaN(d)) return '';
-    return d.toDateString() === new Date().toDateString() ? hhmm(d) : `${d.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' })} ${hhmm(d)}`;
+    return d.toDateString() === new Date().toDateString() ? hhmm(d) : `${d.toLocaleDateString(LOC, { day: '2-digit', month: '2-digit' })} ${hhmm(d)}`;
   };
   // Signature : le nom choisi, sinon une ville tirée de l'identifiant (voir settings.js).
   const me = () => rv.author || rv.pseudo || 'Anonyme';
@@ -2982,7 +3001,7 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
         applySettings(next);
         hidePop();
         scheduleRefresh();
-        if (langChanged) toast(next.lang === 'en' ? 'The new language applies the next time this page is loaded.' : 'La nouvelle langue s’applique au prochain chargement de la page.', 4000);
+        if (langChanged) toast(t('La nouvelle langue s’applique au prochain chargement de la page.'), 4000);
       }
       if (ch['lhe-author']) setAuthor(ch['lhe-author'].newValue || '', true);
     });
@@ -3453,7 +3472,7 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
   };
   const elTag = (el) => (el.tagName === 'TABLE' ? 'table' : el.tagName === 'FIGURE' ? 'figure' : 'img');
   const elName = (tag) => (tag === 'table' ? t('Tableau') : t('Image'));
-  const BARE_NAMES = ['Image', 'Tableau', 'Table']; // citation par défaut (l'une ou l'autre langue) : rien à ajouter au nom
+  const BARE_NAMES = ['Image', 'Tableau', 'Table', t('Image'), t('Tableau')]; // citation par défaut (l'une ou l'autre langue) : rien à ajouter au nom
   // Citation d'un élément : la légende, sinon le texte alternatif, sinon « Image » / « Tableau ».
   const elQuote = (el) => {
     const tag = elTag(el);
@@ -3665,7 +3684,7 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
     if (!th) return;
     const n = th.msgs.length - 1;
     if (!confirm(!n ? t('Supprimer ce commentaire ?')
-      : plural(n) ? t('Supprimer ce commentaire et ses {n} réponses ?', { n }) : t('Supprimer ce commentaire et sa réponse ?'))) return;
+      : tn(n, 'Supprimer ce commentaire et sa réponse ?', 'Supprimer ce commentaire et ses {n} réponses ?'))) return;
     pushUndo();
     anchorsOf(id).forEach(dropAnchor);
     rv.threads = rv.threads.filter((x) => x !== th);
@@ -3817,18 +3836,6 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
       host.remove();
     });
   }
-  // Langue : enregistrée dans les réglages ; l'interface la prend au prochain chargement de la page.
-  function setLang(lang) {
-    if (lang === S.lang) return;
-    const next = { ...S, lang };
-    if (IS_EXT && chrome.storage && SET) SET.store.set({ 'lhe-settings': next }); // le message vient de onChanged
-    else {
-      try { localStorage.setItem('lhe-settings', JSON.stringify(next)); } catch { /* stockage indisponible */ }
-      applySettings(next);
-      toast(lang === 'en' ? 'The new language applies the next time this page is loaded.' : 'La nouvelle langue s’applique au prochain chargement de la page.', 4000);
-    }
-  }
-
   function renderPanel(items = collectItems()) {
     if (SIDE.port && (!rv.panel || !st.editing)) { if (rv.panel) SIDE.port.postMessage({ type: 'idle' }); panelEl.classList.remove('on'); return; }
     if (!rv.panel || !st.editing) { panelEl.classList.remove('on'); return; }
@@ -3839,18 +3846,19 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
     const nR = items.filter((i) => i.type === 'c' && i.t.status === 'resolved').length;
     const shown = items.filter((i) => rv.filter === 'all' || isOpen(i));
     // En-tête : votre nom (modifiable), puis réglages, langue et aide. Ni logo ni titre : Chrome les affiche déjà au-dessus.
-    const langTip = S.lang === 'en' ? t('Passer en français') : t('Passer en anglais');
+    const langName = ((globalThis.LHE_I18N && globalThis.LHE_I18N.LANGS.find((l) => l.code === LANG)) || { name: 'Français' }).name;
+    const langTip = t('Langue : {name}', { name: langName });
     let h = `<div class="rv-h">
       ${rv.naming
-    ? `<input class="name" data-r="name" maxlength="40" placeholder="${t('Votre nom')}" value="${esc(rv.typed.name || '')}" title="${t('Entrée pour valider, Échap pour annuler. Sans nom, vous apparaissez comme « {name} ».', { name: esc(rv.pseudo || 'Anonyme') })}">`
-    : `<button class="who" data-a="author" data-tip="${t('Changer de nom')}" aria-label="${t('Changer de nom')} : ${esc(me())}">${avatar(me()).replace(/background:[^"]+/, 'background:#426482')}<span>${esc(me())}</span></button>`}
+    ? `<input class="name" data-r="name" maxlength="40" placeholder="${t('Votre nom')}" value="${esc(rv.typed.name || '')}" title="${t('Entrée pour valider, Échap pour annuler. Sans nom, vous apparaissez comme « {name} ».', { name: esc(rv.pseudo || t('Anonyme')) })}">`
+    : `<button class="who" data-a="author" data-tip="${t('Changer de nom')}" aria-label="${t('Changer de nom')} (${esc(me())})">${avatar(me()).replace(/background:[^"]+/, 'background:#426482')}<span>${esc(me())}</span></button>`}
       <span class="grow"></span>
       <button class="icon" data-a="settings" data-tip="${t('Réglages')}" aria-label="${t('Réglages')}">${I.sliders}</button>
-      <button class="icon" data-a="lang" data-tip="${langTip}" aria-label="${langTip}">${I.lang}</button>
+      ${IS_EXT ? `<button class="icon" data-a="lang" data-tip="${esc(langTip)}" aria-label="${esc(langTip)}">${I.lang}</button>` : ''}
       ${IS_EXT ? `<button class="icon" data-a="tour" data-tip="${t('Comment ça marche')}" aria-label="${t('Comment ça marche')}">${I.help}</button>` : ''}
       ${SIDE.port ? '' : `<button class="icon" data-a="close" title="${t('Fermer')}">${I.x}</button>`}</div>`; // panneau latéral : Chrome a déjà sa croix
-    const dTxt = plural(nD) ? t('{n} changements', { n: nD }) : t('{n} changement', { n: nD });
-    const cTxt = plural(nC) ? t('{n} commentaires', { n: nC }) : t('{n} commentaire', { n: nC });
+    const dTxt = tn(nD, '{n} changement', '{n} changements');
+    const cTxt = tn(nC, '{n} commentaire', '{n} commentaires');
     // Rien à relire : pas de compteurs à zéro ni d'en-tête de version, un seul état vide qui dit quoi faire.
     const empty = !shown.length && !nD && !nL && !nR && !rv.draft;
     if (!empty) {
@@ -3867,7 +3875,7 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
     h += '<div class="rv-list">';
     if (nL) {
       // Fichier d'avant la version 4 : ses suggestions restent lisibles, et se traitent en bloc.
-      h += `<div class="card legacy"><div class="txt">${esc(plural(nL) ? t('Ce fichier contient {n} suggestions de l’ancien mode Suggérer.', { n: nL }) : t('Ce fichier contient 1 suggestion de l’ancien mode Suggérer.'))}</div>
+      h += `<div class="card legacy"><div class="txt">${esc(tn(nL, 'Ce fichier contient 1 suggestion de l’ancien mode Suggérer.', 'Ce fichier contient {n} suggestions de l’ancien mode Suggérer.'))}</div>
         <div class="acts"><button class="ok" data-a="legacyAccept">${I.done}${t('Tout accepter')}</button><button data-a="legacyReject">${t('Tout refuser')}</button></div></div>`;
     }
     if (rv.draft) {
@@ -3994,7 +4002,7 @@ body:has(#lhe-x-diff:checked) [data-lhe-x-img]{outline:2px solid #5E83A3;outline
     k = k || '';
     // En-tête : réglages et langue.
     if (a === 'settings') { openSettings(); return; }
-    if (a === 'lang') { setLang(S.lang === 'en' ? 'fr' : 'en'); return; }
+    if (a === 'lang') { openSettings('lang'); return; }
     if (a === null) { if (k && k !== 'draft' && !inField) jumpTo(k); return; }
     const id = k.slice(2);
     switch (a) {

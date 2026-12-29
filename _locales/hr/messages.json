@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Gomme: comment and edit HTML docs"
+  },
+  "extDescription": {
+    "message": "Uređujte, uspoređujte i zajedno komentirajte bilo koji HTML dokument: izvješća, artefakte, lokalne datoteke, web-stranice."
+  },
+  "actionTitle": {
+    "message": "Gomme: uredi ovaj dokument"
+  },
+  "commandToggle": {
+    "message": "Uključi / isključi uređivanje"
+  },
+  "menuReview": {
+    "message": "Otvori ploču Pregled"
+  },
+  "menuSettings": {
+    "message": "Postavke Gommea"
+  },
+  "unavailable": {
+    "message": "Gomme se ne može otvoriti na ovoj stranici. Chrome štiti vlastite stranice, Chrome web-trgovinu i PDF-ove. Otvorite web-stranicu ili .html datoteku."
+  }
+}

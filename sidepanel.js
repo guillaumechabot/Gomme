@@ -5,37 +5,44 @@ const root = document.getElementById('root');
 const uiStyle = document.getElementById('ui');
 let port = null, lifePort = null, lang = 'fr', theme = 'auto';
 
+// Textes du panneau, en français ; traduits par le catalogue de la langue (i18n.js, locales/).
+const I18N = globalThis.LHE_I18N;
+let L = I18N.make('fr');
+let shown = () => {}; // dernier état affiché sans l'éditeur, redessiné quand la langue change
+// Langue de l'éditeur ou des réglages : catalogue lu, sens d'écriture appliqué, état vide redessiné.
+function useLang(code) {
+  if (!I18N.isLang(code)) code = 'fr';
+  lang = code;
+  document.documentElement.lang = code;
+  document.documentElement.dir = document.body.dir = I18N.dir(code); // body : le CSS de l'éditeur y vise :host([dir])
+  return I18N.load(code).then((d) => { if (lang === code) { L = I18N.make(code, d); if (root.querySelector('.idle, .access')) shown(); } });
+}
 const T = {
   fr: {
     noneH: 'Aucun document en cours', none: 'Ouvrez un fichier .html local, puis activez l’édition',
     idleH: 'Édition inactive', idle: 'Activez l’édition de ce document pour afficher sa revue',
     accH: 'Autoriser l’accès aux fichiers locaux',
     acc: 'Pour éditer les fichiers .html de votre ordinateur, activez « Autoriser l’accès aux URL de fichier » sur la page de Gomme dans Chrome. Chrome ne laisse pas une extension le faire elle-même.',
-    accIncog: 'Autoriser en mode navigation privée', accFiles: 'Autoriser l’accès aux URL de fichier', accHere: 'Activez ici',
+    accIncog: 'Autoriser en navigation privée', accFiles: 'Autoriser l’accès aux URL de fichier', accHere: 'Activez ici',
     accOpen: 'Ouvrir la page de Gomme dans Chrome', accThen: 'Puis rechargez le fichier et cliquez à nouveau sur Gomme.',
-  },
-  en: {
-    noneH: 'No document', none: 'Open a local .html file, then turn on editing',
-    idleH: 'Editing is off', idle: 'Turn on editing for this document to see its review',
-    accH: 'Allow access to local files',
-    acc: 'To edit .html files on your computer, turn on “Allow access to file URLs” on Gomme’s page in Chrome. Chrome doesn’t let an extension do this itself.',
-    accIncog: 'Allow in Incognito', accFiles: 'Allow access to file URLs', accHere: 'Turn on here',
-    accOpen: 'Open Gomme’s page in Chrome', accThen: 'Then reload the file and click Gomme again.',
   },
 };
 let KEY = globalThis.LHE_SETTINGS.ACTION_KEY_DEFAULT; // remplacé par le raccourci réel dès qu'on le connaît
 globalThis.LHE_SETTINGS.actionKey().then((k) => { if (k !== null) KEY = k; });
 
 const isDark = () => theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+const trOf = () => new Proxy(T.fr, { get: (o, k) => L.t(o[k]) });
 function showIdle(kind) {
-  const tr = T[lang];
+  shown = () => showIdle(kind);
+  const tr = trOf();
   document.body.classList.toggle('dark', isDark());
   root.innerHTML = `<div class="idle"><h2>${tr[kind + 'H']}</h2>${tr[kind]}${KEY ? ` <kbd>(${KEY})</kbd>` : ''}.</div>`;
 }
 // Fichier local sans accès (clic sur l'icône, marque posée par background.js) : où activer l'accès, avec l'illustration
 // du réglage de Chrome reprise des réglages de Gomme. Seule la personne peut l'activer ; Chrome recharge alors l'extension.
 function showAccess() {
-  const tr = T[lang];
+  shown = showAccess;
+  const tr = trOf();
   document.body.classList.toggle('dark', isDark());
   root.innerHTML = `<div class="access"><h2>${tr.accH}</h2><p>${tr.acc}</p>
     <div class="shot" aria-hidden="true">
@@ -64,8 +71,7 @@ function applyStyle(m) {
   uiStyle.textContent = m.css.replace(':host{all:initial}', '').replace(/:host\(/g, 'body:is(').replace(/:host\b/g, 'body');
   document.body.dataset.theme = theme = m.theme;
   document.body.dataset.size = m.size;
-  lang = m.lang === 'en' ? 'en' : 'fr';
-  document.documentElement.lang = lang;
+  if (m.lang !== lang) useLang(m.lang);
   document.body.classList.toggle('dark', isDark());
 }
 
@@ -203,8 +209,7 @@ root.addEventListener('focusout', (e) => {
 
 globalThis.LHE_SETTINGS.store.get('lhe-settings').then((o) => {
   const s = (o && o['lhe-settings']) || {};
-  lang = globalThis.LHE_SETTINGS.normalize(s).lang; // choisie, sinon celle du navigateur
   theme = ['light', 'dark'].includes(s.theme) ? s.theme : 'auto';
-  showIdle('none');
-  attach();
+  // Langue choisie, sinon celle du navigateur.
+  useLang(globalThis.LHE_SETTINGS.normalize(s).lang).then(() => { showIdle('none'); attach(); });
 });

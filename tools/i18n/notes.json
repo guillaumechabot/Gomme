@@ -1,0 +1,20 @@
+{
+  "Gomme": "Nom du produit : ne pas traduire.",
+  "Maj+": "Nom de la touche Majuscule sur un clavier PC, suivi de +, tel qu'écrit dans les raccourcis de la langue (Shift+, Umschalt+…).",
+  "Traduire en anglais": "Consigne envoyée à un assistant IA. Pour l'anglais : « Translate into French ». Pour les autres langues : traduire en anglais.",
+  "Lisbon": "Pseudonyme d'exemple (une ville d'Europe, en anglais) : ne pas traduire.",
+  "Camille": "Prénom d'exemple tapé dans la présentation : un prénom courant de la langue, épicène si possible.",
+  "Le prix total arrive ": "Début d'une phrase d'exemple coupée en morceaux : « Le prix total arrive » + « trop tard dans le parcours » (surligné) + « . ». Les morceaux sont collés dans cet ordre.",
+  "trop tard dans le parcours": "Milieu de la phrase d'exemple (partie surlignée). Voir « Le prix total arrive ».",
+  "Le prix arrive ": "Phrase d'exemple en 6 morceaux collés dans l'ordre : « Le prix arrive » + « trop tard » + « : » + « la moitié » (barré) + « 4 sur 6 » (ajouté) + « abandonnent. ».",
+  "trop tard": "Morceau 2 de la phrase d'exemple « Le prix arrive trop tard : 4 sur 6 abandonnent. »",
+  " : ": "Morceau 3 de la phrase d'exemple : deux-points avec les espaces de la langue.",
+  "la moitié": "Morceau 4 (texte barré, remplacé par le morceau 5).",
+  "4 sur 6": "Morceau 5 (texte ajouté, remplace « la moitié »).",
+  " abandonnent.": "Morceau 6, fin de la phrase d'exemple.",
+  "ligne vide → +": "Légende courte dans une animation.",
+  ".": "Fin de phrase : le point de la langue.",
+  "Ctrl+": "Nom de la touche Contrôle sur un clavier PC, suivi de +, tel qu'écrit dans la langue (Strg+ en allemand, Ctrl+ sinon).",
+  "copie": "Mot ajouté au nom du fichier téléchargé depuis une page web : « titre (copie).html ». Pas de caractère interdit dans un nom de fichier.",
+  "Anonyme": "Nom affiché pour une personne sans nom ni pseudonyme."
+}

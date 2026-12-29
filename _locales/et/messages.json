@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Gomme: comment and edit HTML docs"
+  },
+  "extDescription": {
+    "message": "Muutke, võrrelge ja kommenteerige koos mis tahes HTML-dokumenti: aruandeid, artefakte, kohalikke faile, veebilehti."
+  },
+  "actionTitle": {
+    "message": "Gomme: muuda seda dokumenti"
+  },
+  "commandToggle": {
+    "message": "Lülita muutmine sisse / välja"
+  },
+  "menuReview": {
+    "message": "Ava paneel Läbivaatus"
+  },
+  "menuSettings": {
+    "message": "Gomme seaded"
+  },
+  "unavailable": {
+    "message": "Gomme ei saa sellel lehel avaneda. Chrome kaitseb oma lehti, Chrome’i veebipoodi ja PDF-e. Avage veebileht või .html-fail."
+  }
+}

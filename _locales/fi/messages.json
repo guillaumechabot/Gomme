@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Gomme: comment and edit HTML docs"
+  },
+  "extDescription": {
+    "message": "Muokkaa, vertaa ja kommentoi yhdessä missä tahansa HTML-dokumentissa: raportit, artifactit, paikalliset tiedostot, verkkosivut."
+  },
+  "actionTitle": {
+    "message": "Gomme: muokkaa tätä dokumenttia"
+  },
+  "commandToggle": {
+    "message": "Ota muokkaus käyttöön / pois käytöstä"
+  },
+  "menuReview": {
+    "message": "Avaa Tarkistus-paneeli"
+  },
+  "menuSettings": {
+    "message": "Gomme-asetukset"
+  },
+  "unavailable": {
+    "message": "Gomme ei voi avautua tällä sivulla. Chrome suojaa omat sivunsa, Chrome Web Storen ja PDF-tiedostot. Avaa verkkosivu tai .html-tiedosto."
+  }
+}

@@ -1,278 +1,99 @@
-// Traduction anglaise de l'interface de l'éditeur : texte français exact → texte anglais.
-// Les {clés} sont remplacées par content.js (fonction t). Absent du dictionnaire = affiché en français.
-globalThis.LHE_EN = {
-  // --- Touches, styles d'édition
-  'Maj+': 'Shift+',
-  'Légende (optionnelle)': 'Caption (optional)',
+// Langues de Gomme : liste, choix par défaut, chargement des traductions, pluriels, sens d'écriture.
+// Les textes sont écrits en français dans le code ; chaque langue a un catalogue locales/<code>.json
+// qui associe le texte français exact à sa traduction. Absent du catalogue : anglais, sinon français.
+// Pluriels : une entrée peut être un objet { one, few, many, other… } (catégories de Intl.PluralRules).
+// Partagé par l'éditeur (content.js), les réglages, le panneau latéral, la présentation et background.js.
+(() => {
+  // Ordre d'affichage : français, anglais, puis par nom dans la langue elle-même.
+  // loc : étiquette pour les dates, les nombres et les pluriels.
+  const LANGS = [
+    { code: 'fr', name: 'Français', loc: 'fr-FR' },
+    { code: 'en', name: 'English', loc: 'en-GB' },
+    { code: 'bg', name: 'Български', loc: 'bg' },
+    { code: 'cs', name: 'Čeština', loc: 'cs' },
+    { code: 'da', name: 'Dansk', loc: 'da' },
+    { code: 'de', name: 'Deutsch', loc: 'de' },
+    { code: 'el', name: 'Ελληνικά', loc: 'el' },
+    { code: 'es', name: 'Español', loc: 'es' },
+    { code: 'et', name: 'Eesti', loc: 'et' },
+    { code: 'fi', name: 'Suomi', loc: 'fi' },
+    { code: 'ga', name: 'Gaeilge', loc: 'ga' },
+    { code: 'hr', name: 'Hrvatski', loc: 'hr' },
+    { code: 'hu', name: 'Magyar', loc: 'hu' },
+    { code: 'it', name: 'Italiano', loc: 'it' },
+    { code: 'lv', name: 'Latviešu', loc: 'lv' },
+    { code: 'lt', name: 'Lietuvių', loc: 'lt' },
+    { code: 'mt', name: 'Malti', loc: 'mt' },
+    { code: 'nl', name: 'Nederlands', loc: 'nl' },
+    { code: 'pl', name: 'Polski', loc: 'pl' },
+    { code: 'pt', name: 'Português', loc: 'pt-PT' },
+    { code: 'ro', name: 'Română', loc: 'ro' },
+    { code: 'ru', name: 'Русский', loc: 'ru' },
+    { code: 'sk', name: 'Slovenčina', loc: 'sk' },
+    { code: 'sl', name: 'Slovenščina', loc: 'sl' },
+    { code: 'sv', name: 'Svenska', loc: 'sv' },
+    { code: 'ar', name: 'العربية', loc: 'ar-u-nu-latn', dir: 'rtl' },
+  ];
+  // Pseudo-langues de test (mise en page) : acceptées si le fichier existe, jamais proposées dans les réglages.
+  const PSEUDO = [
+    { code: 'qps', name: 'Pseudo (long)', loc: 'en-GB' },
+    { code: 'qps-rtl', name: 'Pseudo (RTL)', loc: 'en-GB', dir: 'rtl' },
+  ];
+  const ALL = [...LANGS, ...PSEUDO];
+  const byCode = new Map(ALL.map((l) => [l.code, l]));
 
-  // --- Aide : raccourcis
-  'Raccourcis': 'Shortcuts',
-  'Cliquez sur une image pour la sélectionner, glissez-la pour la déplacer. Les légendes vides ne sont pas enregistrées.': 'Click an image to select it, drag it to move it. Empty captions are not saved.',
-  'Réglages de l’extension…': 'Extension settings…',
+  const isLang = (c) => byCode.has(c);
+  // Langue du navigateur si Gomme la connaît (pt-BR → pt), anglais sinon.
+  const browserLang = () => {
+    try {
+      const list = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]).map((x) => String(x || '').toLowerCase());
+      for (const x of list) { const c = x.split('-')[0]; if (LANGS.some((l) => l.code === c)) return c; }
+    } catch { /* pas de navigator */ }
+    return 'en';
+  };
+  const locale = (c) => (byCode.get(c) || byCode.get('fr')).loc;
+  const dir = (c) => ((byCode.get(c) || {}).dir === 'rtl' ? 'rtl' : 'ltr');
 
-  // --- Barre principale
-  'Éditer': 'Edit',
-  'Commenter': 'Comment',
+  // Catalogue d'une langue, anglais en repli. Le français est la langue source : rien à charger.
+  const cache = new Map();
+  const fetchJSON = (code) => fetch(chrome.runtime.getURL(`locales/${code}.json`)).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  const IN_EXT_PAGE = typeof location !== 'undefined' && location.protocol === 'chrome-extension:';
+  const IN_WORKER = typeof window === 'undefined';
+  const load = (code) => {
+    if (!isLang(code) || code === 'fr') return Promise.resolve({});
+    if (cache.has(code)) return cache.get(code);
+    let p;
+    if (IN_EXT_PAGE || IN_WORKER) {
+      p = Promise.all([code === 'en' ? {} : fetchJSON('en'), fetchJSON(code)]).then(([en, own]) => ({ ...en, ...own }));
+    } else {
+      // Script de page : les fichiers de l'extension passent par background.js.
+      p = new Promise((res) => {
+        try { chrome.runtime.sendMessage({ type: 'lhe-i18n', lang: code }, (d) => { void chrome.runtime.lastError; res(d && typeof d === 'object' ? d : {}); }); } catch { res({}); }
+      });
+    }
+    cache.set(code, p);
+    return p;
+  };
 
-  // --- Barre : état, verrou
-  'Enregistré': 'Saved',
-  'Non enregistré': 'Not saved',
-  'Enregistré à {time}': 'Saved at {time}',
-  'Téléchargé à {time}': 'Downloaded at {time}',
-  'Non enregistré · télécharger une copie': 'Not saved · download a copy',
-  // Historique des versions (changements, Revue, export à relire)
-  'Revue : changements et commentaires': 'Review: changes and comments',
-  'Image supprimée': 'Image removed',
-  'Afficher les changements ({n})': 'Show changes ({n})',
-  'Afficher les changements': 'Show changes',
-  'Ajouté': 'Added',
-  'Supprimé': 'Removed',
-  'Modifié': 'Changed',
-  'Image ajoutée': 'Image added',
-  'Image modifiée': 'Image changed',
-  'Valider': 'Accept',
-  'Restaurer': 'Restore',
-  'Depuis la version d’origine · {when}': 'Since the original version · {when}',
-  'Depuis votre version · {when}': 'Since your version · {when}',
-  'Depuis la version de {name} · {when}': 'Since {name}’s version · {when}',
-  'Relu avec Gomme, l’extension Chrome pour commenter et éditer du HTML.': 'Reviewed with Gomme, the Chrome extension to comment and edit HTML.',
-  'Installer Gomme': 'Get Gomme',
-  'Comparer avec': 'Compare with',
-  'Ma dernière version': 'My last version',
-  'La dernière version': 'The last version',
-  '{n} changements': '{n} changes',
-  '{n} changement': '{n} change',
-  'Ce fichier contient {n} suggestions de l’ancien mode Suggérer.': 'This file has {n} suggestions from the old Suggest mode.',
-  'Ce fichier contient 1 suggestion de l’ancien mode Suggérer.': 'This file has 1 suggestion from the old Suggest mode.',
-  'Aucune révision en cours': 'No review in progress',
-  'Sélectionnez un passage pour le commenter ({k}).': 'Select a passage to comment on it ({k}).',
-  'Modifiez le document ou': 'Edit the document or',
-  'passez en mode Commenter →': 'switch to Comment mode →',
-  'Voir comment ça marche': 'See how it works',
-  'Tout valider': 'Accept all',
-  '{n} images introuvables : vérifiez le dossier img/': '{n} images not found: check the img/ folder',
-  '1 image introuvable : vérifiez le dossier img/': '1 image not found: check the img/ folder',
-  '{n} images ou styles non intégrés': '{n} images or styles not included',
-  '1 image ou style non intégré': '1 image or style not included',
-  'Ce document charge du JavaScript ({names}) : après sauvegarde, vérifiez que les éléments générés ne sont pas figés.': 'This document loads JavaScript ({names}): after saving, check that generated elements have not been frozen.',
-  'Attention : cette page se modifie toute seule. Vos modifications risquent d’être écrasées.': 'Warning: this page changes on its own. Your edits may be overwritten.',
-  "Site complexe : l'édition peut échouer ou être perdue ({reasons}).": 'Complex site: editing may fail or be lost ({reasons}).',
-  'Impossible de traiter cette image': 'Could not process this image',
-  'Les images s’ajoutent en mode Éditer': 'Images can only be added in Edit mode',
-  'Seules les images peuvent être déposées': 'Only images can be dropped',
-  'Collage refusé par Chrome : utilisez {k}': 'Paste blocked by Chrome: use {k}',
-  'Adresse de l’assistant invalide : corrigez-la dans les réglages de l’extension': 'Invalid assistant URL: fix it in the extension settings',
-  'Demande copiée : collez-la dans l’assistant ({k})': 'Request copied: paste it into the assistant ({k})',
-  'Copie refusée par Chrome : copiez le texte vous-même': 'Chrome blocked copying: copy the text yourself',
-  'Adresse de recherche invalide : corrigez-la dans les réglages de l’extension': 'Invalid search URL: fix it in the extension settings',
-  'Sélectionnez d’abord le texte du lien': 'Select the link text first',
-  'Enregistrement automatique suspendu : {err}. {k} pour réessayer.': 'Automatic saving paused: {err}. {k} to try again.',
-  'Écriture impossible dans le dossier ({err}) : version autonome téléchargée.': 'Could not write to the folder ({err}): standalone version downloaded.',
-  'Échec de l’enregistrement : {err}': 'Save failed: {err}',
-  'Mode Commenter : le texte n’est pas modifiable. Sélectionnez un passage puis « Commenter » ({k}).': 'Comment mode: text is read-only. Select a passage, then “Comment” ({k}).',
-  'Changements affichés : la page est en lecture seule. Échap pour revenir au texte.': 'Changes are shown: the page is read-only. Press Esc to go back to the text.',
-  'Sélectionnez d’abord le passage à commenter': 'Select the passage to comment on first',
-  'Sélectionnez une image ou un passage, pas les deux': 'Select an image or a passage, not both',
-  'Commenter cette image': 'Comment on this image',
-  'Commenter ce tableau': 'Comment on this table',
-  'Commenter l’image ({k})': 'Comment on the image ({k})',
-  'Commenter le tableau': 'Comment on the table',
-  'Tableau supprimé': 'Table removed',
-  'Rien à commenter dans cette sélection': 'Nothing to comment on in this selection',
-  'Réglages indisponibles : rechargez la page': 'Settings unavailable: reload the page',
-  'Gomme a été mis à jour : rechargez la page ({k}) pour continuer. Vos modifications non enregistrées restent dans la page.': 'Gomme was updated: reload the page ({k}) to continue. Your unsaved changes stay in the page.',
-  'Attention : {notes}.': 'Warning: {notes}.',
-  'le fichier a été modifié depuis l’ouverture de cette page : rechargez-la ({k}) avant d’éditer': 'the file has changed since this page was opened: reload it ({k}) before editing',
-  '{names} édite aussi ce document (depuis {time}) : mettez-vous d’accord avant d’enregistrer': '{names} is also editing this document (since {time}): agree on who saves first',
-  'Rien n’a été enregistré. Rechargez la page pour voir la version du disque.': 'Nothing was saved. Reload the page to see the version on disk.',
-  'Rien n’a été enregistré.': 'Nothing was saved.',
-  'Échec de l’export : {err}': 'Export failed: {err}',
-  'Passer en français': 'Switch to French',
-  'Passer en anglais': 'Switch to English',
-  'Réglages': 'Settings',
-  'Comment ça marche': 'How it works',
-  // Noms des fichiers exportés (date, heure, usage)
-  '{h}h{m}': '{h}.{m}',
-  'à relire': 'to review',
-  'à partager': 'to share',
-  'Chrome n’enregistre pas dans ce dossier ({path}). {k} télécharge une copie.': 'Chrome doesn’t save to this folder ({path}). {k} downloads a copy.',
-  'Aucune modification': 'No changes',
-  'Fichier : {path}': 'File: {path}',
-  '{names} aussi': '{names} too',
+  // Fonctions de traduction pour une langue et son catalogue.
+  // t('texte français {n}', { n }) ; tn(n, 'forme singulier', 'forme pluriel', vars).
+  const make = (code, dict = {}) => {
+    const loc = locale(code);
+    let rules = null;
+    try { rules = new Intl.PluralRules(loc); } catch { rules = new Intl.PluralRules('en'); }
+    const fill = (s, vars) => (vars ? String(s).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m)) : String(s));
+    const t = (s, vars) => { const v = dict[s]; return fill(typeof v === 'string' ? v : s, vars); };
+    const tn = (n, one, other, vars) => {
+      const all = { n, ...vars };
+      const cat = rules.select(n);
+      const v = dict[other];
+      if (v && typeof v === 'object') return fill(v[cat] != null ? v[cat] : v.other != null ? v.other : other, all);
+      return cat === 'one' ? t(one, all) : t(other, all);
+    };
+    // Texte français d'une table (réglages, panneau, présentation), chaîne ou liste de chaînes.
+    const tr = (v) => (Array.isArray(v) ? v.map((x) => t(x)) : t(v));
+    return { lang: code, loc, dir: dir(code), t, tn, tr, num: (n) => Number(n).toLocaleString(loc) };
+  };
 
-  // --- Pages complexes, avertissements à l'activation
-  'application web connue (messagerie, suite bureautique, outil collaboratif, réseau social)': 'known web app (email, office suite, collaboration tool, social network)',
-  'la page a déjà son propre éditeur': 'the page already has its own editor',
-  'page pilotée par un framework JavaScript (React, Angular, Vue…), qui peut effacer vos modifications': 'page driven by a JavaScript framework (React, Angular, Vue…), which may erase your changes',
-  'page très lourde ({n} éléments)': 'very heavy page ({n} elements)',
-  'composants isolés (Shadow DOM) dont le texte n’est pas modifiable': 'isolated components (Shadow DOM) whose text cannot be edited',
-  'contenu dans des cadres (iframes) non modifiables': 'content inside frames (iframes) that cannot be edited',
-  'contenu dessiné (canvas), non modifiable': 'drawn content (canvas), cannot be edited',
-
-  // --- Images
-  'Image': 'Image',
-  'Monter ({k}), ou glisser': 'Move up ({k}), or drag',
-  'Monter la grille ({k}), ou glisser': 'Move grid up ({k}), or drag',
-  'Descendre ({k}), ou glisser': 'Move down ({k}), or drag',
-  'Descendre la grille ({k}), ou glisser': 'Move grid down ({k}), or drag',
-  'Déplacer à gauche ({k})': 'Move left ({k})',
-  'Déplacer à droite ({k})': 'Move right ({k})',
-  'Ajouter des images à la grille': 'Add images to the grid',
-  'Ajouter des images à côté (crée une grille)': 'Add images alongside (creates a grid)',
-  'Colonnes': 'Columns',
-  'Dupliquer ({k})': 'Duplicate ({k})',
-  'Supprimer la grille (Suppr)': 'Delete grid (Del)',
-  'Retirer de la grille (Suppr)': 'Remove from grid (Del)',
-  'Supprimer (Suppr)': 'Delete (Del)',
-
-  // --- Tableaux
-  'Tableau': 'Table',
-  'Ligne': 'Row',
-  'Ajouter une ligne dessous': 'Add a row below',
-  'Supprimer la ligne': 'Delete row',
-  'Colonne': 'Column',
-  'Ajouter une colonne à droite': 'Add a column to the right',
-  'Supprimer la colonne': 'Delete column',
-
-  // --- Barre de sélection
-  'Rechercher sur le web': 'Search the web',
-  'Commenter la sélection ({k})': 'Comment on selection ({k})',
-  'Couper': 'Cut',
-  'Copier': 'Copy',
-  'Coller': 'Paste',
-  'Gras ({k})': 'Bold ({k})',
-  'Italique ({k})': 'Italic ({k})',
-  'Souligné ({k})': 'Underline ({k})',
-  'Surligner (ou retirer le surlignage)': 'Highlight (or remove highlight)',
-  'MAJUSCULES': 'UPPERCASE',
-  'minuscules': 'lowercase',
-  'Mots Capitalisés': 'Capitalized Words',
-  'Début de phrase': 'Sentence case',
-  '« français »': '« French »',
-  '“anglais”': '“English”',
-  '"droits"': '"straight"',
-  'Retirer toute mise en forme (gras, liens, surlignage…)': 'Remove all formatting (bold, links, highlights…)',
-  'Coller sans format': 'Paste as plain text',
-  'Retour (↑)': 'Back (↑)',
-  'Adresse du lien (vide pour retirer) :': 'Link URL (leave empty to remove):',
-
-  // --- Enregistrer
-
-  // --- Export pour partage
-
-  // --- Revue : auteur
-
-  // --- Modes et messages d'aide
-
-  // --- Revue : suggestions et commentaires
-  'Supprimer ce commentaire ?': 'Delete this comment?',
-  'Supprimer ce commentaire et sa réponse ?': 'Delete this comment and its reply?',
-  'Supprimer ce commentaire et ses {n} réponses ?': 'Delete this comment and its {n} replies?',
-
-  // --- Panneau Revue
-  'Votre nom': 'Your name',
-  'Fermer': 'Close',
-  '{n} commentaire': '{n} comment',
-  '{n} commentaires': '{n} comments',
-  'Masquer les résolus ({n})': 'Hide resolved ({n})',
-  'Voir les résolus ({n})': 'Show resolved ({n})',
-  'Votre commentaire… ({k} pour envoyer)': 'Your comment… ({k} to send)',
-  'Passage supprimé': 'Passage deleted',
-  'Répondre… ({k} pour envoyer)': 'Reply… ({k} to send)',
-  'Répondre': 'Reply',
-  'Annuler': 'Cancel',
-  'Rouvrir': 'Reopen',
-  'Résoudre': 'Resolve',
-  'Tout accepter': 'Accept all',
-  'Tout refuser': 'Reject all',
-  'Accepter les {n} suggestions ?': 'Accept all {n} suggestions?',
-  'Refuser les {n} suggestions ?': 'Reject all {n} suggestions?',
-  // IA, titres, commentaire dans la marge
-  'Demander à l’IA': 'Ask AI',
-  'Paragraphe': 'Paragraph',
-  'Titre 2': 'Heading 2',
-  'Titre 3': 'Heading 3',
-  'Commenter ce paragraphe': 'Comment on this paragraph',
-  // mise à jour avec un document ouvert
-  // infobulles du panneau
-  'Changer de nom': 'Change name',
-  // + sur ligne vide
-  // enregistrer et partager (dialogues)
-  'Ce n’est pas le dossier du document': 'This isn’t the document’s folder',
-  '« {name} » ne contient pas ce document. Choisissez ce dossier :\n{path}': '“{name}” doesn’t contain this document. Choose this folder:\n{path}',
-  'Enregistrer directement dans « {name} » ?': 'Save directly into “{name}”?',
-  'Vos modifications seront enregistrées automatiquement.': 'Your changes will be saved automatically.',
-  'Enregistrer dans le fichier': 'Save to file',
-  'Pas maintenant (télécharger une copie)': 'Not now (download a copy)',
-  'Télécharger une copie': 'Download a copy',
-  'Ne pas enregistrer': 'Don’t save',
-  'Remplacer par ma version': 'Replace with my version',
-  'Quelqu’un d’autre édite ce document': 'Someone else is editing this document',
-  '{names} l’a ouvert en édition (depuis {time}).\nSi vous enregistrez tous les deux, le dernier enregistrement remplace l’autre.': '{names} has it open for editing (since {time}).\nIf you both save, the last save replaces the other.',
-  'Enregistrer quand même': 'Save anyway',
-  // infobulles des modes
-  // barre : réglages
-  'Réglages et raccourcis ({k})': 'Settings and shortcuts ({k})',
-  // barre : enregistrement automatique et export
-  'Exporter HTML': 'Export HTML',
-  'Enregistrement…': 'Saving…',
-  'Activer l’enregistrement automatique': 'Turn on automatic saving',
-  'Enregistrement en pause · reprendre': 'Saving paused · resume',
-  // appui long sans sélection
-  'Ajouter une image': 'Add an image',
-  // choix du dossier
-  'Attention : ce n’est pas le dossier Téléchargements du Mac, mais celui qui est dans « {parent} ».': 'Note: this isn’t your Mac’s Downloads folder, but the one inside “{parent}”.',
-  // --- Textes revus (infobulles et fenêtres, v3.5)
-  'Vous modifiez le texte directement.': 'You edit the text directly.',
-  'Le texte est verrouillé : sélectionnez un passage pour le commenter ({k}).': 'The text is locked: select a passage to comment on it ({k}).',
-  'Version à relire': 'Review copy',
-  'Version à relire enregistrée : « {name} » ({n} changements)': 'Review copy saved: “{name}” ({n} changes)',
-  'Version à relire enregistrée : « {name} » ({n} changement)': 'Review copy saved: “{name}” ({n} change)',
-  'Version propre enregistrée : « {name} »': 'Clean copy saved: “{name}”',
-  'Inclus dans cet export · {when}': 'Included in this export · {when}',
-  'de {name}, le {date} à {time}': 'from {name}, {date} at {time}',
-  'Garde les changements et commentaires. Lisible sans Gomme.': 'Keeps changes and comments. Readable without Gomme.',
-  'Version propre': 'Clean copy',
-  'Sans changements ni commentaires. Prête à partager.': 'No changes or comments. Ready to share.',
-  'Exporter une version à relire ou une version propre': 'Export a review copy or a clean copy',
-  'Aucun dossier choisi': 'No folder chosen',
-  'Si Chrome a refusé ce dossier (« fichiers système »), Gomme peut relier le fichier lui-même : « {name} ». Les nouvelles images seront alors intégrées au HTML.': 'If Chrome refused this folder (“system files”), Gomme can link the file itself: “{name}”. New images will then be stored in the HTML.',
-  'Aucun fichier choisi': 'No file chosen',
-  'Si Chrome refuse aussi le fichier, il est rangé dans un dossier système (pièce jointe ouverte depuis Teams ou Outlook, par exemple). Enregistrez-le d’abord dans un dossier à vous, par exemple Documents › Gomme, puis rouvrez-le.': 'If Chrome refuses the file too, it’s stored in a system folder (an attachment opened from Teams or Outlook, for example). Save it to a folder of your own first, for example Documents › Gomme, then open it again.',
-  'Chrome ne donne pas accès au dossier « {folder} » en entier : il vous demandera une seule fois de choisir le fichier lui-même, « {name} ».': 'Chrome doesn’t give access to the whole “{folder}” folder: it will ask you once to choose the file itself, “{name}”.',
-  'Choisir le fichier': 'Choose the file',
-  'Ce n’est pas ce document': 'That’s not this document',
-  'Choisissez « {name} », dans {path}.': 'Choose “{name}”, in {path}.',
-  'Choisir un autre fichier': 'Choose another file',
-  'Réessayer': 'Try again',
-  'Chrome ne peut pas écrire dans « {name} »': 'Chrome can’t write to “{name}”',
-  'Rien n’a été enregistré. Sur Mac, autorisez Chrome dans Réglages Système › Confidentialité et sécurité › Fichiers et dossiers, puis réessayez.': 'Nothing was saved. On a Mac, allow Chrome in System Settings › Privacy & Security › Files and Folders, then try again.',
-  'Le dossier n’a pas été trouvé': 'Folder not found',
-  'Gomme cherche le dossier qui contient « {doc} » :\n{path}': 'Gomme is looking for the folder that contains “{doc}”:\n{path}',
-  'Vous pourrez réessayer avec {k}.': 'You can try again with {k}.',
-  'Commentaires': 'Comments',
-  'Pas encore téléchargé': 'Not downloaded yet',
-  'Page web : vos modifications disparaissent si vous rechargez. ⌘S télécharge une copie.': 'Web page: your changes disappear if you reload. ⌘S downloads a copy.',
-  '{names} a aussi ce document ouvert. Le dernier à enregistrer remplace la version de l’autre.': '{names} also has this document open. Whoever saves last replaces the other’s version.',
-  'Majuscules et minuscules': 'Change case',
-  'Mettre entre guillemets': 'Add quotes',
-  'Retirer tous les espaces': 'Remove all spaces',
-  'Supprimer la sélection': 'Delete selection',
-  'Transformer en titre': 'Turn into heading',
-  'Plus d’actions': 'More actions',
-  'Ajouter un lien ({k})': 'Add link ({k})',
-  'Supprimer la discussion': 'Delete discussion',
-  'Entrée pour valider, Échap pour annuler. Sans nom, vous apparaissez comme « {name} ».': 'Enter to confirm, Esc to cancel. Without a name, you appear as “{name}”.',
-  'Chrome vous demandera une seule fois de choisir son dossier : « {folder} » ({path})': 'Chrome will ask you once to choose its folder: “{folder}” ({path})',
-  'Choisir un autre dossier': 'Choose another folder',
-  '« {name} » a été modifié ailleurs': '“{name}” was changed elsewhere',
-  'Quelqu’un a modifié ce fichier depuis que vous l’avez ouvert. Si vous enregistrez, cette autre version sera perdue.': 'Someone changed this file since you opened it. If you save, that other version will be lost.',
-  'Garder l’autre version': 'Keep the other version',
-  'Exporter avec {n} suggestions en attente ?': 'Export with {n} pending suggestions?',
-  'Exporter avec 1 suggestion en attente ?': 'Export with 1 pending suggestion?',
-  'Le fichier exporté garde le texte d’origine : ces suggestions n’y seront pas, les commentaires non plus.': 'The exported file keeps the original text: these suggestions won’t be in it, and neither will comments.',
-  'Le fichier exporté garde le texte d’origine : cette suggestion n’y sera pas, les commentaires non plus.': 'The exported file keeps the original text: this suggestion won’t be in it, and neither will comments.',
-  'Exporter quand même': 'Export anyway',
-  'Revenir aux suggestions': 'Back to suggestions',
-  'Revenir à la suggestion': 'Back to the suggestion',
-};
+  globalThis.LHE_I18N = { LANGS, PSEUDO, isLang, browserLang, locale, dir, load, make };
+})();
