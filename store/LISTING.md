@@ -29,73 +29,79 @@ Textes à copier dans le tableau de bord développeur du Chrome Web Store.
 Texte brut, à coller tel quel. Aucun nom de produit tiers : Google rejette les listes de marques comme du « spam de mots clés ».
 
 ```
-Gomme est une extension Chrome légère, qui fonctionne en local, pour modifier et relire des documents HTML. Au lieu de demander aux relecteurs de toucher au code source, ou de recopier un rapport généré dans un traitement de texte, Gomme permet à chacun de modifier, commenter et comparer les changements directement dans le navigateur. Le fichier reste simple, autonome, et lisible par les personnes comme par les agents d'IA.
+Gomme permet de modifier, commenter et relire des documents HTML directement dans Chrome. Il marche sur les rapports générés par IA, les fichiers locaux et les pages web. Pas de compte. Pas de serveur. Vos fichiers restent sur votre ordinateur.
 
 POURQUOI
-Les agents d'IA génèrent désormais en quelques secondes des rapports, des notes et des prototypes en HTML. Le dernier kilomètre reste difficile : soit on relance l'agent dix fois pour corriger une coquille, soit on passe par un éditeur en ligne qui casse la mise en page, exige un compte et laisse l'agent hors du circuit. Gomme fait du fichier HTML lui-même la seule source de vérité.
+Les agents d'IA écrivent des rapports, des notes et des prototypes HTML en quelques secondes. Les corriger reste lent. On relance l'agent dix fois pour une coquille. Ou on colle le fichier dans un éditeur en ligne. La mise en page casse, il faut un compte, et l'agent perd le fil. Avec Gomme, le fichier HTML reste la seule source de vérité.
 
 QUAND L'UTILISER
-- On vous envoie un rapport ou un livrable .html à corriger, à compléter de captures ou à ajuster dans ses tableaux.
-- Vous voulez l'avis de collègues qui n'utilisent pas d'éditeur de code, ou qui n'ont pas Gomme.
-- Vous relisez un prototype hébergé ou une page en ligne (https://...) et voulez noter des corrections et des commentaires pour un développeur ou un agent.
-- Vous travaillez sur des documents confidentiels qui ne doivent pas partir sur un serveur tiers.
+- On vous envoie un rapport .html à corriger, à compléter de captures ou dont les tableaux sont à reprendre.
+- Vous voulez l'avis de collègues qui ne codent pas, ou qui n'ont pas Gomme.
+- Vous relisez un prototype ou une page en ligne et voulez transmettre vos notes à un développeur ou à un agent.
+- Vos documents sont confidentiels et ne doivent pas partir sur le serveur d'un tiers.
 
 COMMENT ÇA MARCHE
-- Générer : un agent crée ou met à jour un fichier .html local. Si le fichier est ouvert dans Gomme, celui-ci repère les modifications faites sur le disque avant d'écraser quoi que ce soit.
-- Modifier et annoter : ouvrez le fichier dans Chrome et cliquez sur Gomme (⌥⇧G / Alt+Maj+G). Modifiez le texte librement, sans mode « suivi des modifications » qui encombre la page. Ajoutez des images ou des grilles légendées (redimensionnées en WebP de 1600 px), ajustez les tableaux, ou passez en mode Commenter pour poser une question sur un passage précis. Le texte sélectionné peut être envoyé à l'assistant d'IA de votre choix, avec vos propres consignes.
-- Comparer à la demande : le document reste propre pendant que vous travaillez. Activez Afficher les changements pour les voir mot à mot depuis une version précédente. Jusqu'à 10 versions sont gardées sous forme de texte léger ; les images ne sont suivies que par une courte empreinte, sans être dupliquées.
-- Rendre ou partager : commentaires et versions sont rangés dans un bloc structuré du fichier HTML. Un agent peut donc lire le fichier, traiter les commentaires ouverts ou appliquer les changements validés. Ou bien exportez un fichier à relire (un seul .html autonome, avec un bandeau et une case pour afficher les changements, lisible sans Gomme), ou un fichier à diffuser (⌘⇧S), sans aucune donnée de revue.
+- Ouvrir : ouvrez le fichier .html dans Chrome et cliquez sur Gomme (⌥⇧G / Alt+Maj+G).
+- Modifier : cliquez dans le texte et tapez. Ajoutez des images ou des grilles légendées. Corrigez les tableaux. Les images sont réduites en WebP de 1600 px.
+- Annoter : passez en mode Commenter. Sélectionnez un passage, une image ou un tableau, et écrivez votre question.
+- Demander à l'IA : envoyez le texte sélectionné à l'assistant d'IA de votre choix, avec vos propres consignes enregistrées.
+- Comparer : activez Afficher les changements. Vous voyez chaque mot changé depuis une version précédente. Gomme garde jusqu'à 10 versions dans son historique. Les images sont suivies par une courte empreinte, sans être copiées.
+- Rendre : commentaires et versions sont rangés dans un bloc du fichier HTML. Un agent peut le lire, répondre aux commentaires ouverts et appliquer les changements validés. Si un agent réécrit le fichier pendant qu'il est ouvert, Gomme le voit avant d'enregistrer quoi que ce soit.
+- Partager : exportez un fichier à relire. C'est un seul fichier .html, avec un bandeau et une case pour afficher les changements. Tout le monde peut le lire sans Gomme. Ou exportez un fichier à diffuser (⌘⇧S), sans aucune donnée de revue.
 
 CE QUE VOUS Y GAGNEZ
-- Aucune infrastructure : ni compte, ni serveur, ni mesure d'audience, ni collecte de données. Rien ne quitte votre ordinateur, sauf si vous cliquez sur Rechercher ou Demander à l'IA.
-- Des fichiers lisibles par les agents : modifications, commentaires et historique sont dans le HTML lui-même, sans copier-coller.
-- Un partage simple : les destinataires lisent le fichier à relire et affichent ou masquent les changements en CSS, sans extension. Avec Gomme, ils peuvent répondre, valider ou restaurer.
-- Une édition calme : une modification libre plutôt qu'un mode suggestion fragile. Mise en forme et liens restent intacts. L'annulation couvre le texte, les images, les tableaux et la revue.
-- Un enregistrement local sûr : enregistrement automatique sur place, alerte si un collègue a le fichier ouvert ou s'il a changé sur le disque, et copie téléchargée dans les dossiers que Chrome protège.
+- Privé par conception : ni compte, ni serveur, ni suivi, ni collecte de données. Rien ne quitte votre ordinateur, sauf si vous cliquez sur Rechercher ou Demander à l'IA.
+- Des fichiers que les agents lisent : modifications, commentaires et historique sont dans le HTML. Pas de copier-coller.
+- Des retours simples : chacun lit le fichier à relire dans son navigateur, sans extension. Avec Gomme, on peut répondre, valider ou restaurer.
+- Une édition calme : vous modifiez librement. Aucun mode « suivi des modifications » n'encombre la page. Mise en forme et liens restent intacts. L'annulation couvre le texte, les images, les tableaux et la revue.
+- Un enregistrement sûr : Gomme enregistre sur place. Il vous prévient si un collègue a le fichier ouvert, ou si le fichier a changé sur le disque. Dans les dossiers que Chrome protège, il télécharge une copie.
 
 USAGES TYPES
 - Retravailler un rapport de recherche généré par IA : reformuler, ajouter des captures en grilles de 1 à 4 colonnes, légender.
-- Relire en équipe, à distance : faire circuler un fichier à relire daté, voir les changements dans le panneau latéral de Chrome, valider ou restaurer, puis exporter un fichier à diffuser.
-- Critiquer un prototype : activer Gomme sur une page de recette en ligne (seulement au clic), annoter le texte affiché, exporter un fichier à relire et le transmettre à un développeur ou à un agent.
+- Relire en équipe, chacun à son rythme : faites circuler un fichier à relire daté. Voyez les changements dans le panneau latéral de Chrome. Validez ou restaurez. Puis exportez un fichier à diffuser.
+- Relire un prototype : activez Gomme sur une page de recette en ligne (seulement au clic). Annotez le texte. Exportez un fichier à relire et envoyez-le à un développeur ou à un agent.
 
 CE QUE GOMME N'EST PAS
-Gomme n'est ni un outil de création de sites, ni un éditeur collaboratif en temps réel, ni un système complet de gestion de versions. La comparaison porte sur le texte, pas sur la mise en forme ni sur les pixels des images. Une page hébergée n'est pas réenregistrée sur son serveur : vous exportez une copie à transmettre.
+Gomme ne crée pas de sites. Ce n'est ni un outil d'édition à plusieurs en temps réel, ni un système complet de gestion de versions. Il compare le texte, pas la mise en forme ni les pixels des images. Il ne réenregistre pas une page hébergée sur son serveur : vous exportez une copie.
 ```
 
 ### Description détaillée (EN)
 
 ```
-Gomme is a lightweight, local-first Chrome extension for editing and reviewing HTML documents. Instead of asking reviewers to edit source code, or copying generated reports into a word processor, Gomme lets anyone edit, comment and compare changes directly in the browser. The file stays plain, standalone and readable by people and by AI agents.
+Gomme lets you edit, comment on and review HTML documents right in Chrome. It works on AI-generated reports, local files and web pages. No account. No server. Your files stay on your computer.
 
-WHY IT EXISTS
-AI coding agents now generate rich HTML reports, memos and prototypes in seconds. The last mile is still hard: you either prompt the agent many times to fix a typo, or move the file into a heavy online editor that breaks the layout, needs an account and leaves the agent out of the loop. Gomme treats the HTML file itself as the single source of truth.
+WHY
+AI agents write HTML reports, notes and prototypes in seconds. Fixing them is still slow. You ask the agent ten times to fix one typo. Or you paste the file into an online editor. The layout breaks, you need an account, and the agent loses track. With Gomme, the HTML file stays the one source of truth.
 
 WHEN TO USE IT
-- Someone sends you a standalone .html report or deliverable that needs copy edits, screenshots or table changes.
-- You want feedback from colleagues who don't use code editors, or don't have Gomme installed.
-- You review a hosted prototype or live page (https://...) and want to capture edits and comments for a developer or an agent.
-- You work on confidential documents that must not be uploaded to a third-party server.
+- Someone sends you an .html report that needs edits, screenshots or table fixes.
+- You want feedback from colleagues who don't code, or don't have Gomme.
+- You review a prototype or a live page and want to send your notes to a developer or an agent.
+- Your documents are private and must not go to someone else's server.
 
 HOW IT WORKS
-- Generate: an agent creates or updates a local .html file. If the file is open in Gomme, it detects changes made on disk before overwriting anything.
-- Edit and annotate: open the file in Chrome and click Gomme (⌥⇧G / Alt+Shift+G). Edit text freely, with no track-changes mode cluttering the page. Add images or captioned grids (resized to 1600 px WebP), adjust tables, or switch to Comment mode to attach questions to specific passages. Selected text can be sent to the AI assistant of your choice, with your own saved prompts.
-- Compare on demand: the document stays clean while you work. Turn on Show changes to see word-level changes against a previous version. Up to 10 versions are kept as light text snapshots; images are tracked by short fingerprints, not duplicated.
-- Hand back or share: comments and versions live in a structured block inside the HTML, so an agent can read the file and resolve open comments or apply accepted changes. Or export a file to review (one self-contained .html with a banner and a changes checkbox that works without Gomme), or a clean file to share (⌘⇧S), without any review data.
+- Open: open the .html file in Chrome and click Gomme (⌥⇧G / Alt+Shift+G).
+- Edit: click in the text and type. Add images or captioned grids. Fix tables. Images are resized to 1600 px WebP.
+- Annotate: switch to Comment mode. Select a passage, an image or a table, and write your question.
+- Ask AI: send the selected text to the AI assistant of your choice, with your own saved prompts.
+- Compare: turn on Show changes. You see each word that changed since an earlier version. Gomme keeps up to 10 versions in its history. Images are tracked by a short fingerprint, not copied.
+- Hand back: comments and versions sit in a block inside the HTML file. An agent can read it, answer open comments and apply accepted changes. If an agent rewrites the file while it is open, Gomme notices before it saves anything.
+- Share: export a file to review. It is one .html file, with a banner and a box to show changes. Anyone can read it without Gomme. Or export a file to share (⌘⇧S), with no review data.
 
 WHAT YOU GET
-- Zero infrastructure: no login, no backend, no analytics, no data collection. Nothing leaves your computer unless you click Search or Ask AI.
-- Agent-friendly files: edits, comments and history live in the HTML itself, readable by coding agents without copy-pasting.
-- Easy sharing: recipients read the review file and show or hide changes with plain CSS, no extension needed. With Gomme, they can reply, accept or restore changes.
-- Calm editing: free editing instead of fragile suggestion modes. Formatting and links stay intact. Undo covers text, images, tables and review actions.
-- Safe local saving: autosaves in place, warns when a colleague has the file open or when it changed on disk, and downloads a standalone copy in folders Chrome protects.
+- Private by design: no account, no server, no tracking, no data collection. Nothing leaves your computer unless you click Search or Ask AI.
+- Files agents can read: edits, comments and history live in the HTML. No copy and paste.
+- Easy feedback: people read the file to review in their browser, with no extension. With Gomme, they can reply, accept or restore.
+- Calm editing: you edit freely. No track-changes mode clutters the page. Formatting and links stay intact. Undo covers text, images, tables and the review.
+- Safe saving: Gomme saves in place. It warns you if a colleague has the file open, or if the file changed on disk. In folders Chrome protects, it downloads a copy.
 
 TYPICAL USES
-- Refine AI-generated research reports: fix wording, add screenshots in 1 to 4 column grids, add captions.
-- Async team reviews: pass a dated review file back and forth, check changes in Chrome's side panel, accept or restore, then export a clean file.
-- Prototype critique: turn Gomme on for a live staging page (only when you click it), annotate the rendered text, export a review file and hand it to an engineer or an agent.
+- Rework an AI-generated research report: fix the wording, add screenshots in grids of 1 to 4 columns, add captions.
+- Review as a team, each at your own pace: pass a dated file to review around. See the changes in Chrome's side panel. Accept or restore. Then export a file to share.
+- Review a prototype: turn Gomme on for a live test page (only when you click). Annotate the text. Export a file to review and send it to a developer or an agent.
 
 WHAT IT IS NOT
-Gomme is not a site builder, a real-time multiplayer editor, or a full version control system. Comparisons cover text, not styling or image pixels. Hosted pages are not saved back to their server: you export a copy to pass along.
+Gomme does not build websites. It is not a live co-editing tool or a full version control system. It compares text, not styling or image pixels. It does not save a hosted page back to its server: you export a copy.
 ```
 
 ## Onglet « Confidentialité »
