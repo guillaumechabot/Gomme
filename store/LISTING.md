@@ -6,9 +6,9 @@ Textes à copier dans le tableau de bord développeur du Chrome Web Store.
 
 | Champ | Valeur |
 |---|---|
-| Nom | Gomme: comment and edit HTML docs (vient de `extName` dans `_locales`, identique en FR et EN) |
+| Nom | Gomme: comment and edit HTML docs (vient de `extName` dans `_locales`, identique dans toutes les langues) |
 | Catégorie | Outils (Tools) |
-| Langue par défaut | Français (une version anglaise de la fiche est prévue plus bas) |
+| Langue par défaut | Français (`default_locale`). L'interface et la description courte existent dans les 24 langues officielles de l'UE (voir plus bas) |
 | Archive | `store/dist/gomme-<version>.zip`, construite par `store/build.sh` |
 | Captures (1280 × 800) | `store/screenshots/01-barre-de-selection.png`, `02-panneau-revue.png`, `03-reglages.png` |
 | Icône du store (128 × 128) | `icons/128.png` |
@@ -21,8 +21,38 @@ Textes à copier dans le tableau de bord développeur du Chrome Web Store.
 
 ### Description courte (132 caractères maximum)
 
-- FR : Éditez, comparez, commentez à plusieurs, sur n'importe quel HTML : rapports, artifacts, fichiers locaux, pages web.
-- EN : Edit, compare and comment together, on any HTML: reports, artifacts, local files, web pages.
+Le Chrome Web Store la prend dans `extDescription` des `_locales`, selon la langue du visiteur : rien à coller. Liste pour contrôle, générée depuis les fichiers.
+
+| Langue | Dossier | Car. | Texte |
+|---|---|---|---|
+| Français | `fr` | 115 | Éditez, comparez, commentez à plusieurs, sur n'importe quel HTML : rapports, artifacts, fichiers locaux, pages web. |
+| English | `en` | 92 | Edit, compare and comment together, on any HTML: reports, artifacts, local files, web pages. |
+| Български | `bg` | 122 | Редактирайте, сравнявайте и коментирайте заедно във всеки HTML документ: отчети, артефакти, локални файлове, уеб страници. |
+| Čeština | `cs` | 125 | Upravujte, porovnávejte a komentujte společně v libovolném dokumentu HTML: zprávy, artefakty, místní soubory, webové stránky. |
+| Dansk | `da` | 110 | Rediger, sammenlign og kommentér sammen i ethvert HTML-dokument: rapporter, artifacts, lokale filer, websider. |
+| Deutsch | `de` | 115 | Bearbeiten, vergleichen und gemeinsam kommentieren – in jedem HTML: Berichte, Artifacts, lokale Dateien, Webseiten. |
+| Ελληνικά | `el` | 124 | Επεξεργαστείτε, συγκρίνετε και σχολιάστε μαζί, σε οποιοδήποτε έγγραφο HTML: αναφορές, artifacts, τοπικά αρχεία, ιστοσελίδες. |
+| Español | `es` | 103 | Edita, compara y comenta en equipo cualquier HTML: informes, artifacts, archivos locales y páginas web. |
+| Eesti | `et` | 115 | Muutke, võrrelge ja kommenteerige koos mis tahes HTML-dokumenti: aruandeid, artefakte, kohalikke faile, veebilehti. |
+| Suomi | `fi` | 127 | Muokkaa, vertaa ja kommentoi yhdessä missä tahansa HTML-dokumentissa: raportit, artifactit, paikalliset tiedostot, verkkosivut. |
+| Hrvatski | `hr` | 122 | Uređujte, uspoređujte i zajedno komentirajte bilo koji HTML dokument: izvješća, artefakte, lokalne datoteke, web-stranice. |
+| Magyar | `hu` | 128 | Szerkesszen, hasonlítson össze, fűzzön megjegyzést közösen bármely HTML-dokumentumban: jelentés, artifact, helyi fájl, weboldal. |
+| Italiano | `it` | 110 | Modifica, confronta e commenta insieme in qualsiasi documento HTML: report, artifact, file locali, pagine web. |
+| Latviešu | `lv` | 121 | Rediģējiet, salīdziniet un komentējiet kopā jebkurā HTML dokumentā: atskaitēs, artefaktos, lokālos failos, tīmekļa lapās. |
+| Lietuvių | `lt` | 115 | Redaguokite, lyginkite ir komentuokite kartu bet kokį HTML: ataskaitas, artefaktus, vietinius failus, tinklalapius. |
+| Nederlands | `nl` | 120 | Bewerk, vergelijk en plaats samen opmerkingen in elk HTML-document: rapporten, artifacts, lokale bestanden, webpagina’s. |
+| Polski | `pl` | 119 | Edytuj, porównuj i komentuj wspólnie w dowolnym dokumencie HTML: raporty, artefakty, pliki lokalne, strony internetowe. |
+| Português | `pt_PT` | 119 | Edite, compare e comente em conjunto, em qualquer documento HTML: relatórios, artifacts, ficheiros locais, páginas Web. |
+| Română | `ro` | 110 | Editează, compară și comentează împreună orice document HTML: rapoarte, artefacte, fișiere locale, pagini web. |
+| Slovenčina | `sk` | 125 | Upravujte, porovnávajte a komentujte spoločne v akomkoľvek dokumente HTML: správy, artefakty, miestne súbory, webové stránky. |
+| Slovenščina | `sl` | 130 | Urejajte, primerjajte in komentirajte skupaj v katerem koli dokumentu HTML: poročila, artefakti, lokalne datoteke, spletne strani. |
+| Svenska | `sv` | 116 | Redigera, jämför och kommentera tillsammans i valfritt HTML-dokument: rapporter, artifacts, lokala filer, webbsidor. |
+
+L'irlandais et le maltais ont une interface traduite (`locales/ga.json`, `locales/mt.json`), mais Chrome ne connaît pas ces langues : pas de dossier `_locales`, la fiche s'affiche en français ou dans la langue de repli du visiteur.
+
+### Descriptions détaillées
+
+Seules les versions française et anglaise existent. Dans le tableau de bord, la fiche des autres langues reprend la description détaillée de la langue par défaut, sauf si une traduction y est collée. À traduire avec le même déroulé que l'interface (`tools/i18n/TRADUIRE.md`) si l'on veut une fiche complète par langue.
 
 ### Description détaillée (FR)
 
@@ -53,6 +83,7 @@ CE QUE VOUS Y GAGNEZ
 - Privé par conception : ni compte, ni serveur, ni suivi, ni collecte de données. Rien ne quitte votre ordinateur, sauf si vous cliquez sur Rechercher ou Demander à l'IA.
 - Des fichiers que les agents lisent : modifications, commentaires et historique sont dans le HTML. Pas de copier-coller.
 - Des retours simples : chacun lit le fichier à relire dans son navigateur, sans extension. Avec Gomme, on peut répondre, valider ou restaurer.
+- Dans votre langue : l'interface existe dans les 24 langues officielles de l'Union européenne.
 - Une édition calme : vous modifiez librement. Aucun mode « suivi des modifications » n'encombre la page. Mise en forme et liens restent intacts. L'annulation couvre le texte, les images, les tableaux et la revue.
 - Un enregistrement sûr : Gomme enregistre sur place. Il vous prévient si un collègue a le fichier ouvert, ou si le fichier a changé sur le disque. Dans les dossiers que Chrome protège, il télécharge une copie.
 
@@ -92,6 +123,7 @@ WHAT YOU GET
 - Private by design: no account, no server, no tracking, no data collection. Nothing leaves your computer unless you click Search or Ask AI.
 - Files agents can read: edits, comments and history live in the HTML. No copy and paste.
 - Easy feedback: people read the file to review in their browser, with no extension. With Gomme, they can reply, accept or restore.
+- In your language: the interface is available in all 24 official languages of the European Union.
 - Calm editing: you edit freely. No track-changes mode clutters the page. Formatting and links stay intact. Undo covers text, images, tables and the review.
 - Safe saving: Gomme saves in place. It warns you if a colleague has the file open, or if the file changed on disk. In folders Chrome protects, it downloads a copy.
 
@@ -126,7 +158,7 @@ Dans l'ordre du formulaire. Chaque texte est à coller tel quel (moins de 1 000 
 
 **storage**
 
-> Conserver sur l'appareil les réglages de l'utilisateur (langue, thème, actions de la barre), son nom facultatif et un identifiant aléatoire de 4 caractères qui signe ses commentaires. chrome.storage.session garde aussi, le temps de la session, le nombre d'éléments à relire par onglet, pour ouvrir le panneau Revue au bon moment. Rien n'est envoyé ailleurs.
+> Conserver sur l'appareil les réglages de l'utilisateur (langue de l'interface, thème, actions de la barre), son nom facultatif et un identifiant aléatoire de 4 caractères qui signe ses commentaires. chrome.storage.session garde aussi, le temps de la session, le nombre d'éléments à relire par onglet, pour ouvrir le panneau Revue au bon moment. Rien n'est envoyé ailleurs.
 
 **sidePanel**
 
@@ -180,7 +212,7 @@ Gomme ne transmet rien à son éditeur ni à un tiers : pas de serveur, pas de m
 - Icône 128 × 128 : `icons/128.png`.
 - Captures 1280 × 800 : `store/screenshots/` (barre de sélection, panneau Revue, réglages).
 - Petite vignette promo 440 × 280 : `store/promo-440x280.png`.
-- Textes de la fiche (FR et EN) et de l'onglet « Pratiques de confidentialité » : plus haut dans ce fichier.
+- Textes de la fiche (descriptions détaillées FR et EN, descriptions courtes dans les 22 langues de `_locales`) et de l'onglet « Pratiques de confidentialité » : plus haut dans ce fichier.
 
 **Envoi**
 1. Tester l'archive : `chrome://extensions` → Charger l'extension non empaquetée, sur le dossier décompressé.
