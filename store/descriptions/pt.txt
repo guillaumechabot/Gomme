@@ -1,0 +1,16 @@
+O Gomme permite editar, comentar e rever documentos HTML diretamente no Chrome: relatórios gerados por IA, ficheiros locais, páginas web. Sem conta, sem servidor. Os seus ficheiros ficam no seu computador.
+
+COMO FUNCIONA
+- Editar: clique no texto e escreva. Adicione imagens, corrija tabelas.
+- Comentar: passe ao modo Comentar, selecione um excerto e escreva a sua pergunta.
+- Comparar: ative Mostrar alterações para ver cada palavra alterada desde uma versão anterior.
+- Rever em equipa: aceite ou restaure cada alteração e responda aos comentários, no painel lateral do Chrome.
+- Partilhar: exporte uma versão para rever, um único ficheiro .html legível sem o Gomme. Ou uma versão limpa, sem qualquer dado de revisão.
+
+PORQUÊ O GOMME
+- Privado: sem conta, sem servidor, sem rastreio. Nada sai do seu computador, a menos que clique em Pesquisar ou Pedir à IA.
+- Legível por agentes de IA: alterações, comentários e histórico ficam no ficheiro HTML.
+- Na sua língua: a interface está disponível nas 24 línguas oficiais da União Europeia.
+
+O QUE O GOMME NÃO É
+Nem uma ferramenta para criar sites, nem um editor colaborativo em tempo real. O Gomme compara o texto, não a formatação.

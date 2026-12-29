@@ -1,0 +1,16 @@
+Gomme leidžia jums redaguoti, komentuoti ir peržiūrėti HTML dokumentus tiesiai naršyklėje Chrome: DI sugeneruotas ataskaitas, vietinius failus, tinklalapius. Be paskyros, be serverio. Jūsų failai lieka jūsų kompiuteryje.
+
+KAIP TAI VEIKIA
+- Redagavimas: spustelėkite tekstą ir rašykite. Pridėkite vaizdų, taisykite lenteles.
+- Komentavimas: perjunkite į režimą Komentuoti, pažymėkite ištrauką ir parašykite savo klausimą.
+- Palyginimas: įjunkite Rodyti pakeitimus, kad pamatytumėte kiekvieną žodį, pakeistą nuo ankstesnės versijos.
+- Bendra peržiūra: priimkite arba atkurkite kiekvieną pakeitimą ir atsakykite į komentarus Chrome šoniniame skydelyje.
+- Bendrinimas: eksportuokite peržiūrai skirtą versiją, vieną .html failą, kurį galima skaityti be Gomme. Arba švarią versiją, be jokių peržiūros duomenų.
+
+KODĖL GOMME
+- Privatu: be paskyros, be serverio, be sekimo. Niekas nepalieka jūsų kompiuterio, nebent spustelėsite Ieškoti arba Klausti DI.
+- Skaitoma DI agentams: pakeitimai, komentarai ir istorija lieka HTML faile.
+- Jūsų kalba: sąsaja pasiekiama visomis 24 oficialiosiomis Europos Sąjungos kalbomis.
+
+KAS GOMME NĖRA
+Tai nėra nei svetainių kūrimo įrankis, nei bendro redagavimo realiuoju laiku programa. Gomme lygina tekstą, o ne apipavidalinimą.

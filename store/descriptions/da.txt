@@ -1,0 +1,16 @@
+Med Gomme kan du redigere, kommentere og gennemgå HTML-dokumenter direkte i Chrome: AI-genererede rapporter, lokale filer, websider. Ingen konto, ingen server. Dine filer bliver på din computer.
+
+SÅDAN FUNGERER DET
+- Redigér: klik i teksten og skriv. Tilføj billeder, ret tabeller.
+- Kommentér: skift til tilstanden Kommentér, markér en passage og skriv dit spørgsmål.
+- Sammenlign: slå Vis ændringer til for at se hvert ord, der er ændret siden en tidligere version.
+- Gennemgå sammen: acceptér eller gendan hver ændring og svar på kommentarer, i Chromes sidepanel.
+- Del: eksportér en version til gennemgang, én enkelt .html-fil, der kan læses uden Gomme. Eller en ren version, helt uden gennemgangsdata.
+
+HVORFOR GOMME
+- Privat: ingen konto, ingen server, ingen sporing. Intet forlader din computer, medmindre du klikker på Søg eller Spørg AI.
+- Læsbar for AI-agenter: ændringer, kommentarer og historik bliver i HTML-filen.
+- På dit sprog: grænsefladen findes på alle 24 officielle sprog i Den Europæiske Union.
+
+HVAD GOMME IKKE ER
+Hverken et værktøj til at lave websites eller en editor til at arbejde sammen i realtid. Gomme sammenligner teksten, ikke formateringen.

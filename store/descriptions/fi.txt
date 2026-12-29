@@ -1,0 +1,16 @@
+Gommen avulla voit muokata, kommentoida ja tarkistaa HTML-dokumentteja suoraan Chromessa: tekoälyn tuottamia raportteja, paikallisia tiedostoja, verkkosivuja. Ei tiliä, ei palvelinta. Tiedostosi pysyvät omalla tietokoneellasi.
+
+NÄIN SE TOIMII
+- Muokkaa: napsauta tekstiä ja kirjoita. Lisää kuvia, korjaa taulukoita.
+- Kommentoi: siirry Kommentoi-tilaan, valitse kohta ja kirjoita kysymyksesi.
+- Vertaa: ota käyttöön ”Näytä muutokset”, niin näet jokaisen sanan, joka on muuttunut aiemmasta versiosta lähtien.
+- Tarkista yhdessä: hyväksy tai palauta jokainen muutos ja vastaa kommentteihin Chromen sivupaneelissa.
+- Jaa: vie tarkistusversio, yksi .html-tiedosto, jonka kuka tahansa voi lukea ilman Gommea. Tai puhdas versio, jossa ei ole lainkaan tarkistustietoja.
+
+MIKSI GOMME
+- Yksityinen: ei tiliä, ei palvelinta, ei seurantaa. Mikään ei poistu tietokoneeltasi, ellet napsauta ”Hae” tai ”Kysy tekoälyltä”.
+- Tekoälyagenttien luettavissa: muutokset, kommentit ja historia pysyvät HTML-tiedostossa.
+- Omalla kielelläsi: käyttöliittymä on saatavilla kaikilla Euroopan unionin 24 virallisella kielellä.
+
+MITÄ GOMME EI OLE
+Ei verkkosivujen rakennustyökalu eikä reaaliaikainen yhteismuokkaustyökalu. Gomme vertaa tekstiä, ei muotoilua.

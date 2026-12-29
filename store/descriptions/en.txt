@@ -1,0 +1,16 @@
+Gomme lets you edit, comment on and review HTML documents right in Chrome: AI-generated reports, local files, web pages. No account, no server. Your files stay on your computer.
+
+HOW IT WORKS
+- Edit: click in the text and type. Add images, fix tables.
+- Comment: switch to Comment mode, select a passage and write your question.
+- Compare: turn on Show changes to see every word changed since an earlier version.
+- Review together: accept or restore each change and reply to comments, in Chrome's side panel.
+- Share: export a review copy, one .html file anyone can read without Gomme. Or a clean copy, with no review data.
+
+WHY GOMME
+- Private: no account, no server, no tracking. Nothing leaves your computer unless you click Search or Ask AI.
+- Readable by AI agents: edits, comments and history stay inside the HTML file.
+- In your language: the interface is available in all 24 official languages of the European Union.
+
+WHAT GOMME IS NOT
+Not a website builder, not a live co-editing tool. Gomme compares text, not styling.

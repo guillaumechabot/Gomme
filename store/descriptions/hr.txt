@@ -1,0 +1,16 @@
+Gomme omogućuje uređivanje, komentiranje i pregledavanje HTML dokumenata izravno u Chromeu: izvješća koja je generirala AI, lokalne datoteke, web-stranice. Bez računa, bez poslužitelja. Vaše datoteke ostaju na vašem računalu.
+
+KAKO FUNKCIONIRA
+- Uređivanje: kliknite u tekst i tipkajte. Dodajte slike, ispravite tablice.
+- Komentiranje: prijeđite u način Komentiraj, odaberite odlomak i napišite pitanje.
+- Usporedba: uključite „Prikaži promjene“ i vidjet ćete svaku riječ promijenjenu od prethodne verzije.
+- Zajednički pregled: prihvatite ili vratite svaku promjenu i odgovarajte na komentare u bočnoj ploči Chromea.
+- Dijeljenje: izvezite verziju za pregled, jednu .html datoteku koju svatko može pročitati i bez Gommea. Ili čistu verziju, bez ikakvih podataka o pregledu.
+
+ZAŠTO GOMME
+- Privatnost: bez računa, bez poslužitelja, bez praćenja. Ništa ne napušta vaše računalo, osim ako kliknete „Traži“ ili „Pitaj AI“.
+- Čitljivo AI agentima: promjene, komentari i povijest ostaju u HTML datoteci.
+- Na vašem jeziku: sučelje je dostupno na svih 24 službenih jezika Europske unije.
+
+ŠTO GOMME NIJE
+Nije alat za izradu web-stranica niti uređivač za zajedničko uređivanje u stvarnom vremenu. Gomme uspoređuje tekst, a ne oblikovanje.

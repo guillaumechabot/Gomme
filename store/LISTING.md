@@ -53,9 +53,27 @@ L'irlandais et le maltais ont une interface traduite (`locales/ga.json`, `locale
 
 ### Descriptions détaillées
 
-Seules les versions française et anglaise existent. Dans le tableau de bord, la fiche des autres langues reprend la description détaillée de la langue par défaut, sauf si une traduction y est collée. À traduire avec le même déroulé que l'interface (`tools/i18n/TRADUIRE.md`) si l'on veut une fiche complète par langue.
+Le package ne les fournit pas : dans le tableau de bord, choisir chaque langue dans « Langue d'édition actuelle » et coller le texte du fichier correspondant dans « Description ». Sans texte collé, le store affiche celui de la langue par défaut (français).
 
-### Description détaillée (FR)
+À coller : `store/descriptions/<code>.txt`, une version condensée (1 000 à 1 400 caractères) en 22 langues. Traduite depuis `fr.txt`, relue par langue, avec les noms de boutons de l'interface de chaque langue.
+
+| Fichier | Langue dans le tableau de bord | Fichier | Langue dans le tableau de bord |
+|---|---|---|---|
+| `fr.txt` | français | `hu.txt` | hongrois |
+| `en.txt` | anglais | `it.txt` | italien |
+| `bg.txt` | bulgare | `lt.txt` | lituanien |
+| `cs.txt` | tchèque | `lv.txt` | letton |
+| `da.txt` | danois | `nl.txt` | néerlandais |
+| `de.txt` | allemand | `pl.txt` | polonais |
+| `el.txt` | grec | `pt.txt` | portugais (Portugal) |
+| `es.txt` | espagnol | `ro.txt` | roumain |
+| `et.txt` | estonien | `sk.txt` | slovaque |
+| `fi.txt` | finnois | `sl.txt` | slovène |
+| `hr.txt` | croate | `sv.txt` | suédois |
+
+Les versions longues ci-dessous (FR et EN) restent comme référence ; la version condensée les remplace dans le tableau de bord.
+
+### Version longue (FR, référence)
 
 Texte brut, à coller tel quel. Aucun nom de produit tiers : Google rejette les listes de marques comme du « spam de mots clés ».
 
@@ -97,7 +115,7 @@ CE QUE GOMME N'EST PAS
 Gomme ne crée pas de sites. Ce n'est ni un outil d'édition à plusieurs en temps réel, ni un système complet de gestion de versions. Il compare le texte, pas la mise en forme ni les pixels des images. Il ne réenregistre pas une page hébergée sur son serveur : vous exportez une copie.
 ```
 
-### Description détaillée (EN)
+### Version longue (EN, référence)
 
 ```
 Gomme lets you edit, comment on and review HTML documents right in Chrome. It works on AI-generated reports, local files and web pages. No account. No server. Your files stay on your computer.
@@ -214,7 +232,7 @@ Gomme ne transmet rien à son éditeur ni à un tiers : pas de serveur, pas de m
 - Captures 1280 × 800 : `store/screenshots/` (édition et changements, panneau Revue, export en un fichier).
 - Vidéo de démonstration : `store/gomme-demo.mp4`, à publier sur YouTube pour en coller le lien.
 - Petite vignette promo 440 × 280 : `store/promo-440x280.png`.
-- Textes de la fiche (descriptions détaillées FR et EN, descriptions courtes dans les 22 langues de `_locales`) et de l'onglet « Pratiques de confidentialité » : plus haut dans ce fichier.
+- Textes de la fiche (descriptions détaillées dans `store/descriptions/`, 22 langues ; descriptions courtes dans `_locales`) et de l'onglet « Pratiques de confidentialité » : plus haut dans ce fichier.
 
 **Envoi**
 1. Tester l'archive : `chrome://extensions` → Charger l'extension non empaquetée, sur le dossier décompressé.

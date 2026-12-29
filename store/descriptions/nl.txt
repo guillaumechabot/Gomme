@@ -1,0 +1,16 @@
+Met Gomme bewerk, becommentarieer en beoordeel je HTML-documenten rechtstreeks in Chrome: door AI gemaakte rapporten, lokale bestanden, webpagina’s. Geen account, geen server. Je bestanden blijven op je computer.
+
+ZO WERKT HET
+- Bewerken: klik in de tekst en typ. Voeg afbeeldingen toe, corrigeer tabellen.
+- Opmerkingen maken: schakel over naar de modus Opmerking, selecteer een passage en schrijf je vraag.
+- Vergelijken: zet Wijzigingen tonen aan om elk woord te zien dat sinds een eerdere versie is gewijzigd.
+- Samen beoordelen: accepteer of herstel elke wijziging en reageer op opmerkingen, in het zijvenster van Chrome.
+- Delen: exporteer een versie ter beoordeling, één .html-bestand dat je zonder Gomme kunt lezen. Of een schone versie, zonder enige beoordelingsgegevens.
+
+WAAROM GOMME
+- Privé: geen account, geen server, geen tracking. Niets verlaat je computer, tenzij je op Zoeken of Vraag AI klikt.
+- Leesbaar voor AI-agents: wijzigingen, opmerkingen en geschiedenis blijven in het HTML-bestand.
+- In jouw taal: de interface is beschikbaar in alle 24 officiële talen van de Europese Unie.
+
+WAT GOMME NIET IS
+Geen tool om websites te maken en geen editor om samen in realtime te werken. Gomme vergelijkt de tekst, niet de opmaak.

@@ -1,0 +1,16 @@
+Gomme ti permette di modificare, commentare e rivedere documenti HTML direttamente in Chrome: report generati dall’IA, file locali, pagine web. Nessun account, nessun server. I tuoi file restano sul tuo computer.
+
+COME FUNZIONA
+- Modificare: clicca nel testo e scrivi. Aggiungi immagini, correggi le tabelle.
+- Commentare: passa alla modalità Commenta, seleziona un passaggio e scrivi la tua domanda.
+- Confrontare: attiva Mostra le modifiche per vedere ogni parola cambiata rispetto a una versione precedente.
+- Rivedere insieme: accetta o ripristina ogni modifica e rispondi ai commenti, nel riquadro laterale di Chrome.
+- Condividere: esporta una versione da rivedere, un unico file .html leggibile senza Gomme. Oppure una versione pulita, senza alcun dato di revisione.
+
+PERCHÉ GOMME
+- Privato: né account, né server, né tracciamento. Nulla esce dal tuo computer, a meno che tu non clicchi su Cerca o Chiedi all’IA.
+- Leggibile dagli agenti di IA: modifiche, commenti e cronologia restano nel file HTML.
+- Nella tua lingua: l’interfaccia è disponibile nelle 24 lingue ufficiali dell’Unione europea.
+
+COSA GOMME NON È
+Non è uno strumento per creare siti, né un editor collaborativo in tempo reale. Gomme confronta il testo, non la formattazione.

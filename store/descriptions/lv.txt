@@ -1,0 +1,16 @@
+Gomme ļauj jums rediģēt, komentēt un pārskatīt HTML dokumentus tieši pārlūkā Chrome: MI ģenerētas atskaites, lokālus failus, tīmekļa lapas. Bez konta, bez servera. Jūsu faili paliek jūsu datorā.
+
+KĀ TAS DARBOJAS
+- Rediģēšana: noklikšķiniet tekstā un rakstiet. Pievienojiet attēlus, labojiet tabulas.
+- Komentēšana: pārslēdzieties uz režīmu Komentēt, atlasiet fragmentu un uzrakstiet savu jautājumu.
+- Salīdzināšana: ieslēdziet Rādīt izmaiņas, lai redzētu katru vārdu, kas mainīts kopš iepriekšējās versijas.
+- Kopīga pārskatīšana: pieņemiet vai atjaunojiet katru izmaiņu un atbildiet uz komentāriem Chrome sānu panelī.
+- Kopīgošana: eksportējiet pārskata versiju, vienu .html failu, ko var lasīt bez Gomme. Vai tīro versiju, bez jebkādiem pārskatīšanas datiem.
+
+KĀPĒC GOMME
+- Privāti: bez konta, bez servera, bez izsekošanas. Nekas neatstāj jūsu datoru, ja vien nenoklikšķināt uz Meklēt vai Jautāt MI.
+- Lasāms MI aģentiem: izmaiņas, komentāri un vēsture paliek HTML failā.
+- Jūsu valodā: saskarne ir pieejama visās 24 Eiropas Savienības oficiālajās valodās.
+
+KAS GOMME NAV
+Tas nav rīks vietņu veidošanai un nav reāllaika kopīgas rediģēšanas redaktors. Gomme salīdzina tekstu, nevis noformējumu.

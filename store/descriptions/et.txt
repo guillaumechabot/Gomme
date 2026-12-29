@@ -1,0 +1,16 @@
+Gomme võimaldab teil Chrome’is otse HTML-dokumente muuta, kommenteerida ja läbi vaadata: AI loodud aruandeid, kohalikke faile, veebilehti. Kontot ja serverit pole vaja. Teie failid jäävad teie arvutisse.
+
+KUIDAS SEE TOIMIB
+- Muutmine: klõpsake tekstis ja kirjutage. Lisage pilte, parandage tabeleid.
+- Kommenteerimine: minge režiimi Kommenteeri, valige lõik ja kirjutage oma küsimus.
+- Võrdlemine: lülitage sisse Näita muudatusi, et näha iga sõna, mida on varasema versiooniga võrreldes muudetud.
+- Ühine läbivaatus: võtke iga muudatus vastu või taastage see ning vastake kommentaaridele Chrome’i külgpaneelis.
+- Jagamine: eksportige läbivaatusversioon, üks .html-fail, mida saab lugeda ilma Gommeta. Või puhas versioon, ilma igasuguste läbivaatusandmeteta.
+
+MIKS GOMME
+- Privaatne: kontot, serverit ega jälgimist pole. Miski ei lahku teie arvutist, kui te just ei klõpsa nuppu Otsi või Küsi AI-lt.
+- AI-agentidele loetav: muudatused, kommentaarid ja ajalugu jäävad HTML-faili sisse.
+- Teie keeles: liides on saadaval kõigis Euroopa Liidu 24 ametlikus keeles.
+
+MIS GOMME POLE
+See ei ole veebilehtede loomise tööriist ega reaalajas ühismuutmise redaktor. Gomme võrdleb teksti, mitte kujundust.

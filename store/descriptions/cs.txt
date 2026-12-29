@@ -1,0 +1,16 @@
+Gomme umožňuje upravovat, komentovat a kontrolovat dokumenty HTML přímo v Chromu: zprávy vytvořené AI, místní soubory, webové stránky. Bez účtu, bez serveru. Vaše soubory zůstávají ve vašem počítači.
+
+JAK TO FUNGUJE
+- Úpravy: klikněte do textu a pište. Přidávejte obrázky, opravujte tabulky.
+- Komentování: přepněte do režimu Komentovat, vyberte úsek a napište dotaz.
+- Porovnání: zapněte „Zobrazit změny“ a uvidíte každé slovo změněné od dřívější verze.
+- Společná kontrola: každou změnu přijměte nebo obnovte a odpovídejte na komentáře, vše v bočním panelu Chromu.
+- Sdílení: exportujte verzi ke kontrole, jeden soubor .html, který si může přečíst kdokoli i bez Gomme. Nebo čistou verzi, bez jakýchkoli dat z kontroly.
+
+PROČ GOMME
+- Soukromí: bez účtu, bez serveru, bez sledování. Nic neopustí váš počítač, pokud nekliknete na Hledat nebo Zeptat se AI.
+- Čitelné pro agenty AI: změny, komentáře a historie zůstávají v souboru HTML.
+- Ve vašem jazyce: rozhraní je dostupné ve všech 24 úředních jazycích Evropské unie.
+
+CO GOMME NENÍ
+Není to nástroj na tvorbu webů ani editor pro společnou úpravu v reálném čase. Gomme porovnává text, ne formátování.

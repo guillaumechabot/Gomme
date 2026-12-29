@@ -1,0 +1,16 @@
+A Gomme-mal közvetlenül a Chrome-ban szerkesztheti, láthatja el megjegyzésekkel és nézheti át a HTML-dokumentumokat: MI által készített jelentéseket, helyi fájlokat, weboldalakat. Nincs fiók, nincs szerver. Fájljai a számítógépén maradnak.
+
+HOGYAN MŰKÖDIK
+- Szerkesztés: kattintson a szövegbe, és gépeljen. Adjon hozzá képeket, javítsa a táblázatokat.
+- Megjegyzés: váltson Megjegyzés módra, jelöljön ki egy részt, és írja meg a kérdését.
+- Összehasonlítás: kapcsolja be a Módosítások megjelenítése funkciót, és minden szót látni fog, amely egy korábbi változat óta módosult.
+- Közös átnézés: fogadja el vagy állítsa vissza az egyes módosításokat, és válaszoljon a megjegyzésekre a Chrome oldalsó paneljén.
+- Megosztás: exportáljon átnézendő változatot, egyetlen .html fájlt, amely a Gomme nélkül is olvasható. Vagy tiszta változatot, amely semmilyen átnézési adatot nem tartalmaz.
+
+MIÉRT A GOMME
+- Privát: nincs fiók, nincs szerver, nincs követés. Semmi sem hagyja el a számítógépét, hacsak nem kattint a „Keresés” vagy a „Kérdezze az MI-t” gombra.
+- MI-ügynökök számára olvasható: a módosítások, a megjegyzések és az előzmények a HTML-fájlban maradnak.
+- Az Ön nyelvén: a felület az Európai Unió mind a 24 hivatalos nyelvén elérhető.
+
+AMI A GOMME NEM
+Nem weboldalkészítő, és nem valós idejű közös szerkesztő. A Gomme a szöveget hasonlítja össze, nem a formázást.

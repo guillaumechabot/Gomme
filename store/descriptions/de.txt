@@ -1,0 +1,16 @@
+Mit Gomme bearbeiten, kommentieren und prüfen Sie HTML-Dokumente direkt in Chrome: von KI erstellte Berichte, lokale Dateien, Webseiten. Kein Konto, kein Server. Ihre Dateien bleiben auf Ihrem Computer.
+
+SO FUNKTIONIERT ES
+- Bearbeiten: Klicken Sie in den Text und tippen Sie. Fügen Sie Bilder ein, korrigieren Sie Tabellen.
+- Kommentieren: Wechseln Sie in den Modus „Kommentieren“, markieren Sie eine Textstelle und schreiben Sie Ihre Frage.
+- Vergleichen: Aktivieren Sie „Änderungen anzeigen“, um jedes seit einer früheren Fassung geänderte Wort zu sehen.
+- Gemeinsam prüfen: In der Seitenleiste von Chrome nehmen Sie jede Änderung an oder stellen sie wieder her und antworten auf Kommentare.
+- Teilen: Exportieren Sie eine Prüffassung, eine einzige .html-Datei, die ohne Gomme lesbar ist. Oder eine bereinigte Fassung, ganz ohne Überprüfungsdaten.
+
+WARUM GOMME
+- Privat: kein Konto, kein Server, kein Tracking. Nichts verlässt Ihren Computer, außer Sie klicken auf „Suchen“ oder „KI fragen“.
+- Für KI-Agenten lesbar: Änderungen, Kommentare und Verlauf bleiben in der HTML-Datei.
+- In Ihrer Sprache: Die Oberfläche gibt es in allen 24 Amtssprachen der Europäischen Union.
+
+WAS GOMME NICHT IST
+Weder ein Werkzeug zum Erstellen von Websites noch ein Editor für die gemeinsame Bearbeitung in Echtzeit. Gomme vergleicht den Text, nicht die Formatierung.
