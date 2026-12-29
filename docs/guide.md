@@ -114,12 +114,20 @@ Chrome's own pages, the Chrome Web Store and PDFs are protected: Gomme can't run
 
 Right-click the Gomme icon, then **Gomme settings**, or click the gear at the right of the bar. ⌘/ opens the shortcuts directly.
 
-- **General:** local file access, language (English or French), theme, interface size, sounds.
+- **General:** local file access, language, theme, interface size, sounds.
 - **Selection bar:** reorder actions, move them into More, turn them off. Choose the search engine and the AI assistant, and write your prompts.
 - **Author:** your name.
 - **Shortcuts:** the full list.
 
 Settings, your name and your ID follow your Chrome account.
+
+## Languages
+
+Gomme speaks the 24 official languages of the European Union: Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Irish, Italian, Latvian, Lithuanian, Maltese, Polish, Portuguese, Romanian, Slovak, Slovenian, Spanish and Swedish.
+
+- **Default:** Chrome's language, if Gomme has it. Otherwise English.
+- **Change it:** in the settings, under **General**, or with the language button in the Review panel. Open pages switch at their next reload.
+- **Chrome's own words:** labels quoted from Chrome, such as "Allow access to file URLs", match Chrome in your language. Chrome has no Irish or Maltese version: these labels stay in English there, and so do macOS labels in languages macOS doesn't offer.
 
 ## Shortcuts
 
@@ -150,6 +158,7 @@ On Windows, use Ctrl instead of ⌘ and Alt instead of ⌥.
 - **Tables:** changes are flagged cell by cell, without word-level marks or restore.
 - **Who changed what:** a change belongs to a version, not to a person. If two people edited between two exports, their changes appear together.
 - **Folder access** may be asked again after a page reload: one click on Allow.
+- **Sentence case** puts every word after the first in lowercase, names included. In German, it lowercases nouns too.
 
 ## Contribute
 
@@ -161,7 +170,13 @@ Contributions are welcome: bug reports, ideas, fixes.
   2. Open `chrome://extensions` and turn on **Developer mode**.
   3. Click **Load unpacked** and choose the repository folder.
   4. After a change, click the reload button on Gomme's card, then reload the page.
-- **Send a change:** open a pull request with a short description of what it changes and how you tested it. Keep the interface text short and plain, in English and French (`i18n.js` holds the English text).
+- **Send a change:** open a pull request with a short description of what it changes and how you tested it. Keep the interface text short and plain.
+- **Interface text:** write it in French in the code, inside `t('…')` (or `tn()` for a count). Then:
+  1. Run `node tools/i18n/extract.js` to update the list of texts.
+  2. Add the English to `locales/en.json`.
+  3. Run `node tools/i18n/check.js` to see what each language is missing.
+  4. Translate the missing texts as described in [tools/i18n/TRADUIRE.md](../tools/i18n/TRADUIRE.md).
+  5. Run `node tools/i18n/layout-test.js` and check `tools/i18n/report/index.html` for cut or overflowing text.
 
 ## Credits
 

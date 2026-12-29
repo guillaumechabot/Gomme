@@ -15,7 +15,7 @@
   <a href="https://guillaumechabot.github.io/gomme-privacy/">Privacy</a>
 </p>
 
-<p align="center">Free · No account · No server · English and French</p>
+<p align="center">Free · No account · No server · 24 European languages</p>
 
 ## Edit right in the page.
 
