@@ -10,7 +10,8 @@ Textes à copier dans le tableau de bord développeur du Chrome Web Store.
 | Catégorie | Outils (Tools) |
 | Langue par défaut | Français (`default_locale`). L'interface et la description courte existent dans les 24 langues officielles de l'UE (voir plus bas) |
 | Archive | `store/dist/gomme-<version>.zip`, construite par `store/build.sh` |
-| Captures (1280 × 800) | `store/screenshots/01-barre-de-selection.png`, `02-panneau-revue.png`, `03-reglages.png` |
+| Captures (1280 × 800) | `store/screenshots/01-edit-compare.png`, `02-review-panel.png`, `03-one-file.png` (visuels en anglais, communs à toutes les langues) |
+| Vidéo | `store/gomme-demo.mp4` (1280 × 720, 21 s). Le store n'accepte qu'un lien YouTube : la mettre en ligne sur YouTube, puis coller le lien |
 | Icône du store (128 × 128) | `icons/128.png` |
 | Petite vignette promo (440 × 280) | `store/promo-440x280.png` |
 | Politique de confidentialité | https://guillaumechabot.github.io/gomme-privacy/ |
@@ -210,7 +211,8 @@ Gomme ne transmet rien à son éditeur ni à un tiers : pas de serveur, pas de m
 **Prêt dans ce dossier**
 - Archive : `store/dist/gomme-<version>.zip` (lancer `store/build.sh` après tout changement de version).
 - Icône 128 × 128 : `icons/128.png`.
-- Captures 1280 × 800 : `store/screenshots/` (barre de sélection, panneau Revue, réglages).
+- Captures 1280 × 800 : `store/screenshots/` (édition et changements, panneau Revue, export en un fichier).
+- Vidéo de démonstration : `store/gomme-demo.mp4`, à publier sur YouTube pour en coller le lien.
 - Petite vignette promo 440 × 280 : `store/promo-440x280.png`.
 - Textes de la fiche (descriptions détaillées FR et EN, descriptions courtes dans les 22 langues de `_locales`) et de l'onglet « Pratiques de confidentialité » : plus haut dans ce fichier.
 

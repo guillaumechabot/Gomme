@@ -30,7 +30,7 @@
     "key": "“anglais”",
     "en": "“English”",
     "where": [
-      "content.js:1697"
+      "content.js:1699"
     ],
     "vars": []
   },
@@ -38,7 +38,7 @@
     "key": "\"droits\"",
     "en": "\"straight\"",
     "where": [
-      "content.js:1698"
+      "content.js:1700"
     ],
     "vars": []
   },
@@ -46,7 +46,7 @@
     "key": "« {name} » a été modifié ailleurs",
     "en": "“{name}” was changed elsewhere",
     "where": [
-      "content.js:2551"
+      "content.js:2553"
     ],
     "vars": [
       "name"
@@ -56,7 +56,7 @@
     "key": "« {name} » ne contient pas ce document. Choisissez ce dossier :\n{path}",
     "en": "“{name}” doesn’t contain this document. Choose this folder:\n{path}",
     "where": [
-      "content.js:2262"
+      "content.js:2264"
     ],
     "vars": [
       "name",
@@ -67,7 +67,7 @@
     "key": "« français »",
     "en": "« French »",
     "where": [
-      "content.js:1696"
+      "content.js:1698"
     ],
     "vars": []
   },
@@ -97,7 +97,7 @@
     "key": "{n} changement",
     "en": "{n} change",
     "where": [
-      "content.js:3858"
+      "content.js:3860"
     ],
     "vars": [
       "n"
@@ -109,7 +109,7 @@
     "key": "{n} changements",
     "en": "{n} changes",
     "where": [
-      "content.js:3858"
+      "content.js:3860"
     ],
     "vars": [
       "n"
@@ -121,8 +121,8 @@
     "key": "{n} commentaire",
     "en": "{n} comment",
     "where": [
-      "content.js:2842",
-      "content.js:3859"
+      "content.js:2844",
+      "content.js:3861"
     ],
     "vars": [
       "n"
@@ -134,8 +134,8 @@
     "key": "{n} commentaires",
     "en": "{n} comments",
     "where": [
-      "content.js:2842",
-      "content.js:3859"
+      "content.js:2844",
+      "content.js:3861"
     ],
     "vars": [
       "n"
@@ -147,7 +147,7 @@
     "key": "{n} images introuvables : vérifiez le dossier img/",
     "en": "{n} images not found: check the img/ folder",
     "where": [
-      "content.js:2596"
+      "content.js:2598"
     ],
     "vars": [
       "n"
@@ -159,8 +159,8 @@
     "key": "{n} images ou styles non intégrés",
     "en": "{n} images or styles not included",
     "where": [
-      "content.js:2889",
-      "content.js:2915"
+      "content.js:2891",
+      "content.js:2917"
     ],
     "vars": [
       "n"
@@ -192,7 +192,7 @@
     "key": "{names} édite aussi ce document (depuis {time}) : mettez-vous d’accord avant d’enregistrer",
     "en": "{names} is also editing this document (since {time}): agree on who saves first",
     "where": [
-      "content.js:4287"
+      "content.js:4289"
     ],
     "vars": [
       "names",
@@ -203,7 +203,7 @@
     "key": "{names} l’a ouvert en édition (depuis {time}).\nSi vous enregistrez tous les deux, le dernier enregistrement remplace l’autre.",
     "en": "{names} has it open for editing (since {time}).\nIf you both save, the last save replaces the other.",
     "where": [
-      "content.js:2562"
+      "content.js:2564"
     ],
     "vars": [
       "names",
@@ -222,7 +222,7 @@
     "key": "1 image introuvable : vérifiez le dossier img/",
     "en": "1 image not found: check the img/ folder",
     "where": [
-      "content.js:2596"
+      "content.js:2598"
     ],
     "vars": [],
     "plural": "one",
@@ -232,8 +232,8 @@
     "key": "1 image ou style non intégré",
     "en": "1 image or style not included",
     "where": [
-      "content.js:2889",
-      "content.js:2915"
+      "content.js:2891",
+      "content.js:2917"
     ],
     "vars": [],
     "plural": "one",
@@ -261,7 +261,7 @@
     "en": "to share",
     "where": [
       "content.js:105",
-      "content.js:4321",
+      "content.js:4323",
       "content.js:95"
     ],
     "vars": []
@@ -271,7 +271,7 @@
     "en": "to review",
     "where": [
       "content.js:104",
-      "content.js:4319",
+      "content.js:4321",
       "content.js:95"
     ],
     "vars": []
@@ -280,7 +280,7 @@
     "key": "Accepter les {n} suggestions ?",
     "en": "Accept all {n} suggestions?",
     "where": [
-      "content.js:4017"
+      "content.js:4019"
     ],
     "vars": [
       "n"
@@ -387,7 +387,7 @@
     "key": "Adresse de l’assistant invalide : corrigez-la dans les réglages de l’extension",
     "en": "Invalid assistant URL: fix it in the extension settings",
     "where": [
-      "content.js:1755"
+      "content.js:1757"
     ],
     "vars": []
   },
@@ -395,7 +395,7 @@
     "key": "Adresse de recherche invalide : corrigez-la dans les réglages de l’extension",
     "en": "Invalid search URL: fix it in the extension settings",
     "where": [
-      "content.js:1845"
+      "content.js:1847"
     ],
     "vars": []
   },
@@ -403,7 +403,7 @@
     "key": "Adresse du lien (vide pour retirer) :",
     "en": "Link URL (leave empty to remove):",
     "where": [
-      "content.js:1948"
+      "content.js:1950"
     ],
     "vars": []
   },
@@ -419,7 +419,7 @@
     "key": "Afficher les changements",
     "en": "Show changes",
     "where": [
-      "content.js:3866",
+      "content.js:3868",
       "welcome.js:T.showDiff"
     ],
     "vars": []
@@ -428,7 +428,7 @@
     "key": "Afficher les changements ({n})",
     "en": "Show changes ({n})",
     "where": [
-      "content.js:2841"
+      "content.js:2843"
     ],
     "vars": [
       "n"
@@ -438,7 +438,7 @@
     "key": "Ajouté",
     "en": "Added",
     "where": [
-      "content.js:3713"
+      "content.js:3715"
     ],
     "vars": []
   },
@@ -478,7 +478,7 @@
     "key": "Ajouter un lien ({k})",
     "en": "Add link ({k})",
     "where": [
-      "content.js:1688"
+      "content.js:1690"
     ],
     "vars": [
       "k"
@@ -496,8 +496,8 @@
     "key": "Ajouter une image",
     "en": "Add an image",
     "where": [
-      "content.js:1706",
-      "content.js:4124"
+      "content.js:1708",
+      "content.js:4126"
     ],
     "vars": []
   },
@@ -537,9 +537,9 @@
     "key": "Annuler",
     "en": "Cancel",
     "where": [
-      "content.js:2226",
-      "content.js:3747",
-      "content.js:3883"
+      "content.js:2228",
+      "content.js:3749",
+      "content.js:3885"
     ],
     "vars": []
   },
@@ -555,7 +555,7 @@
     "key": "Anonyme",
     "en": "Anonymous",
     "where": [
-      "content.js:3851"
+      "content.js:3853"
     ],
     "vars": [],
     "note": "Nom affiché pour une personne sans nom ni pseudonyme."
@@ -612,7 +612,7 @@
     "key": "Attention : {notes}.",
     "en": "Warning: {notes}.",
     "where": [
-      "content.js:4288"
+      "content.js:4290"
     ],
     "vars": [
       "notes"
@@ -622,7 +622,7 @@
     "key": "Attention : ce n’est pas le dossier Téléchargements du Mac, mais celui qui est dans « {parent} ».",
     "en": "Note: this isn’t your Mac’s Downloads folder, but the one inside “{parent}”.",
     "where": [
-      "content.js:2347"
+      "content.js:2349"
     ],
     "vars": [
       "parent"
@@ -656,7 +656,7 @@
     "key": "Aucun dossier choisi",
     "en": "No folder chosen",
     "where": [
-      "content.js:2224"
+      "content.js:2226"
     ],
     "vars": []
   },
@@ -664,7 +664,7 @@
     "key": "Aucun fichier choisi",
     "en": "No file chosen",
     "where": [
-      "content.js:2321"
+      "content.js:2323"
     ],
     "vars": []
   },
@@ -689,7 +689,7 @@
     "key": "Aucune révision en cours",
     "en": "No review in progress",
     "where": [
-      "content.js:3887"
+      "content.js:3889"
     ],
     "vars": []
   },
@@ -792,7 +792,7 @@
     "key": "Ce fichier contient {n} suggestions de l’ancien mode Suggérer.",
     "en": "This file has {n} suggestions from the old Suggest mode.",
     "where": [
-      "content.js:3876"
+      "content.js:3878"
     ],
     "vars": [
       "n"
@@ -804,7 +804,7 @@
     "key": "Ce fichier contient 1 suggestion de l’ancien mode Suggérer.",
     "en": "This file has 1 suggestion from the old Suggest mode.",
     "where": [
-      "content.js:3876"
+      "content.js:3878"
     ],
     "vars": [],
     "plural": "one",
@@ -814,7 +814,7 @@
     "key": "Ce n’est pas ce document",
     "en": "That’s not this document",
     "where": [
-      "content.js:2335"
+      "content.js:2337"
     ],
     "vars": []
   },
@@ -822,7 +822,7 @@
     "key": "Ce n’est pas le dossier du document",
     "en": "This isn’t the document’s folder",
     "where": [
-      "content.js:2261"
+      "content.js:2263"
     ],
     "vars": []
   },
@@ -838,7 +838,7 @@
     "key": "Changements affichés : la page est en lecture seule. Échap pour revenir au texte.",
     "en": "Changes are shown: the page is read-only. Press Esc to go back to the text.",
     "where": [
-      "content.js:3454"
+      "content.js:3456"
     ],
     "vars": []
   },
@@ -846,7 +846,7 @@
     "key": "Changer de nom",
     "en": "Change name",
     "where": [
-      "content.js:3852"
+      "content.js:3854"
     ],
     "vars": []
   },
@@ -854,8 +854,8 @@
     "key": "Choisir le fichier",
     "en": "Choose the file",
     "where": [
-      "content.js:2226",
-      "content.js:2310"
+      "content.js:2228",
+      "content.js:2312"
     ],
     "vars": []
   },
@@ -863,7 +863,7 @@
     "key": "Choisir un autre dossier",
     "en": "Choose another folder",
     "where": [
-      "content.js:2263"
+      "content.js:2265"
     ],
     "vars": []
   },
@@ -871,7 +871,7 @@
     "key": "Choisir un autre fichier",
     "en": "Choose another file",
     "where": [
-      "content.js:2337"
+      "content.js:2339"
     ],
     "vars": []
   },
@@ -879,7 +879,7 @@
     "key": "Choisissez « {name} », dans {path}.",
     "en": "Choose “{name}”, in {path}.",
     "where": [
-      "content.js:2336"
+      "content.js:2338"
     ],
     "vars": [
       "name",
@@ -901,7 +901,7 @@
     "key": "Chrome ne donne pas accès au dossier « {folder} » en entier : il vous demandera une seule fois de choisir le fichier lui-même, « {name} ».",
     "en": "Chrome doesn’t give access to the whole “{folder}” folder: it will ask you once to choose the file itself, “{name}”.",
     "where": [
-      "content.js:2309"
+      "content.js:2311"
     ],
     "vars": [
       "folder",
@@ -912,7 +912,7 @@
     "key": "Chrome ne peut pas écrire dans « {name} »",
     "en": "Chrome can’t write to “{name}”",
     "where": [
-      "content.js:2243"
+      "content.js:2245"
     ],
     "vars": [
       "name"
@@ -922,7 +922,7 @@
     "key": "Chrome vous demandera une seule fois de choisir son dossier : « {folder} » ({path})",
     "en": "Chrome will ask you once to choose its folder: “{folder}” ({path})",
     "where": [
-      "content.js:2202"
+      "content.js:2204"
     ],
     "vars": [
       "folder",
@@ -965,7 +965,7 @@
     "key": "Collage refusé par Chrome : utilisez {k}",
     "en": "Paste blocked by Chrome: use {k}",
     "where": [
-      "content.js:1670"
+      "content.js:1672"
     ],
     "vars": [
       "k"
@@ -975,7 +975,7 @@
     "key": "Coller",
     "en": "Paste",
     "where": [
-      "content.js:1683",
+      "content.js:1685",
       "settings.js:ACTIONS.paste"
     ],
     "vars": []
@@ -984,7 +984,7 @@
     "key": "Coller sans format",
     "en": "Paste as plain text",
     "where": [
-      "content.js:1701",
+      "content.js:1703",
       "settings.js:ACTIONS.pastePlain"
     ],
     "vars": []
@@ -1033,7 +1033,7 @@
     "key": "Comment ça marche",
     "en": "How it works",
     "where": [
-      "content.js:3856"
+      "content.js:3858"
     ],
     "vars": []
   },
@@ -1041,7 +1041,7 @@
     "key": "Commentaires",
     "en": "Comments",
     "where": [
-      "content.js:2850"
+      "content.js:2852"
     ],
     "vars": []
   },
@@ -1049,7 +1049,7 @@
     "key": "Commenter",
     "en": "Comment",
     "where": [
-      "content.js:3883",
+      "content.js:3885",
       "content.js:499",
       "settings.js:ACTIONS.comment",
       "welcome.js:T.acts",
@@ -1069,7 +1069,7 @@
     "key": "Commenter ce paragraphe",
     "en": "Comment on this paragraph",
     "where": [
-      "content.js:4063"
+      "content.js:4065"
     ],
     "vars": []
   },
@@ -1077,7 +1077,7 @@
     "key": "Commenter ce tableau",
     "en": "Comment on this table",
     "where": [
-      "content.js:4063"
+      "content.js:4065"
     ],
     "vars": []
   },
@@ -1085,7 +1085,7 @@
     "key": "Commenter cette image",
     "en": "Comment on this image",
     "where": [
-      "content.js:4063"
+      "content.js:4065"
     ],
     "vars": []
   },
@@ -1111,7 +1111,7 @@
     "key": "Commenter la sélection ({k})",
     "en": "Comment on selection ({k})",
     "where": [
-      "content.js:1676"
+      "content.js:1678"
     ],
     "vars": [
       "k"
@@ -1129,7 +1129,7 @@
     "key": "Comparer avec",
     "en": "Compare with",
     "where": [
-      "content.js:3732"
+      "content.js:3734"
     ],
     "vars": []
   },
@@ -1179,7 +1179,7 @@
     "key": "Copie refusée par Chrome : copiez le texte vous-même",
     "en": "Chrome blocked copying: copy the text yourself",
     "where": [
-      "content.js:1757"
+      "content.js:1759"
     ],
     "vars": []
   },
@@ -1187,7 +1187,7 @@
     "key": "Copier",
     "en": "Copy",
     "where": [
-      "content.js:1682",
+      "content.js:1684",
       "settings.js:ACTIONS.copy"
     ],
     "vars": []
@@ -1204,7 +1204,7 @@
     "key": "Couper",
     "en": "Cut",
     "where": [
-      "content.js:1681",
+      "content.js:1683",
       "settings.js:ACTIONS.cut"
     ],
     "vars": []
@@ -1238,7 +1238,7 @@
     "key": "de {name}, le {date} à {time}",
     "en": "from {name}, {date} at {time}",
     "where": [
-      "content.js:2837"
+      "content.js:2839"
     ],
     "vars": [
       "name",
@@ -1258,7 +1258,7 @@
     "key": "Début de phrase",
     "en": "Sentence case",
     "where": [
-      "content.js:1693"
+      "content.js:1695"
     ],
     "vars": []
   },
@@ -1266,7 +1266,7 @@
     "key": "Demande copiée : collez-la dans l’assistant ({k})",
     "en": "Request copied: paste it into the assistant ({k})",
     "where": [
-      "content.js:1757"
+      "content.js:1759"
     ],
     "vars": [
       "k"
@@ -1276,7 +1276,7 @@
     "key": "Demander à l’IA",
     "en": "Ask AI",
     "where": [
-      "content.js:1708",
+      "content.js:1710",
       "settings.js:ACTIONS.ai",
       "welcome.js:T.acts"
     ],
@@ -1314,7 +1314,7 @@
     "key": "Depuis la version d’origine · {when}",
     "en": "Since the original version · {when}",
     "where": [
-      "content.js:3723"
+      "content.js:3725"
     ],
     "vars": [
       "when"
@@ -1324,7 +1324,7 @@
     "key": "Depuis la version de {name} · {when}",
     "en": "Since {name}’s version · {when}",
     "where": [
-      "content.js:3724"
+      "content.js:3726"
     ],
     "vars": [
       "name",
@@ -1335,7 +1335,7 @@
     "key": "Depuis votre version · {when}",
     "en": "Since your version · {when}",
     "where": [
-      "content.js:3724"
+      "content.js:3726"
     ],
     "vars": [
       "when"
@@ -1383,7 +1383,7 @@
     "key": "Échec de l’enregistrement : {err}",
     "en": "Save failed: {err}",
     "where": [
-      "content.js:2612"
+      "content.js:2614"
     ],
     "vars": [
       "err"
@@ -1393,8 +1393,8 @@
     "key": "Échec de l’export : {err}",
     "en": "Export failed: {err}",
     "where": [
-      "content.js:2894",
-      "content.js:2918"
+      "content.js:2896",
+      "content.js:2920"
     ],
     "vars": [
       "err"
@@ -1404,7 +1404,7 @@
     "key": "Écriture impossible dans le dossier ({err}) : version autonome téléchargée.",
     "en": "Could not write to the folder ({err}): standalone version downloaded.",
     "where": [
-      "content.js:2610"
+      "content.js:2612"
     ],
     "vars": [
       "err"
@@ -1476,7 +1476,7 @@
     "key": "Enregistrement automatique suspendu : {err}. {k} pour réessayer.",
     "en": "Automatic saving paused: {err}. {k} to try again.",
     "where": [
-      "content.js:2603"
+      "content.js:2605"
     ],
     "vars": [
       "err",
@@ -1511,7 +1511,7 @@
     "key": "Enregistrer dans le fichier",
     "en": "Save to file",
     "where": [
-      "content.js:2203"
+      "content.js:2205"
     ],
     "vars": []
   },
@@ -1519,8 +1519,8 @@
     "key": "Enregistrer directement dans « {name} » ?",
     "en": "Save directly into “{name}”?",
     "where": [
-      "content.js:2201",
-      "content.js:2307"
+      "content.js:2203",
+      "content.js:2309"
     ],
     "vars": [
       "name"
@@ -1538,7 +1538,7 @@
     "key": "Enregistrer quand même",
     "en": "Save anyway",
     "where": [
-      "content.js:2563"
+      "content.js:2565"
     ],
     "vars": []
   },
@@ -1546,7 +1546,7 @@
     "key": "Entrée pour valider, Échap pour annuler. Sans nom, vous apparaissez comme « {name} ».",
     "en": "Enter to confirm, Esc to cancel. Without a name, you appear as “{name}”.",
     "where": [
-      "content.js:3851"
+      "content.js:3853"
     ],
     "vars": [
       "name"
@@ -1582,7 +1582,7 @@
     "key": "Exporter avec {n} suggestions en attente ?",
     "en": "Export with {n} pending suggestions?",
     "where": [
-      "content.js:2674"
+      "content.js:2676"
     ],
     "vars": [
       "n"
@@ -1594,7 +1594,7 @@
     "key": "Exporter avec 1 suggestion en attente ?",
     "en": "Export with 1 pending suggestion?",
     "where": [
-      "content.js:2674"
+      "content.js:2676"
     ],
     "vars": [],
     "plural": "one",
@@ -1621,7 +1621,7 @@
     "key": "Exporter quand même",
     "en": "Export anyway",
     "where": [
-      "content.js:2677"
+      "content.js:2679"
     ],
     "vars": []
   },
@@ -1637,11 +1637,11 @@
     "key": "Fermer",
     "en": "Close",
     "where": [
-      "content.js:2245",
-      "content.js:2255",
-      "content.js:2323",
-      "content.js:3857",
-      "content.js:4124"
+      "content.js:2247",
+      "content.js:2257",
+      "content.js:2325",
+      "content.js:3859",
+      "content.js:4126"
     ],
     "vars": []
   },
@@ -1683,7 +1683,7 @@
     "key": "Garder l’autre version",
     "en": "Keep the other version",
     "where": [
-      "content.js:2553"
+      "content.js:2555"
     ],
     "vars": []
   },
@@ -1741,7 +1741,7 @@
     "key": "Gomme a été mis à jour : rechargez la page ({k}) pour continuer. Vos modifications non enregistrées restent dans la page.",
     "en": "Gomme was updated: reload the page ({k}) to continue. Your unsaved changes stay in the page.",
     "where": [
-      "content.js:3825"
+      "content.js:3827"
     ],
     "vars": [
       "k"
@@ -1751,7 +1751,7 @@
     "key": "Gomme cherche le dossier qui contient « {doc} » :\n{path}",
     "en": "Gomme is looking for the folder that contains “{doc}”:\n{path}",
     "where": [
-      "content.js:2254"
+      "content.js:2256"
     ],
     "vars": [
       "doc",
@@ -1787,7 +1787,7 @@
     "key": "Gras ({k})",
     "en": "Bold ({k})",
     "where": [
-      "content.js:1684"
+      "content.js:1686"
     ],
     "vars": [
       "k"
@@ -1798,10 +1798,10 @@
     "en": "Image",
     "where": [
       "content.js:1257",
-      "content.js:3472",
-      "content.js:3473",
-      "content.js:4127",
-      "content.js:4128"
+      "content.js:3474",
+      "content.js:3475",
+      "content.js:4129",
+      "content.js:4130"
     ],
     "vars": []
   },
@@ -1809,7 +1809,7 @@
     "key": "Image ajoutée",
     "en": "Image added",
     "where": [
-      "content.js:3714"
+      "content.js:3716"
     ],
     "vars": []
   },
@@ -1825,7 +1825,7 @@
     "key": "Image modifiée",
     "en": "Image changed",
     "where": [
-      "content.js:3716"
+      "content.js:3718"
     ],
     "vars": []
   },
@@ -1849,10 +1849,10 @@
     "key": "Image supprimée",
     "en": "Image removed",
     "where": [
-      "content.js:2768",
-      "content.js:3293",
-      "content.js:3715",
-      "content.js:3741"
+      "content.js:2770",
+      "content.js:3295",
+      "content.js:3717",
+      "content.js:3743"
     ],
     "vars": []
   },
@@ -1876,7 +1876,7 @@
     "key": "Inclus dans cet export · {when}",
     "en": "Included in this export · {when}",
     "where": [
-      "content.js:3867"
+      "content.js:3869"
     ],
     "vars": [
       "when"
@@ -1894,7 +1894,7 @@
     "key": "Installer Gomme",
     "en": "Get Gomme",
     "where": [
-      "content.js:2859"
+      "content.js:2861"
     ],
     "vars": []
   },
@@ -1918,7 +1918,7 @@
     "key": "Italique ({k})",
     "en": "Italic ({k})",
     "where": [
-      "content.js:1685"
+      "content.js:1687"
     ],
     "vars": [
       "k"
@@ -1928,7 +1928,7 @@
     "key": "La dernière version",
     "en": "The last version",
     "where": [
-      "content.js:3734"
+      "content.js:3736"
     ],
     "vars": []
   },
@@ -1945,7 +1945,7 @@
     "key": "La nouvelle langue s’applique au prochain chargement de la page.",
     "en": "The new language applies the next time this page is loaded.",
     "where": [
-      "content.js:3002"
+      "content.js:3004"
     ],
     "vars": []
   },
@@ -1969,7 +1969,7 @@
     "key": "Langue : {name}",
     "en": "Language: {name}",
     "where": [
-      "content.js:3848"
+      "content.js:3850"
     ],
     "vars": [
       "name"
@@ -1987,7 +1987,7 @@
     "key": "Le dossier n’a pas été trouvé",
     "en": "Folder not found",
     "where": [
-      "content.js:2253"
+      "content.js:2255"
     ],
     "vars": []
   },
@@ -1995,7 +1995,7 @@
     "key": "le fichier a été modifié depuis l’ouverture de cette page : rechargez-la ({k}) avant d’éditer",
     "en": "the file has changed since this page was opened: reload it ({k}) before editing",
     "where": [
-      "content.js:4284"
+      "content.js:4286"
     ],
     "vars": [
       "k"
@@ -2005,7 +2005,7 @@
     "key": "Le fichier exporté garde le texte d’origine : ces suggestions n’y seront pas, les commentaires non plus.",
     "en": "The exported file keeps the original text: these suggestions won’t be in it, and neither will comments.",
     "where": [
-      "content.js:2675"
+      "content.js:2677"
     ],
     "vars": [],
     "plural": "other",
@@ -2015,7 +2015,7 @@
     "key": "Le fichier exporté garde le texte d’origine : cette suggestion n’y sera pas, les commentaires non plus.",
     "en": "The exported file keeps the original text: this suggestion won’t be in it, and neither will comments.",
     "where": [
-      "content.js:2675"
+      "content.js:2677"
     ],
     "vars": [],
     "plural": "one",
@@ -2137,7 +2137,7 @@
     "key": "Ma dernière version",
     "en": "My last version",
     "where": [
-      "content.js:3733"
+      "content.js:3735"
     ],
     "vars": []
   },
@@ -2154,7 +2154,7 @@
     "key": "MAJUSCULES",
     "en": "UPPERCASE",
     "where": [
-      "content.js:1690"
+      "content.js:1692"
     ],
     "vars": []
   },
@@ -2162,7 +2162,7 @@
     "key": "Majuscules et minuscules",
     "en": "Change case",
     "where": [
-      "content.js:1689",
+      "content.js:1691",
       "settings.js:ACTIONS.case"
     ],
     "vars": []
@@ -2171,7 +2171,7 @@
     "key": "Masquer les résolus ({n})",
     "en": "Hide resolved ({n})",
     "where": [
-      "content.js:3870"
+      "content.js:3872"
     ],
     "vars": [
       "n"
@@ -2181,7 +2181,7 @@
     "key": "Mettre entre guillemets",
     "en": "Add quotes",
     "where": [
-      "content.js:1695",
+      "content.js:1697",
       "settings.js:ACTIONS.quotes"
     ],
     "vars": []
@@ -2190,7 +2190,7 @@
     "key": "minuscules",
     "en": "lowercase",
     "where": [
-      "content.js:1691"
+      "content.js:1693"
     ],
     "vars": []
   },
@@ -2206,7 +2206,7 @@
     "key": "Mode Commenter : le texte n’est pas modifiable. Sélectionnez un passage puis « Commenter » ({k}).",
     "en": "Comment mode: text is read-only. Select a passage, then “Comment” ({k}).",
     "where": [
-      "content.js:3453"
+      "content.js:3455"
     ],
     "vars": [
       "k"
@@ -2216,7 +2216,7 @@
     "key": "Modifié",
     "en": "Changed",
     "where": [
-      "content.js:3713",
+      "content.js:3715",
       "welcome.js:T.modified"
     ],
     "vars": []
@@ -2225,7 +2225,7 @@
     "key": "Modifiez le document ou",
     "en": "Edit the document or",
     "where": [
-      "content.js:3889"
+      "content.js:3891"
     ],
     "vars": []
   },
@@ -2261,7 +2261,7 @@
     "key": "Mots Capitalisés",
     "en": "Capitalized Words",
     "where": [
-      "content.js:1692"
+      "content.js:1694"
     ],
     "vars": []
   },
@@ -2269,7 +2269,7 @@
     "key": "Ne pas enregistrer",
     "en": "Don’t save",
     "where": [
-      "content.js:2563"
+      "content.js:2565"
     ],
     "vars": []
   },
@@ -2362,7 +2362,7 @@
     "key": "Paragraphe",
     "en": "Paragraph",
     "where": [
-      "content.js:1712"
+      "content.js:1714"
     ],
     "vars": []
   },
@@ -2378,8 +2378,8 @@
     "key": "Pas maintenant (télécharger une copie)",
     "en": "Not now (download a copy)",
     "where": [
-      "content.js:2203",
-      "content.js:2310"
+      "content.js:2205",
+      "content.js:2312"
     ],
     "vars": []
   },
@@ -2387,7 +2387,7 @@
     "key": "Passage supprimé",
     "en": "Passage deleted",
     "where": [
-      "content.js:3741"
+      "content.js:3743"
     ],
     "vars": []
   },
@@ -2403,7 +2403,7 @@
     "key": "passez en mode Commenter →",
     "en": "switch to Comment mode →",
     "where": [
-      "content.js:3889"
+      "content.js:3891"
     ],
     "vars": []
   },
@@ -2429,7 +2429,7 @@
     "key": "Plus d’actions",
     "en": "More actions",
     "where": [
-      "content.js:1725"
+      "content.js:1727"
     ],
     "vars": []
   },
@@ -2469,7 +2469,7 @@
     "key": "Quelqu’un a modifié ce fichier depuis que vous l’avez ouvert. Si vous enregistrez, cette autre version sera perdue.",
     "en": "Someone changed this file since you opened it. If you save, that other version will be lost.",
     "where": [
-      "content.js:2552"
+      "content.js:2554"
     ],
     "vars": []
   },
@@ -2477,7 +2477,7 @@
     "key": "Quelqu’un d’autre édite ce document",
     "en": "Someone else is editing this document",
     "where": [
-      "content.js:2561"
+      "content.js:2563"
     ],
     "vars": []
   },
@@ -2511,7 +2511,7 @@
     "key": "Rechercher sur le web",
     "en": "Search the web",
     "where": [
-      "content.js:1674"
+      "content.js:1676"
     ],
     "vars": []
   },
@@ -2535,7 +2535,7 @@
     "key": "Réessayer",
     "en": "Try again",
     "where": [
-      "content.js:2337"
+      "content.js:2339"
     ],
     "vars": []
   },
@@ -2543,7 +2543,7 @@
     "key": "Refuser les {n} suggestions ?",
     "en": "Reject all {n} suggestions?",
     "where": [
-      "content.js:4018"
+      "content.js:4020"
     ],
     "vars": [
       "n"
@@ -2553,7 +2553,7 @@
     "key": "Réglages",
     "en": "Settings",
     "where": [
-      "content.js:3854",
+      "content.js:3856",
       "options.js:T.settings"
     ],
     "vars": []
@@ -2588,7 +2588,7 @@
     "key": "Réglages indisponibles : rechargez la page",
     "en": "Settings unavailable: reload the page",
     "where": [
-      "content.js:3822"
+      "content.js:3824"
     ],
     "vars": []
   },
@@ -2628,7 +2628,7 @@
     "key": "Relu avec Gomme, l’extension Chrome pour commenter et éditer du HTML.",
     "en": "Reviewed with Gomme, the Chrome extension to comment and edit HTML.",
     "where": [
-      "content.js:2859"
+      "content.js:2861"
     ],
     "vars": []
   },
@@ -2636,7 +2636,7 @@
     "key": "Remplacer par ma version",
     "en": "Replace with my version",
     "where": [
-      "content.js:2553"
+      "content.js:2555"
     ],
     "vars": []
   },
@@ -2644,8 +2644,8 @@
     "key": "Répondre",
     "en": "Reply",
     "where": [
-      "content.js:3747",
       "content.js:3749",
+      "content.js:3751",
       "welcome.js:T.reply"
     ],
     "vars": []
@@ -2654,7 +2654,7 @@
     "key": "Répondre… ({k} pour envoyer)",
     "en": "Reply… ({k} to send)",
     "where": [
-      "content.js:3746"
+      "content.js:3748"
     ],
     "vars": [
       "k"
@@ -2664,7 +2664,7 @@
     "key": "Résoudre",
     "en": "Resolve",
     "where": [
-      "content.js:3749"
+      "content.js:3751"
     ],
     "vars": []
   },
@@ -2672,7 +2672,7 @@
     "key": "Restaurer",
     "en": "Restore",
     "where": [
-      "content.js:3720",
+      "content.js:3722",
       "welcome.js:T.reject"
     ],
     "vars": []
@@ -2697,7 +2697,7 @@
     "key": "Retirer tous les espaces",
     "en": "Remove all spaces",
     "where": [
-      "content.js:1702",
+      "content.js:1704",
       "settings.js:ACTIONS.despace"
     ],
     "vars": []
@@ -2706,7 +2706,7 @@
     "key": "Retirer toute mise en forme (gras, liens, surlignage…)",
     "en": "Remove all formatting (bold, links, highlights…)",
     "where": [
-      "content.js:1700"
+      "content.js:1702"
     ],
     "vars": []
   },
@@ -2714,7 +2714,7 @@
     "key": "Retour (↑)",
     "en": "Back (↑)",
     "where": [
-      "content.js:1773"
+      "content.js:1775"
     ],
     "vars": []
   },
@@ -2722,7 +2722,7 @@
     "key": "Revenir à la suggestion",
     "en": "Back to the suggestion",
     "where": [
-      "content.js:2677"
+      "content.js:2679"
     ],
     "vars": [],
     "plural": "one",
@@ -2732,7 +2732,7 @@
     "key": "Revenir aux suggestions",
     "en": "Back to suggestions",
     "where": [
-      "content.js:2677"
+      "content.js:2679"
     ],
     "vars": [],
     "plural": "other",
@@ -2767,7 +2767,7 @@
     "key": "Rien à commenter dans cette sélection",
     "en": "Nothing to comment on in this selection",
     "where": [
-      "content.js:3593"
+      "content.js:3595"
     ],
     "vars": []
   },
@@ -2775,7 +2775,7 @@
     "key": "Rien n’a été enregistré.",
     "en": "Nothing was saved.",
     "where": [
-      "content.js:2565"
+      "content.js:2567"
     ],
     "vars": []
   },
@@ -2783,15 +2783,15 @@
     "key": "Rien n’a été enregistré. Rechargez la page pour voir la version du disque.",
     "en": "Nothing was saved. Reload the page to see the version on disk.",
     "where": [
-      "content.js:2555"
+      "content.js:2557"
     ],
     "vars": []
   },
   {
     "key": "Rien n’a été enregistré. Sur Mac, autorisez Chrome dans Réglages Système › Confidentialité et sécurité › Fichiers et dossiers, puis réessayez.",
-    "en": "Nothing was saved. On a Mac, allow Chrome in System Settings › Privacy & Security › Files and Folders, then try again.",
+    "en": "Nothing was saved. On a Mac, allow Chrome in System Settings › Privacy & Security › Files & Folders, then try again.",
     "where": [
-      "content.js:2244"
+      "content.js:2246"
     ],
     "vars": []
   },
@@ -2807,7 +2807,7 @@
     "key": "Rouvrir",
     "en": "Reopen",
     "where": [
-      "content.js:3749"
+      "content.js:3751"
     ],
     "vars": []
   },
@@ -2847,7 +2847,7 @@
     "key": "Sélectionnez d’abord le passage à commenter",
     "en": "Select the passage to comment on first",
     "where": [
-      "content.js:3585"
+      "content.js:3587"
     ],
     "vars": []
   },
@@ -2855,7 +2855,7 @@
     "key": "Sélectionnez d’abord le texte du lien",
     "en": "Select the link text first",
     "where": [
-      "content.js:1946"
+      "content.js:1948"
     ],
     "vars": []
   },
@@ -2871,7 +2871,7 @@
     "key": "Sélectionnez un passage pour le commenter ({k}).",
     "en": "Select a passage to comment on it ({k}).",
     "where": [
-      "content.js:3888"
+      "content.js:3890"
     ],
     "vars": [
       "k"
@@ -2881,7 +2881,7 @@
     "key": "Sélectionnez une image ou un passage, pas les deux",
     "en": "Select an image or a passage, not both",
     "where": [
-      "content.js:3581"
+      "content.js:3583"
     ],
     "vars": []
   },
@@ -2897,7 +2897,7 @@
     "key": "Si Chrome a refusé ce dossier (« fichiers système »), Gomme peut relier le fichier lui-même : « {name} ». Les nouvelles images seront alors intégrées au HTML.",
     "en": "If Chrome refused this folder (“system files”), Gomme can link the file itself: “{name}”. New images will then be stored in the HTML.",
     "where": [
-      "content.js:2225"
+      "content.js:2227"
     ],
     "vars": [
       "name"
@@ -2907,7 +2907,7 @@
     "key": "Si Chrome refuse aussi le fichier, il est rangé dans un dossier système (pièce jointe ouverte depuis Teams ou Outlook, par exemple). Enregistrez-le d’abord dans un dossier à vous, par exemple Documents › Gomme, puis rouvrez-le.",
     "en": "If Chrome refuses the file too, it’s stored in a system folder (an attachment opened from Teams or Outlook, for example). Save it to a folder of your own first, for example Documents › Gomme, then open it again.",
     "where": [
-      "content.js:2322"
+      "content.js:2324"
     ],
     "vars": []
   },
@@ -2950,7 +2950,7 @@
     "key": "Souligné ({k})",
     "en": "Underline ({k})",
     "where": [
-      "content.js:1686"
+      "content.js:1688"
     ],
     "vars": [
       "k"
@@ -2968,7 +2968,7 @@
     "key": "Supprimé",
     "en": "Removed",
     "where": [
-      "content.js:3713"
+      "content.js:3715"
     ],
     "vars": []
   },
@@ -2984,7 +2984,7 @@
     "key": "Supprimer ce commentaire ?",
     "en": "Delete this comment?",
     "where": [
-      "content.js:3684"
+      "content.js:3686"
     ],
     "vars": []
   },
@@ -2992,7 +2992,7 @@
     "key": "Supprimer ce commentaire et sa réponse ?",
     "en": "Delete this comment and its reply?",
     "where": [
-      "content.js:3685"
+      "content.js:3687"
     ],
     "vars": [],
     "plural": "one",
@@ -3002,7 +3002,7 @@
     "key": "Supprimer ce commentaire et ses {n} réponses ?",
     "en": "Delete this comment and its {n} replies?",
     "where": [
-      "content.js:3685"
+      "content.js:3687"
     ],
     "vars": [
       "n"
@@ -3022,7 +3022,7 @@
     "key": "Supprimer la discussion",
     "en": "Delete discussion",
     "where": [
-      "content.js:3750"
+      "content.js:3752"
     ],
     "vars": []
   },
@@ -3046,7 +3046,7 @@
     "key": "Supprimer la sélection",
     "en": "Delete selection",
     "where": [
-      "content.js:1703",
+      "content.js:1705",
       "settings.js:ACTIONS.del"
     ],
     "vars": []
@@ -3082,7 +3082,7 @@
     "key": "Surligner (ou retirer le surlignage)",
     "en": "Highlight (or remove highlight)",
     "where": [
-      "content.js:1687"
+      "content.js:1689"
     ],
     "vars": []
   },
@@ -3091,8 +3091,8 @@
     "en": "Table",
     "where": [
       "content.js:1247",
-      "content.js:3472",
-      "content.js:3473"
+      "content.js:3474",
+      "content.js:3475"
     ],
     "vars": []
   },
@@ -3100,7 +3100,7 @@
     "key": "Tableau supprimé",
     "en": "Table removed",
     "where": [
-      "content.js:3741"
+      "content.js:3743"
     ],
     "vars": []
   },
@@ -3135,11 +3135,11 @@
     "key": "Télécharger une copie",
     "en": "Download a copy",
     "where": [
-      "content.js:2245",
-      "content.js:2255",
-      "content.js:2263",
-      "content.js:2323",
-      "content.js:2337"
+      "content.js:2247",
+      "content.js:2257",
+      "content.js:2265",
+      "content.js:2325",
+      "content.js:2339"
     ],
     "vars": []
   },
@@ -3171,7 +3171,7 @@
     "key": "Titre 2",
     "en": "Heading 2",
     "where": [
-      "content.js:1712"
+      "content.js:1714"
     ],
     "vars": []
   },
@@ -3187,7 +3187,7 @@
     "key": "Titre 3",
     "en": "Heading 3",
     "where": [
-      "content.js:1712"
+      "content.js:1714"
     ],
     "vars": []
   },
@@ -3195,7 +3195,7 @@
     "key": "Tout accepter",
     "en": "Accept all",
     "where": [
-      "content.js:3877"
+      "content.js:3879"
     ],
     "vars": []
   },
@@ -3211,7 +3211,7 @@
     "key": "Tout refuser",
     "en": "Reject all",
     "where": [
-      "content.js:3877"
+      "content.js:3879"
     ],
     "vars": []
   },
@@ -3227,7 +3227,7 @@
     "key": "Tout valider",
     "en": "Accept all",
     "where": [
-      "content.js:3899"
+      "content.js:3901"
     ],
     "vars": []
   },
@@ -3244,7 +3244,7 @@
     "key": "Transformer en titre",
     "en": "Turn into heading",
     "where": [
-      "content.js:1711"
+      "content.js:1713"
     ],
     "vars": []
   },
@@ -3318,7 +3318,7 @@
     "key": "Valider",
     "en": "Accept",
     "where": [
-      "content.js:3720",
+      "content.js:3722",
       "welcome.js:T.accept"
     ],
     "vars": []
@@ -3335,7 +3335,7 @@
     "key": "Version à relire",
     "en": "Review copy",
     "where": [
-      "content.js:2840",
+      "content.js:2842",
       "content.js:505"
     ],
     "vars": []
@@ -3344,7 +3344,7 @@
     "key": "Version à relire enregistrée : « {name} » ({n} changement)",
     "en": "Review copy saved: “{name}” ({n} change)",
     "where": [
-      "content.js:2886"
+      "content.js:2888"
     ],
     "vars": [
       "name",
@@ -3357,7 +3357,7 @@
     "key": "Version à relire enregistrée : « {name} » ({n} changements)",
     "en": "Review copy saved: “{name}” ({n} changes)",
     "where": [
-      "content.js:2886"
+      "content.js:2888"
     ],
     "vars": [
       "name",
@@ -3378,7 +3378,7 @@
     "key": "Version propre enregistrée : « {name} »",
     "en": "Clean copy saved: “{name}”",
     "where": [
-      "content.js:2912"
+      "content.js:2914"
     ],
     "vars": [
       "name"
@@ -3404,7 +3404,7 @@
     "key": "Voir comment ça marche",
     "en": "See how it works",
     "where": [
-      "content.js:3890",
+      "content.js:3892",
       "options.js:T.tour"
     ],
     "vars": []
@@ -3413,7 +3413,7 @@
     "key": "Voir les résolus ({n})",
     "en": "Show resolved ({n})",
     "where": [
-      "content.js:3870"
+      "content.js:3872"
     ],
     "vars": [
       "n"
@@ -3423,8 +3423,8 @@
     "key": "Vos modifications seront enregistrées automatiquement.",
     "en": "Your changes will be saved automatically.",
     "where": [
-      "content.js:2202",
-      "content.js:2308"
+      "content.js:2204",
+      "content.js:2310"
     ],
     "vars": []
   },
@@ -3432,7 +3432,7 @@
     "key": "Votre commentaire… ({k} pour envoyer)",
     "en": "Your comment… ({k} to send)",
     "where": [
-      "content.js:3882"
+      "content.js:3884"
     ],
     "vars": [
       "k"
@@ -3442,7 +3442,7 @@
     "key": "Votre nom",
     "en": "Your name",
     "where": [
-      "content.js:3851",
+      "content.js:3853",
       "welcome.js:T.nameL"
     ],
     "vars": []
@@ -3459,7 +3459,7 @@
     "key": "Vous pourrez réessayer avec {k}.",
     "en": "You can try again with {k}.",
     "where": [
-      "content.js:2254"
+      "content.js:2256"
     ],
     "vars": [
       "k"
