@@ -1,0 +1,48 @@
+{
+  "title": "Gomme — kokeile sitä tällä luonnoksella",
+  "kicker_strong": "Gomme on asennettu.",
+  "kicker_text": "Napsauta työkalupalkin kuvaketta tai paina <kbd>⌥⇧G</kbd> avataksesi tarkistuspaneelin.",
+  "h1_old": "Toistemme töiden muokkaamista – hankalasti.",
+  "h1_new": "Toistemme töiden muokkaamista – yksinkertaisesti.",
+  "p1_old": "Siistinnäköisen HTML-raportin luominen kestää minuutin. Siinä on juuri ongelma. Aloimme hukkua pitkiin dokumentteihin. Noin 99 % niistä ei lueta koskaan toista kertaa. Liikaa yleistä täytetekstiä, hankalaa yhteitsyötä ja liian vähän tarkistuksia.",
+  "p1_new": "Siistinnäköisen HTML-raportin luominen kestää minuutin. Siinä on juuri ongelma. Aloimme hukkua pitkiin dokumentteihin. [[1]]Noin 99 % niistä ei lueta koskaan toista kertaa.[[/1]] Liikaa pitkäveteistä tekoälyjaaritusta, hankalaa yhteistyötä ja liian vähän tarkistuksia.",
+  "p2_old": "Sellaisen tarkistaminen tarkoittaa koko dokumentin maalaamista uusiksi, tokenien polttamista tai tai merkittyjen kuvakaappausten pudottamista kolelgan ketjuun. Teimme yksinkertaisen laajennuksen: avaa tiedosto, leikkaa turha pois, tee muutokset suoraan, jätä rehellinen huomautus ja lähetä yksi tiedosto takaisin.",
+  "p2_new": "Sellaisen tarkistaminen tarkoittaa koko dokumentin maalaamista uusiksi, tokenien polttamista tai merkittyjen kuvakaappausten pudottamista [[2]]kollegan ketjuun[[/2]]. Teimme yksinkertaisen laajennuksen: avaa tiedosto, leikkaa turha pois, tee muutokset suoraan, jätä rehellinen huomautus ja lähetä yksi tiedosto takaisin.",
+  "comment1": "Mistä 99 % tulee? Jos emme voi viitata lähteeseen, sanotaan ”suurin osa”.",
+  "comment2": "Nimeä ketju: Slack, Teams, sähköposti. Ihmiset tunnistavat itsensä siitä.",
+  "h2_edit": "Muokkaa suoraan sivulla.",
+  "p_edit": "Avaa <code>.html</code>-tiedosto tai verkkosivu. Napsauta Gommea. Kirjoita. Valitse teksti kommentoidaksesi, kysyäksesi tekoälyltä tai muotoillaksesi.",
+  "alt_select": "Lauseen valitseminen avaa palkin, jossa on kommentointi, tekoäly, haku, lihavointi, kursivointi, linkki ja muuta.",
+  "h2_send": "Lähetä yksi tiedosto.",
+  "li_review": "<strong>Tarkistusversio:</strong> muutokset ja kommentit. Aukeaa ilman Gommea.",
+  "li_clean": "<strong>Puhdas versio:</strong> ei seurattuja muutoksia. Valmis jaettavaksi.",
+  "p_send": "Kuvat ovat tiedoston sisällä. Ei pakattavaa, ei hukattavaa.",
+  "alt_export": "Vie HTML -valikko tarjoaa tarkistusversion ja puhtaan version.",
+  "h2_flow": "Näin tarkistus etenee.",
+  "flow_aria": "Näin tarkistus etenee: avaa tiedosto, muokkaa tai kommentoi, vie tarkistusversio, hyväksy tai palauta, lähetä puhdas versio",
+  "flow": [
+    [
+      "Avaa .html",
+      "tiedosto tai sivu"
+    ],
+    [
+      "Muokkaa",
+      "yksi kerrallaan"
+    ],
+    [
+      "Tarkistusversio",
+      "yksi tiedosto"
+    ],
+    [
+      "Hyväksy/palauta",
+      "sana sanalta"
+    ],
+    [
+      "Puhdas versio",
+      "ei seurantaa"
+    ]
+  ],
+  "h2_words": "Sanasi pysyvät sinun.",
+  "p_words": "Ei tiliä, ei palvelinta, ei reaaliaikaisia kursoreita kisaamassa ruudulla. Kun olet valmis, vie tarkistusversio – kollegasi voi avata sen ja muokata heti.",
+  "footer_guide": "Lue opas"
+}

@@ -43,7 +43,7 @@ async function launch({ headless = true } = {}) {
     try { await send('Browser.close'); } catch { /* déjà fermé */ }
     await new Promise((r) => setTimeout(r, 300));
     try { proc.kill(); } catch { /* idem */ }
-    fs.rmSync(profile, { recursive: true, force: true });
+    try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* profil jetable : tant pis s'il reste */ }
   };
   return { send, on, close, proc };
 }

@@ -1,0 +1,48 @@
+{
+  "title": "Gomme — try it on this draft",
+  "kicker_strong": "Gomme is installed.",
+  "kicker_text": "Click the icon in your toolbar or press <kbd>⌥⇧G</kbd> to open the review panel.",
+  "h1_old": "Editing each other’s work, the hard way.",
+  "h1_new": "Editing each other’s work, simply.",
+  "p1_old": "Generating a decent-looking HTML report takes a minute. That is also the problem. We started drowning in long forms. Around 99% of them are never read twice. Too much generic filler, complicated collaboradtion and not enough reviews.",
+  "p1_new": "Generating a decent-looking HTML report takes a minute. That is also the problem. We started drowning in long forms. [[1]]Around 99% of them are never read twice.[[/1]] Too much lengthy AI slop, complicated collaboration and not enough reviews.",
+  "p2_old": "Reviewing one means repainting the complete doc, burning tokens, or dropping annotated screenshots into into a collegues thread. We built a simple extension: open the file, cut the fluff, make direct edits, leave an honest note, and send one file back.",
+  "p2_new": "Reviewing one means repainting the complete doc, burning tokens, or dropping annotated screenshots into a [[2]]colleague’s thread[[/2]]. We built a simple extension: open the file, cut the fluff, make direct edits, leave an honest note, and send one file back.",
+  "comment1": "Where does 99% come from? If we can’t cite it, say “most”.",
+  "comment2": "Name the thread: Slack, Teams, email. People will see themselves in it.",
+  "h2_edit": "Edit right in the page.",
+  "p_edit": "Open an <code>.html</code> file or a web page. Click Gomme. Type. Select text to comment, ask an AI or format.",
+  "alt_select": "Selecting a sentence opens a bar with comment, AI, search, bold, italic, link and more.",
+  "h2_send": "Send one file.",
+  "li_review": "<strong>Review copy:</strong> changes and comments. Opens without Gomme.",
+  "li_clean": "<strong>Clean copy:</strong> nothing tracked. Ready to share.",
+  "p_send": "Images live inside the file. Nothing to zip, nothing to lose.",
+  "alt_export": "The Export HTML menu offers a review copy and a clean copy.",
+  "h2_flow": "How a review goes.",
+  "flow_aria": "How a review goes: Open file, Edit or comment, Export review copy, Accept or restore, Send clean copy",
+  "flow": [
+    [
+      "Open .html",
+      "local or web"
+    ],
+    [
+      "Edit & comment",
+      "one pen at a time"
+    ],
+    [
+      "Review copy",
+      "pass one file back"
+    ],
+    [
+      "Accept / restore",
+      "word by word"
+    ],
+    [
+      "Clean copy",
+      "nothing tracked"
+    ]
+  ],
+  "h2_words": "Your words stay yours.",
+  "p_words": "No account, no server, no real-time cursors racing across the screen. When you are done here, export a review copy—your colleague can open it and edit right away.",
+  "footer_guide": "Read the guide"
+}

@@ -1,0 +1,48 @@
+{
+  "title": "Gomme — preizkusite ga na tem osnutku",
+  "kicker_strong": "Gomme je nameščen.",
+  "kicker_text": "Kliknite ikono v orodni vrstici ali pritisnite <kbd>⌥⇧G</kbd>, da odprete podokno pregleda.",
+  "h1_old": "Drug drugemu urejamo besedila – zapleteno.",
+  "h1_new": "Drug drugemu urejamo besedila – preprosto.",
+  "p1_old": "Ustvarjanje spodobnega poročila HTML vzame minuto. In prav to je težava. Začeli smo se utapljati v dolgih dokumentih. Okoli 99 % jih nihče ne prebere dvakrat. Preveč splošnega polnila, zapletenega sodleovanja in premalo pregledov.",
+  "p1_new": "Ustvarjanje spodobnega poročila HTML vzame minuto. In prav to je težava. Začeli smo se utapljati v dolgih dokumentih. [[1]]Okoli 99 % jih nihče ne prebere dvakrat.[[/1]] Preveč dolgovezne UI navlake, zapletenega sodelovanja in premalo pregledov.",
+  "p2_old": "Pregled takega poročila pomeni prebarvanje celotnega dokumenta, kurjenje žetonov ali metanje posnetkov zaslona z opombami v v kolgeovo nit. Naredili smo preprosto razširitev: odprite datoteko, izrežite odvečno, urejajte neposredno, pustite iskreno opombo in pošljite nazaj eno datoteko.",
+  "p2_new": "Pregled takega poročila pomeni prebarvanje celotnega dokumenta, kurjenje žetonov ali metanje posnetkov zaslona z opombami v [[2]]kolegovo nit[[/2]]. Naredili smo preprosto razširitev: odprite datoteko, izrežite odvečno, urejajte neposredno, pustite iskreno opombo in pošljite nazaj eno datoteko.",
+  "comment1": "Od kod 99 %? Če ne moremo navesti vira, raje napišimo »večina«.",
+  "comment2": "Poimenujte nit: Slack, Teams, e-pošta. Ljudje se bodo prepoznali.",
+  "h2_edit": "Urejajte kar na strani.",
+  "p_edit": "Odprite datoteko <code>.html</code> ali spletno stran. Kliknite Gomme. Tipkajte. Izberite besedilo, da ga komentirate, vprašate UI ali oblikujete.",
+  "alt_select": "Ko izberete poved, se odpre vrstica s komentarjem, UI, iskanjem, krepkim, ležečim, povezavo in drugim.",
+  "h2_send": "Pošljite eno datoteko.",
+  "li_review": "<strong>Različica za pregled:</strong> spremembe in komentarji. Odpre se tudi brez Gomme.",
+  "li_clean": "<strong>Čista različica:</strong> brez sledenih sprememb. Pripravljena za deljenje.",
+  "p_send": "Slike so v datoteki. Nič za pakiranje, nič za izgubo.",
+  "alt_export": "Meni Izvozi HTML ponuja različico za pregled in čisto različico.",
+  "h2_flow": "Kako poteka pregled.",
+  "flow_aria": "Kako poteka pregled: odprite datoteko, uredite ali komentirajte, izvozite različico za pregled, sprejmite ali obnovite, pošljite čisto različico",
+  "flow": [
+    [
+      "Odpri .html",
+      "z diska ali spleta"
+    ],
+    [
+      "Uredi",
+      "s komentarji"
+    ],
+    [
+      "Za pregled",
+      "ena datoteka nazaj"
+    ],
+    [
+      "Sprejmi/obnovi",
+      "beseda za besedo"
+    ],
+    [
+      "Čista različica",
+      "brez sledenja"
+    ]
+  ],
+  "h2_words": "Vaše besede ostanejo vaše.",
+  "p_words": "Brez računa, brez strežnika, brez kazalcev v živo, ki bi dirjali po zaslonu. Ko končate, izvozite različico za pregled – vaš kolega jo bo odprl in takoj urejal.",
+  "footer_guide": "Preberite vodnik"
+}

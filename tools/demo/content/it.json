@@ -1,0 +1,48 @@
+{
+  "title": "Gomme — provala su questa bozza",
+  "kicker_strong": "Gomme è installata.",
+  "kicker_text": "Clicca sull’icona nella barra degli strumenti o premi <kbd>⌥⇧G</kbd> per aprire il pannello Revisione.",
+  "h1_old": "Rivedere il lavoro altrui, a fatica.",
+  "h1_new": "Rivedere il lavoro altrui, con semplicità.",
+  "p1_old": "Generare un report HTML dall’aspetto decente richiede un minuto. Ed è proprio questo il problema. Abbiamo cominciato ad annegare in documenti lunghissimi. Circa il 99% di essi non viene riletto. Troppo riempitivo generico, colalborazione complicata e poche revisioni.",
+  "p1_new": "Generare un report HTML dall’aspetto decente richiede un minuto. Ed è proprio questo il problema. Abbiamo cominciato ad annegare in documenti lunghissimi. [[1]]Circa il 99% di essi non viene riletto.[[/1]] Troppo testo prolisso generato dall’IA, collaborazione complicata e poche revisioni.",
+  "p2_old": "Rivederne uno significa ridipingere l’intero documento, bruciare token o infilare screenshot annotati nel nel thread di un colelga. Abbiamo creato un’estensione semplice: apri il file, taglia il superfluo, modifica direttamente, lascia una nota sincera e rimanda indietro un solo file.",
+  "p2_new": "Rivederne uno significa ridipingere l’intero documento, bruciare token o infilare screenshot annotati nel [[2]]thread di un collega[[/2]]. Abbiamo creato un’estensione semplice: apri il file, taglia il superfluo, modifica direttamente, lascia una nota sincera e rimanda indietro un solo file.",
+  "comment1": "Da dove arriva il 99%? Se non possiamo citarlo, scriviamo «la maggior parte».",
+  "comment2": "Indica il thread: Slack, Teams, e-mail. Le persone si riconosceranno.",
+  "h2_edit": "Modifica direttamente nella pagina.",
+  "p_edit": "Apri un file <code>.html</code> o una pagina web. Clicca su Gomme. Scrivi. Seleziona del testo per commentare, chiedere all’IA o formattare.",
+  "alt_select": "Selezionando una frase si apre una barra con commento, IA, ricerca, grassetto, corsivo, link e altro.",
+  "h2_send": "Invia un solo file.",
+  "li_review": "<strong>Versione da rivedere:</strong> modifiche e commenti. Si apre anche senza Gomme.",
+  "li_clean": "<strong>Versione pulita:</strong> nessuna modifica tracciata. Pronta da condividere.",
+  "p_send": "Le immagini stanno dentro il file. Niente da comprimere, niente da perdere.",
+  "alt_export": "Il menu Esporta HTML offre una versione da rivedere e una versione pulita.",
+  "h2_flow": "Come procede una revisione.",
+  "flow_aria": "Come procede una revisione: apri il file, modifica o commenta, esporta la versione da rivedere, accetta o ripristina, invia la versione pulita",
+  "flow": [
+    [
+      "Apri .html",
+      "locale o web"
+    ],
+    [
+      "Modifica e commenta",
+      "uno alla volta"
+    ],
+    [
+      "Da rivedere",
+      "un solo file"
+    ],
+    [
+      "Accetta/ripristina",
+      "parola per parola"
+    ],
+    [
+      "Versione pulita",
+      "nessuna traccia"
+    ]
+  ],
+  "h2_words": "Le tue parole restano tue.",
+  "p_words": "Nessun account, nessun server, nessun cursore in tempo reale che sfreccia sullo schermo. Quando hai finito qui, esporta una versione da rivedere: il tuo collega potrà aprirla e modificarla subito.",
+  "footer_guide": "Leggi la guida"
+}

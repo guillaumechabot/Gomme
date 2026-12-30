@@ -1,0 +1,48 @@
+{
+  "title": "Gomme — proovige seda sellel mustandil",
+  "kicker_strong": "Gomme on paigaldatud.",
+  "kicker_text": "Klõpsake tööriistaribal ikooni või vajutage <kbd>⌥⇧G</kbd>, et avada läbivaatuspaneel.",
+  "h1_old": "Üksteise töö toimetamine, raske vaevaga.",
+  "h1_new": "Üksteise töö toimetamine, lihtsalt.",
+  "p1_old": "Korraliku väljanägemisega HTML-aruande loomine võtab minuti. Just see ongi probleem. Hakkasime uppuma pikkadesse dokumentidesse. Umbes 99% neist ei loeta kunagi teist korda. Liiga palju üldist täitesisu, keerulist koostöödd ja liiga vähe läbivaatusi.",
+  "p1_new": "Korraliku väljanägemisega HTML-aruande loomine võtab minuti. Just see ongi probleem. Hakkasime uppuma pikkadesse dokumentidesse. [[1]]Umbes 99% neist ei loeta kunagi teist korda.[[/1]] Liiga palju pikka AI-prahti, keerulist koostööd ja liiga vähe läbivaatusi.",
+  "p2_old": "Selle läbivaatamine tähendab kogu dokumendi ümberjoonistamist, tokenite põletamist või või märkustega ekraanipiltide saatmist kolleegi vestlsuesse. Ehitasime lihtsa laienduse: avate faili, lõikate liigse välja, teete otsemuudatusi, jätate ausa märkuse ja saadate ühe faili tagasi.",
+  "p2_new": "Selle läbivaatamine tähendab kogu dokumendi ümberjoonistamist, tokenite põletamist või märkustega ekraanipiltide saatmist [[2]]kolleegi vestlusesse[[/2]]. Ehitasime lihtsa laienduse: avate faili, lõikate liigse välja, teete otsemuudatusi, jätate ausa märkuse ja saadate ühe faili tagasi.",
+  "comment1": "Kust 99% pärineb? Kui me ei saa allikale viidata, kirjutame „enamik“.",
+  "comment2": "Nimetage vestlus: Slack, Teams, e-post. Inimesed tunnevad end selles ära.",
+  "h2_edit": "Muutke otse lehel.",
+  "p_edit": "Avage <code>.html</code>-fail või veebileht. Klõpsake Gomme ikooni. Kirjutage. Valige tekst, et kommenteerida, küsida AI-lt või vormindada.",
+  "alt_select": "Lause valimisel avaneb riba: kommentaar, AI, otsing, paks kiri, kursiiv, link ja muu.",
+  "h2_send": "Saatke üks fail.",
+  "li_review": "<strong>Läbivaatusversioon:</strong> muudatused ja kommentaarid. Avaneb ka ilma laiendita.",
+  "li_clean": "<strong>Puhas versioon:</strong> jälgitavaid muudatusi pole. Valmis jagamiseks.",
+  "p_send": "Pildid on failis sees. Pole midagi pakkida ega kaotada.",
+  "alt_export": "Menüü „Ekspordi HTML“ pakub läbivaatusversiooni ja puhast versiooni.",
+  "h2_flow": "Kuidas läbivaatus käib.",
+  "flow_aria": "Kuidas läbivaatus käib: faili avamine, muutmine või kommenteerimine, läbivaatusversiooni eksport, vastuvõtmine või taastamine, puhta versiooni saatmine",
+  "flow": [
+    [
+      "Ava .html",
+      "kohalik või veeb"
+    ],
+    [
+      "Muuda, kommenteeri",
+      "kordamööda"
+    ],
+    [
+      "Läbivaatuseks",
+      "üks fail tagasi"
+    ],
+    [
+      "Võta vastu/taasta",
+      "sõna haaval"
+    ],
+    [
+      "Puhas versioon",
+      "jälgimine puudub"
+    ]
+  ],
+  "h2_words": "Teie sõnad jäävad teie omaks.",
+  "p_words": "Ei mingit kontot, ei serverit, ei reaalajas kursoreid, mis ekraanil võidu jooksevad. Kui olete siin valmis, eksportige läbivaatusversioon — teie kolleeg saab selle avada ja kohe muuta.",
+  "footer_guide": "Lugege juhendit"
+}

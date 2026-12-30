@@ -10,6 +10,9 @@ const fileAccess = () => chrome.extension.isAllowedFileSchemeAccess();
 // À l'installation : la page de démo en ligne (docs/demo du dépôt), une version à relire où l'on clique sur Gomme tout de suite.
 // La présentation (welcome.html) ne s'ouvre plus à l'installation.
 const DEMO_URL = 'https://guillaumechabot.github.io/Gomme/demo/';
+// Démo traduite (docs/demo/<code>/) dans la langue du navigateur quand elle existe, sinon l'anglaise (docs/demo/).
+const DEMO_LANGS = new Set(['bg', 'cs', 'da', 'de', 'el', 'es', 'et', 'fi', 'fr', 'ga', 'hr', 'hu', 'it', 'lt', 'lv', 'mt', 'nl', 'pl', 'pt', 'ro', 'sk', 'sl', 'sv']);
+const demoUrl = () => { const c = globalThis.LHE_I18N ? LHE_I18N.browserLang() : 'en'; return DEMO_URL + (DEMO_LANGS.has(c) ? c + '/' : ''); };
 // Présentation (welcome.html) : depuis les réglages et le panneau Revue (« Comment ça marche »).
 // Ouverte avec ?tab=, elle ramène à cet onglet à la fin, édition active et panneau Revue ouvert.
 // État de la revue par onglet, signalé par l'éditeur : { open: éléments ouverts, editing }.
@@ -69,7 +72,7 @@ chrome.runtime.onInstalled.addListener(async ({ reason }) => {
     chrome.contextMenus.create({ id: 'lhe-review', title: chrome.i18n.getMessage('menuReview'), contexts: ['action'] });
     chrome.contextMenus.create({ id: 'lhe-settings', title: chrome.i18n.getMessage('menuSettings'), contexts: ['action'] });
   });
-  if (reason === 'install') chrome.tabs.create({ url: DEMO_URL });
+  if (reason === 'install') chrome.tabs.create({ url: demoUrl() });
 });
 
 chrome.contextMenus.onClicked.addListener((info, tab) => {

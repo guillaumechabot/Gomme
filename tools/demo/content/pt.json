@@ -1,0 +1,48 @@
+{
+  "title": "Gomme — experimente-o neste rascunho",
+  "kicker_strong": "O Gomme está instalado.",
+  "kicker_text": "Clique no ícone na sua barra de ferramentas ou prima <kbd>⌥⇧G</kbd> para abrir o painel de revisão.",
+  "h1_old": "Rever o trabalho dos outros, da maneira difícil.",
+  "h1_new": "Rever o trabalho dos outros, sem complicações.",
+  "p1_old": "Gerar um relatório HTML com bom aspeto demora um minuto. É também esse o problema. Começámos a afogar-nos em documentos longos. Cerca de 99 % deles nunca são lidos duas vezes. Demasiado enchimento genérico, colabroação complicada e poucas revisões.",
+  "p1_new": "Gerar um relatório HTML com bom aspeto demora um minuto. É também esse o problema. Começámos a afogar-nos em documentos longos. [[1]]Cerca de 99 % deles nunca são lidos duas vezes.[[/1]] Demasiado palavreado de IA interminável, colaboração complicada e poucas revisões.",
+  "p2_old": "Rever um deles significa repintar o documento inteiro, gastar tokens ou largar capturas de ecrã anotadas na na conversa de um colgea. Criámos uma extensão simples: abra o ficheiro, corte o supérfluo, edite diretamente, deixe uma nota sincera e devolva um único ficheiro.",
+  "p2_new": "Rever um deles significa repintar o documento inteiro, gastar tokens ou largar capturas de ecrã anotadas na [[2]]conversa de um colega[[/2]]. Criámos uma extensão simples: abra o ficheiro, corte o supérfluo, edite diretamente, deixe uma nota sincera e devolva um único ficheiro.",
+  "comment1": "De onde vêm os 99 %? Se não tivermos fonte, digamos «a maioria».",
+  "comment2": "Nomeie a conversa: Slack, Teams, e-mail. As pessoas vão reconhecer-se.",
+  "h2_edit": "Edite diretamente na página.",
+  "p_edit": "Abra um ficheiro <code>.html</code> ou uma página web. Clique em Gomme. Escreva. Selecione texto para comentar, pedir à IA ou formatar.",
+  "alt_select": "Ao selecionar uma frase, abre-se uma barra com comentar, IA, pesquisa, negrito, itálico, ligação e mais.",
+  "h2_send": "Envie um só ficheiro.",
+  "li_review": "<strong>Versão para rever:</strong> alterações e comentários. Abre-se sem o Gomme.",
+  "li_clean": "<strong>Versão limpa:</strong> nada registado. Pronta a partilhar.",
+  "p_send": "As imagens ficam dentro do ficheiro. Nada para comprimir, nada para perder.",
+  "alt_export": "O menu Exportar HTML oferece uma versão para rever e uma versão limpa.",
+  "h2_flow": "Como decorre uma revisão.",
+  "flow_aria": "Como decorre uma revisão: abrir o ficheiro, editar ou comentar, exportar a versão para rever, aceitar ou restaurar, enviar a versão limpa",
+  "flow": [
+    [
+      "Abrir .html",
+      "local ou web"
+    ],
+    [
+      "Editar e comentar",
+      "uma de cada vez"
+    ],
+    [
+      "Para rever",
+      "um só ficheiro"
+    ],
+    [
+      "Aceitar/restaurar",
+      "palavra a palavra"
+    ],
+    [
+      "Versão limpa",
+      "nada registado"
+    ]
+  ],
+  "h2_words": "As suas palavras continuam suas.",
+  "p_words": "Sem conta, sem servidor, sem cursores em tempo real a correr pelo ecrã. Quando terminar aqui, exporte uma versão para rever: o seu colega pode abri-la e editá-la de imediato.",
+  "footer_guide": "Ler o guia"
+}

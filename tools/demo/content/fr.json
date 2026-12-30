@@ -1,0 +1,48 @@
+{
+  "title": "Gomme — essayez-le sur ce brouillon",
+  "kicker_strong": "Gomme est installé.",
+  "kicker_text": "Cliquez sur l’icône dans votre barre d’outils ou appuyez sur <kbd>⌥⇧G</kbd> pour ouvrir le panneau Revue.",
+  "h1_old": "Relire le travail des autres, à la dure.",
+  "h1_new": "Relire le travail des autres, simplement.",
+  "p1_old": "Générer un rapport HTML présentable prend une minute. C’est aussi le problème. Nous avons fini par crouler sous des documents à rallonge. Environ 99 % d’entre eux ne sont jamais lus deux fois. Trop de blabla générique, une colalboration compliquée et pas assez de relectures.",
+  "p1_new": "Générer un rapport HTML présentable prend une minute. C’est aussi le problème. Nous avons fini par crouler sous des documents à rallonge. [[1]]Environ 99 % d’entre eux ne sont jamais lus deux fois.[[/1]] Trop de pavés d’IA indigestes, une collaboration compliquée et pas assez de relectures.",
+  "p2_old": "Relire l’un d’eux, c’est tout repeindre, brûler des jetons, ou glisser des captures annotées dans dans le fil d’un colègue. Nous avons créé une extension simple : ouvrez le fichier, coupez le superflu, modifiez directement, laissez une note franche et renvoyez un seul fichier.",
+  "p2_new": "Relire l’un d’eux, c’est tout repeindre, brûler des jetons, ou glisser des captures annotées dans [[2]]le fil d’un collègue[[/2]]. Nous avons créé une extension simple : ouvrez le fichier, coupez le superflu, modifiez directement, laissez une note franche et renvoyez un seul fichier.",
+  "comment1": "D’où vient ce 99 % ? Sans source, écrivons « la plupart ».",
+  "comment2": "Citez les outils : Slack, Teams, e-mail. Les gens s’y reconnaîtront.",
+  "h2_edit": "Modifiez directement dans la page.",
+  "p_edit": "Ouvrez un fichier <code>.html</code> ou une page web. Cliquez sur Gomme. Tapez. Sélectionnez du texte pour commenter, demander à l’IA ou mettre en forme.",
+  "alt_select": "Sélectionner une phrase ouvre une barre avec commentaire, IA, recherche, gras, italique, lien et plus.",
+  "h2_send": "Envoyez un seul fichier.",
+  "li_review": "<strong>Version à relire :</strong> modifications et commentaires. S’ouvre sans Gomme.",
+  "li_clean": "<strong>Version propre :</strong> plus aucune marque de révision. Prête à partager.",
+  "p_send": "Les images sont dans le fichier. Rien à compresser, rien à perdre.",
+  "alt_export": "Le menu Exporter HTML propose une version à relire et une version propre.",
+  "h2_flow": "Le déroulé d’une relecture.",
+  "flow_aria": "Le déroulé d’une relecture : ouvrir le fichier, modifier ou commenter, exporter la version à relire, valider ou restaurer, envoyer la version propre",
+  "flow": [
+    [
+      "Ouvrir .html",
+      "local ou web"
+    ],
+    [
+      "Modifier/commenter",
+      "un stylo à la fois"
+    ],
+    [
+      "Version à relire",
+      "un seul fichier"
+    ],
+    [
+      "Valider/restaurer",
+      "mot par mot"
+    ],
+    [
+      "Version propre",
+      "sans marques"
+    ]
+  ],
+  "h2_words": "Vos mots restent à vous.",
+  "p_words": "Pas de compte, pas de serveur, pas de curseurs en temps réel qui se courent après. Quand vous avez terminé ici, exportez une version à relire : votre collègue pourra l’ouvrir et la modifier tout de suite.",
+  "footer_guide": "Lire le guide"
+}

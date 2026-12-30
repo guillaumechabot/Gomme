@@ -1,0 +1,48 @@
+{
+  "title": "Gomme — Probieren Sie es an diesem Entwurf aus",
+  "kicker_strong": "Gomme ist installiert.",
+  "kicker_text": "Klicken Sie auf das Symbol in Ihrer Symbolleiste oder drücken Sie <kbd>⌥⇧G</kbd>, um den Bereich Überprüfung zu öffnen.",
+  "h1_old": "Die Arbeit anderer überarbeiten, auf die harte Tour.",
+  "h1_new": "Die Arbeit anderer überarbeiten, ganz einfach.",
+  "p1_old": "Einen ansehnlichen HTML-Bericht zu erzeugen dauert eine Minute. Das ist auch das Problem. Wir ertranken in langen Dokumenten. Rund 99 % davon werden nie ein zweites Mal gelesen. Zu viel generisches Blabla, komplizierte Zusammenarbiet und zu wenige Überprüfungen.",
+  "p1_new": "Einen ansehnlichen HTML-Bericht zu erzeugen dauert eine Minute. Das ist auch das Problem. Wir ertranken in langen Dokumenten. [[1]]Rund 99 % davon werden nie ein zweites Mal gelesen.[[/1]] Zu viel ausuferndes KI-Geschwafel, komplizierte Zusammenarbeit und zu wenige Überprüfungen.",
+  "p2_old": "Einen davon zu prüfen heißt, das komplette Dokument neu generieren zu lassen, Tokens zu verbrennen oder kommentierte Screenshots in in den Thread eines Kolegen zu werfen. Wir haben eine einfache Erweiterung gebaut: Datei öffnen, Überflüssiges streichen, direkt bearbeiten, eine ehrliche Notiz hinterlassen und eine einzige Datei zurückschicken.",
+  "p2_new": "Einen davon zu prüfen heißt, das komplette Dokument neu generieren zu lassen, Tokens zu verbrennen oder kommentierte Screenshots in den [[2]]Thread eines Kollegen[[/2]] zu werfen. Wir haben eine einfache Erweiterung gebaut: Datei öffnen, Überflüssiges streichen, direkt bearbeiten, eine ehrliche Notiz hinterlassen und eine einzige Datei zurückschicken.",
+  "comment1": "Woher stammen die 99 %? Wenn wir es nicht belegen können, schreiben wir „die meisten“.",
+  "comment2": "Nennen Sie den Thread: Slack, Teams, E-Mail. Da erkennen sich die Leute wieder.",
+  "h2_edit": "Direkt auf der Seite bearbeiten.",
+  "p_edit": "Öffnen Sie eine <code>.html</code>-Datei oder eine Webseite. Klicken Sie auf Gomme. Tippen Sie. Markieren Sie Text, um zu kommentieren, eine KI zu fragen oder zu formatieren.",
+  "alt_select": "Beim Markieren eines Satzes erscheint eine Leiste mit Kommentar, KI, Suche, Fett, Kursiv, Link und mehr.",
+  "h2_send": "Eine Datei senden.",
+  "li_review": "<strong>Prüffassung:</strong> Änderungen und Kommentare. Öffnet sich auch ohne Gomme.",
+  "li_clean": "<strong>Bereinigte Fassung:</strong> keine Änderungsmarkierungen. Bereit zum Teilen.",
+  "p_send": "Bilder stecken in der Datei. Nichts zu zippen, nichts zu verlieren.",
+  "alt_export": "Das Menü HTML exportieren bietet eine Prüffassung und eine bereinigte Fassung.",
+  "h2_flow": "So läuft eine Überprüfung.",
+  "flow_aria": "So läuft eine Überprüfung: Datei öffnen, bearbeiten oder kommentieren, Prüffassung exportieren, annehmen oder wiederherstellen, bereinigte Fassung senden",
+  "flow": [
+    [
+      "Datei öffnen",
+      "lokal oder Web"
+    ],
+    [
+      "Bearbeiten, kommentieren",
+      "immer nur einer"
+    ],
+    [
+      "Prüffassung",
+      "eine Datei zurück"
+    ],
+    [
+      "Annehmen/Wiederherstellen",
+      "Wort für Wort"
+    ],
+    [
+      "Bereinigte Fassung",
+      "ohne Markierungen"
+    ]
+  ],
+  "h2_words": "Ihre Worte bleiben Ihre eigenen.",
+  "p_words": "Kein Konto, kein Server, keine Echtzeit-Cursor, die über den Bildschirm jagen. Wenn Sie hier fertig sind, exportieren Sie eine Prüffassung – Ihr Kollege kann sie öffnen und sofort bearbeiten.",
+  "footer_guide": "Zur Anleitung"
+}

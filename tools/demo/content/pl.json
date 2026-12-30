@@ -1,0 +1,48 @@
+{
+  "title": "Gomme — wypróbuj na tym szkicu",
+  "kicker_strong": "Gomme jest zainstalowane.",
+  "kicker_text": "Kliknij ikonę na pasku narzędzi lub naciśnij <kbd>⌥⇧G</kbd>, aby otworzyć panel przeglądu.",
+  "h1_old": "Wzajemna edycja naszych prac – w pocie czoła.",
+  "h1_new": "Wzajemna edycja naszych prac – po prostu.",
+  "p1_old": "Wygenerowanie przyzwoitego raportu HTML zajmuje minutę. I właśnie w tym problem. Zaczęliśmy tonąć w długich dokumentach. Około 99% z nich nikt nie czyta po raz drugi. Za dużo ogólnikowego lania wody, skomplikowanej współrpacy i za mało przeglądów.",
+  "p1_new": "Wygenerowanie przyzwoitego raportu HTML zajmuje minutę. I właśnie w tym problem. Zaczęliśmy tonąć w długich dokumentach. [[1]]Około 99% z nich nikt nie czyta po raz drugi.[[/1]] Za dużo rozwlekłego AI-bełkotu, skomplikowanej współpracy i za mało przeglądów.",
+  "p2_old": "Przegląd takiego raportu oznacza przemalowywanie całego dokumentu, spalanie tokenów albo wrzucanie zrzutów ekranu z adnotacjami do do wątku kolgei. Stworzyliśmy proste rozszerzenie: otwórz plik, wytnij zbędne słowa, edytuj bezpośrednio, zostaw szczerą notatkę i odeślij jeden plik.",
+  "p2_new": "Przegląd takiego raportu oznacza przemalowywanie całego dokumentu, spalanie tokenów albo wrzucanie zrzutów ekranu z adnotacjami do [[2]]wątku kolegi[[/2]]. Stworzyliśmy proste rozszerzenie: otwórz plik, wytnij zbędne słowa, edytuj bezpośrednio, zostaw szczerą notatkę i odeślij jeden plik.",
+  "comment1": "Skąd te 99%? Jeśli nie możemy tego uzasadnić, napiszmy „większość”.",
+  "comment2": "Nazwij ten wątek: Slack, Teams, e-mail. Ludzie się w nim odnajdą.",
+  "h2_edit": "Edytuj prosto na stronie.",
+  "p_edit": "Otwórz plik <code>.html</code> lub stronę internetową. Kliknij Gomme. Pisz. Zaznacz tekst, by skomentować, zapytać AI lub sformatować.",
+  "alt_select": "Po zaznaczeniu zdania pojawia się pasek z komentarzem, AI, wyszukiwaniem, pogrubieniem, kursywą, linkiem i nie tylko.",
+  "h2_send": "Wyślij jeden plik.",
+  "li_review": "<strong>Wersja do przeglądu:</strong> zmiany i komentarze. Otwiera się bez Gomme.",
+  "li_clean": "<strong>Czysta wersja:</strong> bez śledzonych zmian. Gotowa do udostępnienia.",
+  "p_send": "Obrazy są wewnątrz pliku. Nic do pakowania, nic do zgubienia.",
+  "alt_export": "Menu Eksportuj HTML oferuje wersję do przeglądu i czystą wersję.",
+  "h2_flow": "Jak wygląda przegląd.",
+  "flow_aria": "Jak wygląda przegląd: otwórz plik, edytuj lub komentuj, wyeksportuj wersję do przeglądu, zaakceptuj lub przywróć, wyślij czystą wersję",
+  "flow": [
+    [
+      "Otwórz .html",
+      "z dysku lub sieci"
+    ],
+    [
+      "Edycja i uwagi",
+      "jedna osoba naraz"
+    ],
+    [
+      "Do przeglądu",
+      "jeden plik wraca"
+    ],
+    [
+      "Akceptuj/przywróć",
+      "słowo po słowie"
+    ],
+    [
+      "Czysta wersja",
+      "bez śledzenia"
+    ]
+  ],
+  "h2_words": "Twoje słowa zostają twoje.",
+  "p_words": "Bez konta, bez serwera, bez kursorów w czasie rzeczywistym ścigających się po ekranie. Gdy skończysz, wyeksportuj wersję do przeglądu – kolega lub koleżanka otworzy ją i od razu zacznie edytować.",
+  "footer_guide": "Przeczytaj przewodnik"
+}

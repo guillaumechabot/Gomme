@@ -1,0 +1,48 @@
+{
+  "title": "Gomme — prøv det på dette udkast",
+  "kicker_strong": "Gomme er installeret.",
+  "kicker_text": "Klik på ikonet på din værktøjslinje, eller tryk på <kbd>⌥⇧G</kbd> for at åbne gennemgangspanelet.",
+  "h1_old": "Redigere hinandens arbejde, på den hårde måde.",
+  "h1_new": "Redigere hinandens arbejde, nemt.",
+  "p1_old": "Det tager et minut at generere en pæn HTML-rapport. Det er også problemet. Vi begyndte at drukne i lange dokumenter. Cirka 99 % af dem bliver aldrig læst to gange. For meget generisk fyld, besværligt samarbjede og for få gennemgange.",
+  "p1_new": "Det tager et minut at generere en pæn HTML-rapport. Det er også problemet. Vi begyndte at drukne i lange dokumenter. [[1]]Cirka 99 % af dem bliver aldrig læst to gange.[[/1]] For meget ordrigt AI-vrøvl, besværligt samarbejde og for få gennemgange.",
+  "p2_old": "At gennemgå én betyder at male hele dokumentet om, brænde tokens eller smide annoterede skærmbilleder ind i i en kolelgas tråd. Vi har bygget en enkel udvidelse: åbn filen, skær det overflødige væk, redigér direkte, læg en ærlig note og send én fil tilbage.",
+  "p2_new": "At gennemgå én betyder at male hele dokumentet om, brænde tokens eller smide annoterede skærmbilleder ind i [[2]]en kollegas tråd[[/2]]. Vi har bygget en enkel udvidelse: åbn filen, skær det overflødige væk, redigér direkte, læg en ærlig note og send én fil tilbage.",
+  "comment1": "Hvor kommer 99 % fra? Hvis vi ikke har en kilde, så skriv »de fleste«.",
+  "comment2": "Nævn tråden: Slack, Teams, e-mail. Folk vil genkende sig selv.",
+  "h2_edit": "Redigér direkte på siden.",
+  "p_edit": "Åbn en <code>.html</code>-fil eller en webside. Klik på Gomme. Skriv. Markér tekst for at kommentere, spørge en AI eller formatere.",
+  "alt_select": "Når du markerer en sætning, åbnes der en bjælke med kommentar, AI, søg, fed, kursiv, link og mere.",
+  "h2_send": "Send én fil.",
+  "li_review": "<strong>Version til gennemgang:</strong> ændringer og kommentarer. Kan åbnes uden Gomme.",
+  "li_clean": "<strong>Ren version:</strong> intet sporet. Klar til deling.",
+  "p_send": "Billeder ligger i filen. Intet at zippe, intet at miste.",
+  "alt_export": "Menuen Eksportér HTML tilbyder en version til gennemgang og en ren version.",
+  "h2_flow": "Sådan forløber en gennemgang.",
+  "flow_aria": "Sådan forløber en gennemgang: åbn fil, redigér eller kommentér, eksportér version til gennemgang, acceptér eller gendan, send ren version",
+  "flow": [
+    [
+      "Åbn .html",
+      "lokal eller web"
+    ],
+    [
+      "Redigér, kommentér",
+      "én pen ad gangen"
+    ],
+    [
+      "Til gennemgang",
+      "én fil tilbage"
+    ],
+    [
+      "Acceptér/gendan",
+      "ord for ord"
+    ],
+    [
+      "Ren version",
+      "intet sporet"
+    ]
+  ],
+  "h2_words": "Dine ord forbliver dine.",
+  "p_words": "Ingen konto, ingen server, ingen realtidsmarkører, der render rundt på skærmen. Når du er færdig her, eksportér en version til gennemgang – din kollega kan åbne den og redigere med det samme.",
+  "footer_guide": "Læs vejledningen"
+}

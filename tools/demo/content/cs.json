@@ -1,0 +1,48 @@
+{
+  "title": "Gomme — vyzkoušejte si to na tomto konceptu",
+  "kicker_strong": "Gomme je nainstalováno.",
+  "kicker_text": "Klikněte na ikonu na panelu nástrojů nebo stiskněte <kbd>⌥⇧G</kbd> a otevřete panel revize.",
+  "h1_old": "Upravujeme si navzájem práci složitě.",
+  "h1_new": "Upravujeme si navzájem práci jednoduše.",
+  "p1_old": "Vygenerovat hezky vypadající HTML report zabere minutu. A to je právě ten problém. Začali jsme se topit v dlouhých dokumentech. Asi 99 % z nich si nikdo nepřečte dvakrát. Příliš mnoho obecné vaty, složité spolurpáce a málo revizí.",
+  "p1_new": "Vygenerovat hezky vypadající HTML report zabere minutu. A to je právě ten problém. Začali jsme se topit v dlouhých dokumentech. [[1]]Asi 99 % z nich si nikdo nepřečte dvakrát.[[/1]] Příliš mnoho zdlouhavého AI balastu, složité spolupráce a málo revizí.",
+  "p2_old": "Revize takového reportu znamená překreslovat celý dokument, pálit tokeny nebo házet snímky obrazovky s poznámkami do do koelgova vlákna. Vytvořili jsme jednoduché rozšíření: otevřete soubor, vystřihněte zbytečnosti, upravujte přímo, nechte upřímnou poznámku a pošlete zpět jediný soubor.",
+  "p2_new": "Revize takového reportu znamená překreslovat celý dokument, pálit tokeny nebo házet snímky obrazovky s poznámkami do [[2]]kolegova vlákna[[/2]]. Vytvořili jsme jednoduché rozšíření: otevřete soubor, vystřihněte zbytečnosti, upravujte přímo, nechte upřímnou poznámku a pošlete zpět jediný soubor.",
+  "comment1": "Odkud je těch 99 %? Pokud to nemůžeme doložit, napišme „většina“.",
+  "comment2": "Pojmenujte to vlákno: Slack, Teams, e-mail. Lidé se v tom poznají.",
+  "h2_edit": "Upravujte přímo na stránce.",
+  "p_edit": "Otevřete soubor <code>.html</code> nebo webovou stránku. Klikněte na Gomme. Pište. Označením textu ho okomentujete, zeptáte se AI nebo naformátujete.",
+  "alt_select": "Po označení věty se otevře lišta s komentářem, AI, hledáním, tučným písmem, kurzívou, odkazem a dalšími funkcemi.",
+  "h2_send": "Pošlete jediný soubor.",
+  "li_review": "<strong>Verze ke kontrole:</strong> změny a komentáře. Otevře se i bez Gomme.",
+  "li_clean": "<strong>Čistá verze:</strong> žádné sledované změny. Připravená ke sdílení.",
+  "p_send": "Obrázky jsou uvnitř souboru. Nic k zabalení, nic ke ztracení.",
+  "alt_export": "Nabídka Exportovat HTML nabízí verzi ke kontrole a čistou verzi.",
+  "h2_flow": "Jak probíhá revize.",
+  "flow_aria": "Jak probíhá revize: otevřít soubor, upravit nebo komentovat, exportovat verzi ke kontrole, přijmout nebo obnovit, poslat čistou verzi",
+  "flow": [
+    [
+      "Otevřít .html",
+      "místní i webový"
+    ],
+    [
+      "Upravit",
+      "s komentáři"
+    ],
+    [
+      "Ke kontrole",
+      "jeden soubor zpět"
+    ],
+    [
+      "Přijmout/obnovit",
+      "slovo po slovu"
+    ],
+    [
+      "Čistá verze",
+      "beze sledování"
+    ]
+  ],
+  "h2_words": "Vaše slova zůstávají vaše.",
+  "p_words": "Žádný účet, žádný server, žádné kurzory v reálném čase, které by se honily po obrazovce. Až skončíte, exportujte verzi ke kontrole – váš kolega ji otevře a může hned upravovat.",
+  "footer_guide": "Přečtěte si průvodce"
+}

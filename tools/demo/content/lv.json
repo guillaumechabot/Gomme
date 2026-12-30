@@ -1,0 +1,48 @@
+{
+  "title": "Gomme — izmēģiniet šajā melnrakstā",
+  "kicker_strong": "Gomme ir instalēts.",
+  "kicker_text": "Noklikšķiniet uz ikonas rīkjoslā vai nospiediet <kbd>⌥⇧G</kbd>, lai atvērtu pārskata paneli.",
+  "h1_old": "Cits cita darba rediģēšana – ar mokām.",
+  "h1_new": "Cits cita darba rediģēšana – vienkārši.",
+  "p1_old": "Glīta HTML atskaites ģenerēšana aizņem minūti. Tā ir arī problēma. Mēs sākām slīkt garos dokumentos. Aptuveni 99% no tiem nekad netiek lasīti otrreiz. Pārāk daudz vispārīgu frāžu, sarežģītas sadarbbības un par maz pārskatu.",
+  "p1_new": "Glīta HTML atskaites ģenerēšana aizņem minūti. Tā ir arī problēma. Mēs sākām slīkt garos dokumentos. [[1]]Aptuveni 99% no tiem nekad netiek lasīti otrreiz.[[/1]] Pārāk daudz garu MI blēņu, sarežģītas sadarbības un par maz pārskatu.",
+  "p2_old": "Tās pārskatīšana nozīmē pārzīmēt visu dokumentu, tērēt tokenus vai vai mest anotētus ekrānuzņēmumus kolēģa pavidenā. Mēs izveidojām vienkāršu paplašinājumu: atverat failu, izgriežat lieko, veicat labojumus tieši tekstā, atstājat godīgu piezīmi un nosūtāt atpakaļ vienu failu.",
+  "p2_new": "Tās pārskatīšana nozīmē pārzīmēt visu dokumentu, tērēt tokenus vai mest anotētus ekrānuzņēmumus [[2]]kolēģa pavedienā[[/2]]. Mēs izveidojām vienkāršu paplašinājumu: atverat failu, izgriežat lieko, veicat labojumus tieši tekstā, atstājat godīgu piezīmi un nosūtāt atpakaļ vienu failu.",
+  "comment1": "No kurienes ir 99%? Ja nevaram norādīt avotu, rakstīsim „vairums“.",
+  "comment2": "Nosauciet pavedienu: Slack, Teams, e-pasts. Cilvēki tajā sevi atpazīs.",
+  "h2_edit": "Rediģējiet tieši lapā.",
+  "p_edit": "Atveriet <code>.html</code> failu vai tīmekļa lapu. Noklikšķiniet uz Gomme. Rakstiet. Atlasiet tekstu, lai komentētu, jautātu MI vai formatētu.",
+  "alt_select": "Atlasot teikumu, parādās josla ar komentāru, MI, meklēšanu, treknrakstu, slīprakstu, saiti un citām iespējām.",
+  "h2_send": "Nosūtiet vienu failu.",
+  "li_review": "<strong>Pārskata versija:</strong> izmaiņas un komentāri. Atveras bez Gomme.",
+  "li_clean": "<strong>Tīrā versija:</strong> nekas netiek izsekots. Gatava kopīgošanai.",
+  "p_send": "Attēli atrodas failā. Nekas nav jāarhivē, nekas nepazūd.",
+  "alt_export": "Izvēlne „Eksportēt HTML“ piedāvā pārskata versiju un tīro versiju.",
+  "h2_flow": "Kā norit pārskatīšana.",
+  "flow_aria": "Kā norit pārskatīšana: faila atvēršana, rediģēšana vai komentēšana, pārskata versijas eksports, pieņemšana vai atjaunošana, tīrās versijas nosūtīšana",
+  "flow": [
+    [
+      "Atvērt .html",
+      "lokāli vai tīmeklī"
+    ],
+    [
+      "Rediģēt, komentēt",
+      "pēc kārtas"
+    ],
+    [
+      "Pārskata versija",
+      "viens fails atpakaļ"
+    ],
+    [
+      "Pieņemt/atjaunot",
+      "vārdu pa vārdam"
+    ],
+    [
+      "Tīrā versija",
+      "nekas neizsekots"
+    ]
+  ],
+  "h2_words": "Jūsu vārdi paliek jūsu.",
+  "p_words": "Bez konta, bez servera, bez reāllaika kursoriem, kas skraida pa ekrānu. Kad šeit esat pabeiguši, eksportējiet pārskata versiju — jūsu kolēģis to var atvērt un uzreiz rediģēt.",
+  "footer_guide": "Lasiet pamācību"
+}

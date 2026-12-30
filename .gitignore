@@ -5,3 +5,5 @@ store/dist/
 tools/i18n/report/
 # Visuels du store par langue : générés en local (store/visuals/make.js), pas publiés
 store/screenshots/*/
+# Animations de la démo : refaites par tools/demo/record.js, déjà intégrées dans docs/demo/<code>/
+tools/demo/images/

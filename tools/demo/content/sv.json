@@ -1,0 +1,48 @@
+{
+  "title": "Gomme — prova det på det här utkastet",
+  "kicker_strong": "Gomme är installerat.",
+  "kicker_text": "Klicka på ikonen i verktygsfältet eller tryck på <kbd>⌥⇧G</kbd> för att öppna granskningspanelen.",
+  "h1_old": "Redigera varandras arbete, på det svåra sättet.",
+  "h1_new": "Redigera varandras arbete, enkelt.",
+  "p1_old": "Att generera en hyfsat snygg HTML-rapport tar en minut. Det är också problemet. Vi började drunkna i långa dokument. Ungefär 99 % av dem läses aldrig två gånger. Alldeles för mycket generiskt fyllnadsmaterial, krångligt samabrete och för få granskningar.",
+  "p1_new": "Att generera en hyfsat snygg HTML-rapport tar en minut. Det är också problemet. Vi började drunkna i långa dokument. [[1]]Ungefär 99 % av dem läses aldrig två gånger.[[/1]] Alldeles för mycket långrandig AI-sörja, krångligt samarbete och för få granskningar.",
+  "p2_old": "Att granska ett sådant betyder att måla om hela dokumentet, bränna tokens eller slänga in kommenterade skärmdumpar i i en kolelgas tråd. Vi byggde ett enkelt tillägg: öppna filen, stryk det överflödiga, redigera direkt, lämna en ärlig anteckning och skicka tillbaka en enda fil.",
+  "p2_new": "Att granska ett sådant betyder att måla om hela dokumentet, bränna tokens eller slänga in kommenterade skärmdumpar i [[2]]en kollegas tråd[[/2]]. Vi byggde ett enkelt tillägg: öppna filen, stryk det överflödiga, redigera direkt, lämna en ärlig anteckning och skicka tillbaka en enda fil.",
+  "comment1": "Var kommer 99 % ifrån? Om vi inte kan belägga det, skriv ”de flesta”.",
+  "comment2": "Nämn tråden: Slack, Teams, e-post. Folk kommer att känna igen sig.",
+  "h2_edit": "Redigera direkt på sidan.",
+  "p_edit": "Öppna en <code>.html</code>-fil eller en webbsida. Klicka på Gomme. Skriv. Markera text för att kommentera, fråga en AI eller formatera.",
+  "alt_select": "När du markerar en mening öppnas ett fält med kommentar, AI, sök, fetstil, kursiv, länk och mer.",
+  "h2_send": "Skicka en enda fil.",
+  "li_review": "<strong>Granskningskopia:</strong> ändringar och kommentarer. Öppnas utan Gomme.",
+  "li_clean": "<strong>Ren kopia:</strong> inget spårat. Redo att dela.",
+  "p_send": "Bilderna ligger i filen. Inget att zippa, inget att tappa bort.",
+  "alt_export": "Menyn Exportera HTML erbjuder en granskningskopia och en ren kopia.",
+  "h2_flow": "Så går en granskning till.",
+  "flow_aria": "Så går en granskning till: öppna fil, redigera eller kommentera, exportera granskningskopia, godkänn eller återställ, skicka ren kopia",
+  "flow": [
+    [
+      "Öppna .html",
+      "lokalt eller webb"
+    ],
+    [
+      "Redigera, kommentera",
+      "en penna i taget"
+    ],
+    [
+      "Granskningskopia",
+      "en fil tillbaka"
+    ],
+    [
+      "Godkänn/återställ",
+      "ord för ord"
+    ],
+    [
+      "Ren kopia",
+      "inget spårat"
+    ]
+  ],
+  "h2_words": "Dina ord förblir dina.",
+  "p_words": "Inget konto, ingen server, inga realtidsmarkörer som tävlar över skärmen. När du är klar här exporterar du en granskningskopia – din kollega kan öppna den och redigera direkt.",
+  "footer_guide": "Läs guiden"
+}

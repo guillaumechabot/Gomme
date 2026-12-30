@@ -1,0 +1,48 @@
+{
+  "title": "Gomme — încearcă-l pe acest draft",
+  "kicker_strong": "Gomme este instalat.",
+  "kicker_text": "Fă clic pe pictograma din bara de instrumente sau apasă <kbd>⌥⇧G</kbd> pentru a deschide panoul de revizuire.",
+  "h1_old": "Ne edităm munca unii altora – anevoios.",
+  "h1_new": "Ne edităm munca unii altora – simplu.",
+  "p1_old": "Generarea unui raport HTML cu aspect decent durează un minut. Tocmai asta e problema. Am început să ne înecăm în documente lungi. Circa 99% dintre ele nu sunt citite de două ori. Prea multă umplutură generică, o colaobrare complicată și prea puține revizuiri.",
+  "p1_new": "Generarea unui raport HTML cu aspect decent durează un minut. Tocmai asta e problema. Am început să ne înecăm în documente lungi. [[1]]Circa 99% dintre ele nu sunt citite de două ori.[[/1]] Prea multă vorbărie interminabilă de IA, o colaborare complicată și prea puține revizuiri.",
+  "p2_old": "Revizuirea unuia înseamnă să repictezi tot documentul, să arzi tokeni sau să arunci capturi de ecran adnotate în în firul unui coelg. Am creat o extensie simplă: deschide fișierul, taie ce e de prisos, editează direct, lasă o notă sinceră și trimite înapoi un singur fișier.",
+  "p2_new": "Revizuirea unuia înseamnă să repictezi tot documentul, să arzi tokeni sau să arunci capturi de ecran adnotate în [[2]]firul unui coleg[[/2]]. Am creat o extensie simplă: deschide fișierul, taie ce e de prisos, editează direct, lasă o notă sinceră și trimite înapoi un singur fișier.",
+  "comment1": "De unde vine 99%? Dacă nu putem cita o sursă, să spunem „majoritatea”.",
+  "comment2": "Numește firul: Slack, Teams, e-mail. Oamenii se vor recunoaște în el.",
+  "h2_edit": "Editează direct în pagină.",
+  "p_edit": "Deschide un fișier <code>.html</code> sau o pagină web. Fă clic pe Gomme. Scrie. Selectează textul ca să comentezi, să întrebi IA sau să formatezi.",
+  "alt_select": "Când selectezi o frază, se deschide o bară cu comentariu, IA, căutare, aldin, cursiv, link și altele.",
+  "h2_send": "Trimite un singur fișier.",
+  "li_review": "<strong>Versiune de revizuit:</strong> modificări și comentarii. Se deschide și fără Gomme.",
+  "li_clean": "<strong>Versiune curată:</strong> fără modificări urmărite. Gata de partajat.",
+  "p_send": "Imaginile sunt în fișier. Nimic de arhivat, nimic de pierdut.",
+  "alt_export": "Meniul Exportă HTML oferă o versiune de revizuit și una curată.",
+  "h2_flow": "Cum decurge o revizuire.",
+  "flow_aria": "Cum decurge o revizuire: deschide fișierul, editează sau comentează, exportă versiunea de revizuit, acceptă sau restaurează, trimite versiunea curată",
+  "flow": [
+    [
+      "Deschide .html",
+      "local sau web"
+    ],
+    [
+      "Editează",
+      "cu comentarii"
+    ],
+    [
+      "De revizuit",
+      "un singur fișier"
+    ],
+    [
+      "Acceptă/restaurează",
+      "cuvânt cu cuvânt"
+    ],
+    [
+      "Versiune curată",
+      "fără urmărire"
+    ]
+  ],
+  "h2_words": "Cuvintele tale rămân ale tale.",
+  "p_words": "Fără cont, fără server, fără cursoare în timp real care aleargă pe ecran. Când ai terminat, exportă o versiune de revizuit – colegul tău o poate deschide și edita imediat.",
+  "footer_guide": "Citește ghidul"
+}

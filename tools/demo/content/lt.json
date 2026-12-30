@@ -1,0 +1,48 @@
+{
+  "title": "Gomme — išbandykite su šiuo juodraščiu",
+  "kicker_strong": "Gomme įdiegtas.",
+  "kicker_text": "Spustelėkite įrankių juostoje esančią piktogramą arba paspauskite <kbd>⌥⇧G</kbd>, kad atidarytumėte peržiūros skydelį.",
+  "h1_old": "Vieni kitų darbo redagavimas – sunkiuoju būdu.",
+  "h1_new": "Vieni kitų darbo redagavimas – be vargo.",
+  "p1_old": "Padoriai atrodančios HTML ataskaitos sugeneravimas trunka minutę. Tai ir yra problema. Pradėjome skęsti ilguose dokumentuose. Apie 99% jų niekada neskaitomi antrą kartą. Per daug bendro balasto, sudėtingo bendradarbiavmio ir per mažai peržiūrų.",
+  "p1_new": "Padoriai atrodančios HTML ataskaitos sugeneravimas trunka minutę. Tai ir yra problema. Pradėjome skęsti ilguose dokumentuose. [[1]]Apie 99% jų niekada neskaitomi antrą kartą.[[/1]] Per daug ilgos DI makulatūros, sudėtingo bendradarbiavimo ir per mažai peržiūrų.",
+  "p2_old": "Peržiūrėti ją reiškia perpiešti visą dokumentą, deginti žetonus arba mėtyti anotuotas ekrano nuotraukas į į kolegso pokalbį. Sukūrėme paprastą plėtinį: atidarote failą, išmetate perteklių, redaguojate tiesiogiai, paliekate sąžiningą pastabą ir išsiunčiate vieną failą atgal.",
+  "p2_new": "Peržiūrėti ją reiškia perpiešti visą dokumentą, deginti žetonus arba mėtyti anotuotas ekrano nuotraukas į [[2]]kolegos pokalbį[[/2]]. Sukūrėme paprastą plėtinį: atidarote failą, išmetate perteklių, redaguojate tiesiogiai, paliekate sąžiningą pastabą ir išsiunčiate vieną failą atgal.",
+  "comment1": "Iš kur tie 99%? Jei negalime to pagrįsti, parašykime „dauguma“.",
+  "comment2": "Įvardykite pokalbį: Slack, Teams, el. paštas. Žmonės save jame atpažins.",
+  "h2_edit": "Redaguokite tiesiai puslapyje.",
+  "p_edit": "Atidarykite <code>.html</code> failą arba tinklalapį. Spustelėkite Gomme. Rašykite. Pažymėkite tekstą, kad komentuotumėte, paklaustumėte DI ar formatuotumėte.",
+  "alt_select": "Pažymėjus sakinį atsiranda juosta: komentuoti, DI, paieška, pusjuodis, kursyvas, nuoroda ir kita.",
+  "h2_send": "Išsiųskite vieną failą.",
+  "li_review": "<strong>Peržiūrai skirta versija:</strong> pakeitimai ir komentarai. Atsidaro ir be Gomme.",
+  "li_clean": "<strong>Švari versija:</strong> nieko nesekama. Paruošta dalytis.",
+  "p_send": "Paveikslėliai yra pačiame faile. Nereikia nieko archyvuoti, nėra ką prarasti.",
+  "alt_export": "Meniu „Eksportuoti HTML“ siūlo peržiūrai skirtą versiją ir švarią versiją.",
+  "h2_flow": "Kaip vyksta peržiūra.",
+  "flow_aria": "Kaip vyksta peržiūra: failo atidarymas, redagavimas ar komentavimas, peržiūrai skirtos versijos eksportas, priėmimas ar atkūrimas, švarios versijos išsiuntimas",
+  "flow": [
+    [
+      "Atidaryti .html",
+      "failas ar puslapis"
+    ],
+    [
+      "Keisti, komentuoti",
+      "pakaitomis"
+    ],
+    [
+      "Peržiūrai skirta",
+      "vienas failas atgal"
+    ],
+    [
+      "Priimti/atkurti",
+      "žodis po žodžio"
+    ],
+    [
+      "Švari versija",
+      "nieko nesekama"
+    ]
+  ],
+  "h2_words": "Jūsų žodžiai lieka jūsų.",
+  "p_words": "Jokios paskyros, jokio serverio, jokių realaus laiko žymeklių, lakstančių per ekraną. Kai čia baigsite, eksportuokite peržiūrai skirtą versiją — jūsų kolega gali ją atidaryti ir iškart redaguoti.",
+  "footer_guide": "Skaitykite vadovą"
+}

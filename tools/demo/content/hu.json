@@ -1,0 +1,48 @@
+{
+  "title": "Gomme — próbálja ki ezen a vázlaton",
+  "kicker_strong": "A Gomme telepítve van.",
+  "kicker_text": "Kattintson az eszköztár ikonjára, vagy nyomja meg a <kbd>⌥⇧G</kbd> billentyűt a felülvizsgálati panel megnyitásához.",
+  "h1_old": "Szerkesztjük egymás munkáját – nehézkesen.",
+  "h1_new": "Szerkesztjük egymás munkáját – egyszerűen.",
+  "p1_old": "Egy rendesen kinéző HTML-jelentés legenerálása egy percig tart. Ez pedig éppen a gond. Kezdtünk belefulladni a hosszú dokumentumokba. Nagyjából 99%-ukat senki sem olvassa el kétszer. Túl sok általános töltelék, bonyolult együttműködsé és kevés felülvizsgálat.",
+  "p1_new": "Egy rendesen kinéző HTML-jelentés legenerálása egy percig tart. Ez pedig éppen a gond. Kezdtünk belefulladni a hosszú dokumentumokba. [[1]]Nagyjából 99%-ukat senki sem olvassa el kétszer.[[/1]] Túl sok terjengős MI-halandzsa, bonyolult együttműködés és kevés felülvizsgálat.",
+  "p2_old": "Átnézni egyet annyit tesz, mint újrafesteni a teljes dokumentumot, tokeneket égetni, vagy jegyzetelt képernyőképeket dobálni egy egy kollgéa szálába. Egyszerű bővítményt építettünk: nyissa meg a fájlt, vágja ki a felesleget, szerkesszen közvetlenül, hagyjon őszinte megjegyzést, és küldjön vissza egyetlen fájlt.",
+  "p2_new": "Átnézni egyet annyit tesz, mint újrafesteni a teljes dokumentumot, tokeneket égetni, vagy jegyzetelt képernyőképeket dobálni egy [[2]]kolléga szálába[[/2]]. Egyszerű bővítményt építettünk: nyissa meg a fájlt, vágja ki a felesleget, szerkesszen közvetlenül, hagyjon őszinte megjegyzést, és küldjön vissza egyetlen fájlt.",
+  "comment1": "Honnan van a 99%? Ha nem tudjuk megjelölni a forrást, írjuk inkább azt, hogy „a legtöbb”.",
+  "comment2": "Nevezze meg a szálat: Slack, Teams, e-mail. Az emberek magukra ismernek benne.",
+  "h2_edit": "Szerkesszen közvetlenül az oldalon.",
+  "p_edit": "Nyisson meg egy <code>.html</code> fájlt vagy egy weboldalt. Kattintson a Gommére. Gépeljen. Jelöljön ki szöveget, hogy megjegyzést fűzzön hozzá, megkérdezze az MI-t, vagy formázza.",
+  "alt_select": "Egy mondat kijelölésekor megnyílik egy sáv megjegyzéssel, MI-vel, kereséssel, félkövérrel, dőlttel, hivatkozással és továbbiakkal.",
+  "h2_send": "Küldjön egyetlen fájlt.",
+  "li_review": "<strong>Átnézendő változat:</strong> módosítások és megjegyzések. Gomme nélkül is megnyílik.",
+  "li_clean": "<strong>Tiszta változat:</strong> követett módosítások nélkül. Megosztásra kész.",
+  "p_send": "A képek a fájlban vannak. Nincs mit tömöríteni, nincs mit elveszíteni.",
+  "alt_export": "A HTML exportálása menü átnézendő és tiszta változatot kínál.",
+  "h2_flow": "Így zajlik egy átnézés.",
+  "flow_aria": "Így zajlik egy átnézés: fájl megnyitása, szerkesztés vagy megjegyzés, átnézendő változat exportálása, elfogadás vagy visszaállítás, tiszta változat küldése",
+  "flow": [
+    [
+      "Megnyitás",
+      "helyi vagy webes"
+    ],
+    [
+      "Szerkesztés",
+      "megjegyzésekkel"
+    ],
+    [
+      "Átnézendő",
+      "egy fájl vissza"
+    ],
+    [
+      "Elfogadás/visszaállítás",
+      "szóról szóra"
+    ],
+    [
+      "Tiszta változat",
+      "nincs követés"
+    ]
+  ],
+  "h2_words": "A szavai az Öné maradnak.",
+  "p_words": "Nincs fiók, nincs szerver, nincsenek valós idejű kurzorok, amelyek száguldoznak a képernyőn. Ha végzett, exportáljon átnézendő változatot – a kollégája megnyithatja, és azonnal szerkeszthet.",
+  "footer_guide": "Olvassa el az útmutatót"
+}

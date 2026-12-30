@@ -1,0 +1,48 @@
+{
+  "title": "Gomme — bain triail as ar an dréacht seo",
+  "kicker_strong": "Tá Gomme suiteáilte.",
+  "kicker_text": "Cliceáil an deilbhín i do bharra uirlisí nó brúigh <kbd>⌥⇧G</kbd> chun an painéal athbhreithnithe a oscailt.",
+  "h1_old": "Obair a chéile a chur in eagar, ar an mbealach crua.",
+  "h1_new": "Obair a chéile a chur in eagar, go simplí.",
+  "p1_old": "Tógann sé nóiméad tuarascáil HTML dea-chuma a ghiniúint. Sin an fhadhb freisin. Thosaíomar ag báthadh i ndoiciméid fhada. Ní léitear thart ar 99% acu faoi dhó. An iomarca líonadh ginearálta, comhoibirú casta agus easpa athbhreithnithe.",
+  "p1_new": "Tógann sé nóiméad tuarascáil HTML dea-chuma a ghiniúint. Sin an fhadhb freisin. Thosaíomar ag báthadh i ndoiciméid fhada. [[1]]Ní léitear thart ar 99% acu faoi dhó.[[/1]] An iomarca dramhaíl fhada AI, comhoibriú casta agus easpa athbhreithnithe.",
+  "p2_old": "Ciallaíonn athbhreithniú orthu an doiciméad iomlán a athphéinteáil, comharthaí a dhó, nó scáileánghabhálacha anótáilte a chur i i snáithe comhghelacaí. Thógamar breiseán simplí: oscail an comhad, gearr an dramhaíl, déan athruithe díreacha, fág nóta macánta, agus seol comhad amháin ar ais.",
+  "p2_new": "Ciallaíonn athbhreithniú orthu an doiciméad iomlán a athphéinteáil, comharthaí a dhó, nó scáileánghabhálacha anótáilte a chur i [[2]]snáithe comhghleacaí[[/2]]. Thógamar breiseán simplí: oscail an comhad, gearr an dramhaíl, déan athruithe díreacha, fág nóta macánta, agus seol comhad amháin ar ais.",
+  "comment1": "Cad as a dtagann an 99%? Mura féidir linn foinse a lua, abair “an chuid is mó”.",
+  "comment2": "Ainmnigh an snáithe: Slack, Teams, ríomhphost. Aithneoidh daoine iad féin ann.",
+  "h2_edit": "Cuir in eagar go díreach ar an leathanach.",
+  "p_edit": "Oscail comhad <code>.html</code> nó leathanach gréasáin. Cliceáil Gomme. Clóscríobh. Roghnaigh téacs chun trácht a dhéanamh air, fiafraí den AI nó é a fhormáidiú.",
+  "alt_select": "Nuair a roghnaítear abairt, osclaítear barra le trácht, AI, cuardach, trom, iodálach, nasc agus tuilleadh.",
+  "h2_send": "Seol comhad amháin.",
+  "li_review": "<strong>Leagan le hathbhreithniú:</strong> athruithe agus tráchtanna. Osclaíonn sé gan Gomme.",
+  "li_clean": "<strong>Leagan glan:</strong> gan aon rud rianaithe. Réidh le roinnt.",
+  "p_send": "Tá na híomhánna laistigh den chomhad. Gan rud le comhbhrú, gan rud le cailleadh.",
+  "alt_export": "Tairgeann an roghchlár “Easpórtáil HTML” leagan le hathbhreithniú agus leagan glan.",
+  "h2_flow": "Athbhreithniú, céim ar chéim.",
+  "flow_aria": "Athbhreithniú, céim ar chéim: oscail comhad, cuir in eagar nó déan trácht, easpórtáil leagan le hathbhreithniú, glac leis nó athchóirigh, seol leagan glan",
+  "flow": [
+    [
+      "Oscail .html",
+      "áitiúil nó gréasán"
+    ],
+    [
+      "Athraigh, trácht",
+      "duine ag an am"
+    ],
+    [
+      "Le hathbhreithniú",
+      "comhad amháin ar ais"
+    ],
+    [
+      "Glac/athchóirigh",
+      "focal ar fhocal"
+    ],
+    [
+      "Leagan glan",
+      "gan rianú"
+    ]
+  ],
+  "h2_words": "Fanann do chuid focal leatsa.",
+  "p_words": "Gan chuntas, gan seirbheálaí, gan cúrsóirí fíor-ama ag rith trasna an scáileáin. Nuair a bheidh tú críochnaithe anseo, easpórtáil leagan le hathbhreithniú — is féidir le do chomhghleacaí é a oscailt agus a chur in eagar láithreach.",
+  "footer_guide": "Léigh an treoir"
+}

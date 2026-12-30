@@ -1,0 +1,48 @@
+{
+  "title": "Gomme — ipprovah fuq dan l-abbozz",
+  "kicker_strong": "Gomme ġie installat.",
+  "kicker_text": "Ikklikkja l-ikona fil-bar tal-għodda jew agħfas <kbd>⌥⇧G</kbd> biex tiftaħ il-pannell tar-reviżjoni.",
+  "h1_old": "Neditjaw ix-xogħol ta’ xulxin, b’mod diffiċli.",
+  "h1_new": "Neditjaw ix-xogħol ta’ xulxin, sempliċement.",
+  "p1_old": "Li tiġġenera rapport HTML li jidher tajjeb jieħu minuta. Dik hija wkoll il-problema. Bdejna negħrqu f’dokumenti twal. Madwar 99% minnhom qatt ma jinqraw darbtejn. Wisq mili ġeneriku, kollabroazzjoni ikkumplikata u reviżjonijiet mhux biżżejjed.",
+  "p1_new": "Li tiġġenera rapport HTML li jidher tajjeb jieħu minuta. Dik hija wkoll il-problema. Bdejna negħrqu f’dokumenti twal. [[1]]Madwar 99% minnhom qatt ma jinqraw darbtejn.[[/1]] Wisq zibel twil tal-AI, kollaborazzjoni ikkumplikata u reviżjonijiet mhux biżżejjed.",
+  "p2_old": "Li tirrevedi wieħed ifisser li terġa’ tpinġi d-dokument kollu, taħraq token, jew tpoġġi screenshots annotati ġo ġo konversazzjoni ta’ kolelga. Bnejna estensjoni sempliċi: iftaħ il-fajl, aqta’ l-bla bżonn, agħmel modifiki dirretti, ħalli nota onesta, u ibgħat fajl wieħed lura.",
+  "p2_new": "Li tirrevedi wieħed ifisser li terġa’ tpinġi d-dokument kollu, taħraq token, jew tpoġġi screenshots annotati ġo [[2]]konversazzjoni ta’ kollega[[/2]]. Bnejna estensjoni sempliċi: iftaħ il-fajl, aqta’ l-bla bżonn, agħmel modifiki dirretti, ħalli nota onesta, u ibgħat fajl wieħed lura.",
+  "comment1": "Minn fejn ġej il-99%? Jekk ma nistgħux nikkwotawh, ejja ngħidu “il-biċċa l-kbira”.",
+  "comment2": "Semmi l-konversazzjoni: Slack, Teams, email. In-nies se jaraw lilhom infushom fiha.",
+  "h2_edit": "Editja direttament fil-paġna.",
+  "p_edit": "Iftaħ fajl <code>.html</code> jew paġna web. Ikklikkja Gomme. Ittajpja. Agħżel it-test biex tikkummenta, tistaqsi lill-AI jew tifformattja.",
+  "alt_select": "Meta tagħżel sentenza, tinfetaħ bar bil-kumment, AI, tiftix, grassett, korsiv, link u aktar.",
+  "h2_send": "Ibgħat fajl wieħed.",
+  "li_review": "<strong>Kopja għal reviżjoni:</strong> bidliet u kummenti. Tinfetaħ mingħajr Gomme.",
+  "li_clean": "<strong>Kopja nadifa:</strong> xejn ittraċċat. Lesta biex taqsamha.",
+  "p_send": "L-immaġini jinsabu ġewwa l-fajl. Xejn x’tikkompressa, xejn x’titlef.",
+  "alt_export": "Il-menu “Esporta HTML” joffri kopja għal reviżjoni u kopja nadifa.",
+  "h2_flow": "Kif issir reviżjoni.",
+  "flow_aria": "Kif issir reviżjoni: iftaħ fajl, editja jew ikkummenta, esporta kopja għal reviżjoni, aċċetta jew irrestawra, ibgħat kopja nadifa",
+  "flow": [
+    [
+      "Iftaħ .html",
+      "lokali jew web"
+    ],
+    [
+      "Editja, ikkummenta",
+      "wieħed wieħed"
+    ],
+    [
+      "Għal reviżjoni",
+      "fajl wieħed lura"
+    ],
+    [
+      "Aċċetta/irrestawra",
+      "kelma b’kelma"
+    ],
+    [
+      "Kopja nadifa",
+      "xejn ittraċċat"
+    ]
+  ],
+  "h2_words": "Kliemek jibqa’ tiegħek.",
+  "p_words": "L-ebda kont, l-ebda server, l-ebda kursuri f’ħin reali jiġru mal-iskrin. Meta tispiċċa hawn, esporta kopja għal reviżjoni — il-kollega tiegħek jista’ jiftaħha u jeditja minnufih.",
+  "footer_guide": "Aqra l-gwida"
+}

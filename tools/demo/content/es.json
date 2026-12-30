@@ -1,0 +1,48 @@
+{
+  "title": "Gomme — pruébalo con este borrador",
+  "kicker_strong": "Gomme ya está instalado.",
+  "kicker_text": "Haz clic en el icono de tu barra de herramientas o pulsa <kbd>⌥⇧G</kbd> para abrir el panel de revisión.",
+  "h1_old": "Editar el trabajo ajeno, por las malas.",
+  "h1_new": "Editar el trabajo ajeno, sin complicaciones.",
+  "p1_old": "Generar un informe HTML con buen aspecto lleva un minuto. Ese es también el problema. Empezamos a ahogarnos en documentos larguísimos. Cerca del 99 % de ellos no se vuelve a leer. Demasiado relleno genérico, una colabroación complicada y pocas revisiones.",
+  "p1_new": "Generar un informe HTML con buen aspecto lleva un minuto. Ese es también el problema. Empezamos a ahogarnos en documentos larguísimos. [[1]]Cerca del 99 % de ellos no se vuelve a leer.[[/1]] Demasiado texto de IA interminable, una colaboración complicada y pocas revisiones.",
+  "p2_old": "Revisar uno significa repintar todo el documento, quemar tokens o soltar capturas anotadas en en el hilo de un comapñero. Creamos una extensión sencilla: abre el archivo, recorta lo que sobra, edita directamente, deja una nota sincera y devuelve un único archivo.",
+  "p2_new": "Revisar uno significa repintar todo el documento, quemar tokens o soltar capturas anotadas en [[2]]el hilo de un compañero[[/2]]. Creamos una extensión sencilla: abre el archivo, recorta lo que sobra, edita directamente, deja una nota sincera y devuelve un único archivo.",
+  "comment1": "¿De dónde sale el 99 %? Si no podemos citarlo, digamos «la mayoría».",
+  "comment2": "Nombra el hilo: Slack, Teams, correo. La gente se sentirá identificada.",
+  "h2_edit": "Edita directamente en la página.",
+  "p_edit": "Abre un archivo <code>.html</code> o una página web. Haz clic en Gomme. Escribe. Selecciona texto para comentar, preguntar a la IA o dar formato.",
+  "alt_select": "Al seleccionar una frase aparece una barra con comentar, IA, buscar, negrita, cursiva, enlace y más.",
+  "h2_send": "Envía un solo archivo.",
+  "li_review": "<strong>Versión para revisar:</strong> cambios y comentarios. Se abre sin Gomme.",
+  "li_clean": "<strong>Versión limpia:</strong> sin cambios marcados. Lista para compartir.",
+  "p_send": "Las imágenes van dentro del archivo. Nada que comprimir, nada que perder.",
+  "alt_export": "El menú Exportar HTML ofrece una versión para revisar y una versión limpia.",
+  "h2_flow": "Cómo va una revisión.",
+  "flow_aria": "Cómo va una revisión: abrir el archivo, editar o comentar, exportar la versión para revisar, aceptar o restaurar, enviar la versión limpia",
+  "flow": [
+    [
+      "Abrir .html",
+      "local o web"
+    ],
+    [
+      "Editar y comentar",
+      "uno a la vez"
+    ],
+    [
+      "Para revisar",
+      "un solo archivo"
+    ],
+    [
+      "Aceptar/restaurar",
+      "palabra a palabra"
+    ],
+    [
+      "Versión limpia",
+      "sin marcas"
+    ]
+  ],
+  "h2_words": "Tus palabras siguen siendo tuyas.",
+  "p_words": "Sin cuenta, sin servidor, sin cursores en tiempo real compitiendo por la pantalla. Cuando termines aquí, exporta una versión para revisar: tu compañero podrá abrirla y editar al instante.",
+  "footer_guide": "Leer la guía"
+}

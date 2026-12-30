@@ -1,0 +1,48 @@
+{
+  "title": "Gomme — probeer het op dit concept",
+  "kicker_strong": "Gomme is geïnstalleerd.",
+  "kicker_text": "Klik op het pictogram in je werkbalk of druk op <kbd>⌥⇧G</kbd> om het beoordelingspaneel te openen.",
+  "h1_old": "Elkaars werk bewerken, met veel gedoe.",
+  "h1_new": "Elkaars werk bewerken, zonder gedoe.",
+  "p1_old": "Een net ogend HTML-rapport genereren kost een minuut. Dat is ook meteen het probleem. We verdronken in lange documenten. Zo’n 99% daarvan wordt nooit twee keer gelezen. Te veel generiek vulsel, ingewikkelde samenwekring en te weinig beoordelingen.",
+  "p1_new": "Een net ogend HTML-rapport genereren kost een minuut. Dat is ook meteen het probleem. We verdronken in lange documenten. [[1]]Zo’n 99% daarvan wordt nooit twee keer gelezen.[[/1]] Te veel eindeloze AI-troep, ingewikkelde samenwerking en te weinig beoordelingen.",
+  "p2_old": "Zo’n document beoordelen betekent het hele document opnieuw verven, tokens verbranden of geannoteerde schermafbeeldingen dumpen in in de thread van een colelga. We bouwden een eenvoudige extensie: open het bestand, schrap het overbodige, bewerk direct, laat een eerlijke notitie achter en stuur één bestand terug.",
+  "p2_new": "Zo’n document beoordelen betekent het hele document opnieuw verven, tokens verbranden of geannoteerde schermafbeeldingen dumpen in de [[2]]thread van een collega[[/2]]. We bouwden een eenvoudige extensie: open het bestand, schrap het overbodige, bewerk direct, laat een eerlijke notitie achter en stuur één bestand terug.",
+  "comment1": "Waar komt die 99% vandaan? Als we het niet kunnen onderbouwen, zeggen we ‘de meeste’.",
+  "comment2": "Noem de thread: Slack, Teams, e-mail. Mensen herkennen zich erin.",
+  "h2_edit": "Bewerk meteen op de pagina.",
+  "p_edit": "Open een <code>.html</code>-bestand of een webpagina. Klik op Gomme. Typ. Selecteer tekst om een opmerking te plaatsen, een AI te vragen of op te maken.",
+  "alt_select": "Als je een zin selecteert, verschijnt er een balk met opmerking, AI, zoeken, vet, cursief, link en meer.",
+  "h2_send": "Stuur één bestand.",
+  "li_review": "<strong>Versie ter beoordeling:</strong> wijzigingen en opmerkingen. Opent ook zonder Gomme.",
+  "li_clean": "<strong>Schone versie:</strong> geen markeringen. Klaar om te delen.",
+  "p_send": "Afbeeldingen zitten in het bestand. Niets te zippen, niets kwijt te raken.",
+  "alt_export": "Het menu HTML exporteren biedt een versie ter beoordeling en een schone versie.",
+  "h2_flow": "Zo verloopt een beoordeling.",
+  "flow_aria": "Zo verloopt een beoordeling: bestand openen, bewerken of opmerking plaatsen, versie ter beoordeling exporteren, accepteren of herstellen, schone versie sturen",
+  "flow": [
+    [
+      "Open .html",
+      "lokaal of web"
+    ],
+    [
+      "Bewerk en reageer",
+      "één pen tegelijk"
+    ],
+    [
+      "Ter beoordeling",
+      "één bestand terug"
+    ],
+    [
+      "Accepteren/herstellen",
+      "woord voor woord"
+    ],
+    [
+      "Schone versie",
+      "geen markeringen"
+    ]
+  ],
+  "h2_words": "Jouw woorden blijven van jou.",
+  "p_words": "Geen account, geen server, geen realtime cursors die over het scherm racen. Als je hier klaar bent, exporteer je een versie ter beoordeling: je collega kan die meteen openen en bewerken.",
+  "footer_guide": "Lees de handleiding"
+}
