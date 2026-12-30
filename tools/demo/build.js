@@ -173,8 +173,12 @@ async function run() {
       if (!file) throw new Error('aucun export pour ' + code);
       const dest = path.join(OUT, code, 'index.html');
       fs.mkdirSync(path.dirname(dest), { recursive: true });
-      fs.copyFileSync(path.join(dl, file), dest);
-      if (code === 'en') fs.copyFileSync(path.join(dl, file), path.join(OUT, 'index.html'));
+      // L'export ajoute <base href="http://127.0.0.1:8766/…"> (adresse du serveur de génération) :
+      // en ligne, les liens du sélecteur de langue partiraient vers 127.0.0.1. On le retire.
+      const html = fs.readFileSync(path.join(dl, file), 'utf8').replace(/<base href="http:\/\/127\.0\.0\.1:8766\/[^"]*">\n?/, '');
+      if (html.includes('127.0.0.1')) throw new Error('adresse locale restante dans la démo ' + code);
+      fs.writeFileSync(dest, html);
+      if (code === 'en') fs.writeFileSync(path.join(OUT, 'index.html'), html);
       await cdp.send('Target.closeTarget', { targetId });
       process.stdout.write(code + ' ');
     }
