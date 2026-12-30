@@ -14,7 +14,7 @@ Textes à copier dans le tableau de bord développeur du Chrome Web Store.
 | Vidéo | `store/gomme-demo.mp4` (1280 × 720, 21 s). Le store n'accepte qu'un lien YouTube : la mettre en ligne sur YouTube, puis coller le lien |
 | Icône du store (128 × 128) | `icons/128.png` |
 | Petite vignette promo (440 × 280) | `store/promo-440x280.png` |
-| Politique de confidentialité | https://guillaumechabot.github.io/gomme-privacy/ |
+| Politique de confidentialité | https://guillaumechabot.github.io/Gomme/privacy/ |
 | Éditeur (nom affiché) | **[à compléter : le nom affiché sur la fiche]** |
 | Adresse de contact | guillaume@cha.bot |
 | Statut commercial (UE) | **[à compléter : « non commerçant » pour une diffusion gratuite et personnelle, « commerçant » sinon]** |
@@ -202,7 +202,7 @@ Gomme ne transmet rien à son éditeur ni à un tiers : pas de serveur, pas de m
 
 **URL des règles de confidentialité**
 
-> https://guillaumechabot.github.io/gomme-privacy/
+> https://guillaumechabot.github.io/Gomme/privacy/
 
 ### Si le formulaire les demande aussi
 
@@ -222,7 +222,7 @@ Gomme ne transmet rien à son éditeur ni à un tiers : pas de serveur, pas de m
 **À faire par vous**
 1. Choisir le nom d'éditeur affiché sur la fiche.
 2. Compléter le nom d'éditeur : en haut de ce fichier et dans [PRIVACY.md](../PRIVACY.md).
-3. Politique de confidentialité en ligne : https://guillaumechabot.github.io/gomme-privacy/ (dépôt public `guillaumechabot/gomme-privacy`). Après une modification de [PRIVACY.md](../PRIVACY.md), régénérer `store/privacy/index.html` et le pousser dans ce dépôt.
+3. Politique de confidentialité en ligne : https://guillaumechabot.github.io/Gomme/privacy/ (servie par GitHub Pages depuis `docs/privacy/` de ce dépôt). Après une modification de [PRIVACY.md](../PRIVACY.md), régénérer `docs/privacy/index.html` et pousser.
 4. Créer le compte développeur Chrome Web Store : compte Google avec double authentification, frais d'inscription uniques de 5 $.
 5. Déclarer le statut commercial (UE) : non commerçant ou commerçant.
 

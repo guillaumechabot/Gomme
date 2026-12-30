@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/dimkomcopbncfjlaheipedcbpejgfmek">Get for Chrome</a> ·
   <a href="docs/guide.md">Read the guide</a> ·
-  <a href="https://guillaumechabot.github.io/gomme-privacy/">Privacy</a>
+  <a href="https://guillaumechabot.github.io/Gomme/privacy/">Privacy</a>
 </p>
 
 <p align="center">Free · No account · No server · 24 European languages</p>
@@ -62,7 +62,7 @@ No server, no account. Text, comments and history live in the file.
 
 Gomme reads a web page only after you click it. Ask AI sends your selection to the assistant you pick.
 
-[Read about privacy](https://guillaumechabot.github.io/gomme-privacy/)
+[Read about privacy](https://guillaumechabot.github.io/Gomme/privacy/)
 
 ## Start.
 
