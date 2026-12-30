@@ -108,8 +108,13 @@ function callout(text, x, y, { up = false, right = false, l = 26 } = {}) {
   d.style.setProperty('--l', l + 'px');
   d.innerHTML = `<b>${esc(text)}</b><i></i>`;
   d.style.left = x + 'px'; d.style.top = y + 'px';
-  d.style.transform = `translate(${right ? 'calc(-100% + 3.5px)' : '-3.5px'}, ${up ? '3px' : 'calc(-100% - 3px)'})`;
   box.appendChild(d);
+  // Texte traduit plus long : la légende part de l'autre côté si elle sortirait de la scène (640 px de large).
+  const w = d.offsetWidth;
+  if (!right && x - 3.5 + w > 632 && x + 3.5 - w >= 8) right = true;
+  else if (right && x + 3.5 - w < 8 && x - 3.5 + w <= 632) right = false;
+  d.classList.toggle('r', right);
+  d.style.transform = `translate(${right ? 'calc(-100% + 3.5px)' : '-3.5px'}, ${up ? '3px' : 'calc(-100% - 3px)'})`;
   return d;
 }
 const on = (el, cls = 'on') => el && el.classList.add(cls);

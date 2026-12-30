@@ -1,0 +1,112 @@
+{
+  "fr": {
+    "01-edit-compare.png": "Éditez sur place. Voyez chaque changement, mot à mot.",
+    "02-review-panel.png": "Validez, restaurez ou répondez, dans un seul panneau.",
+    "03-one-file.png": "Envoyez un seul fichier. Il s’ouvre avec ou sans l’extension."
+  },
+  "en": {
+    "01-edit-compare.png": "Edit in place. See every change, word by word.",
+    "02-review-panel.png": "Accept, restore or reply, all in one panel.",
+    "03-one-file.png": "Send one file. Opens with or without the extension."
+  },
+  "de": {
+    "01-edit-compare.png": "Direkt bearbeiten. Jede Änderung Wort für Wort sehen.",
+    "02-review-panel.png": "Annehmen, wiederherstellen, antworten – in einem Panel.",
+    "03-one-file.png": "Eine Datei senden. Öffnet sich mit oder ohne Erweiterung."
+  },
+  "es": {
+    "01-edit-compare.png": "Edita directamente. Ve cada cambio, palabra a palabra.",
+    "02-review-panel.png": "Acepta, restaura o responde, todo en un solo panel.",
+    "03-one-file.png": "Envía un solo archivo. Se abre con o sin la extensión."
+  },
+  "it": {
+    "01-edit-compare.png": "Modifica nel testo. Ogni modifica, parola per parola.",
+    "02-review-panel.png": "Accetta, ripristina o rispondi, in un solo pannello.",
+    "03-one-file.png": "Invia un solo file. Si apre con o senza l’estensione."
+  },
+  "pt": {
+    "01-edit-compare.png": "Edite diretamente. Cada alteração, palavra a palavra.",
+    "02-review-panel.png": "Aceite, restaure ou responda, num só painel.",
+    "03-one-file.png": "Envie um só ficheiro. Abre com ou sem a extensão."
+  },
+  "nl": {
+    "01-edit-compare.png": "Bewerk direct. Zie elke wijziging, woord voor woord.",
+    "02-review-panel.png": "Accepteer, herstel of antwoord, in één paneel.",
+    "03-one-file.png": "Stuur één bestand. Opent met of zonder extensie."
+  },
+  "sv": {
+    "01-edit-compare.png": "Redigera direkt. Se varje ändring, ord för ord.",
+    "02-review-panel.png": "Godkänn, återställ eller svara, i en och samma panel.",
+    "03-one-file.png": "Skicka en enda fil. Öppnas med eller utan tillägget."
+  },
+  "da": {
+    "01-edit-compare.png": "Redigér på stedet. Se hver ændring, ord for ord.",
+    "02-review-panel.png": "Acceptér, gendan eller svar, i ét enkelt panel.",
+    "03-one-file.png": "Send én fil. Åbnes med eller uden udvidelsen."
+  },
+  "fi": {
+    "01-edit-compare.png": "Muokkaa suoraan. Näe jokainen muutos sana sanalta.",
+    "02-review-panel.png": "Hyväksy, palauta tai vastaa, yhdessä paneelissa.",
+    "03-one-file.png": "Lähetä yksi tiedosto. Aukeaa laajennuksella tai ilman."
+  },
+  "pl": {
+    "01-edit-compare.png": "Edytuj na miejscu. Zobacz każdą zmianę, słowo po słowie.",
+    "02-review-panel.png": "Zaakceptuj, przywróć lub odpowiedz, w jednym panelu.",
+    "03-one-file.png": "Wyślij jeden plik. Otworzy się z rozszerzeniem lub bez."
+  },
+  "cs": {
+    "01-edit-compare.png": "Upravujte přímo v textu. Každá změna slovo od slova.",
+    "02-review-panel.png": "Přijměte, obnovte nebo odpovězte, v jednom panelu.",
+    "03-one-file.png": "Pošlete jeden soubor. Otevře se s rozšířením i bez něj."
+  },
+  "sk": {
+    "01-edit-compare.png": "Upravujte priamo v texte. Každá zmena slovo po slove.",
+    "02-review-panel.png": "Prijmite, obnovte alebo odpovedzte, v jednom paneli.",
+    "03-one-file.png": "Pošlite jeden súbor. Otvorí sa s rozšírením aj bez neho."
+  },
+  "sl": {
+    "01-edit-compare.png": "Urejajte neposredno. Vsaka sprememba, beseda za besedo.",
+    "02-review-panel.png": "Sprejmite, obnovite ali odgovorite, v enem podoknu.",
+    "03-one-file.png": "Pošljite eno datoteko. Odpre se z razširitvijo ali brez."
+  },
+  "hr": {
+    "01-edit-compare.png": "Uređujte izravno. Svaka promjena, riječ po riječ.",
+    "02-review-panel.png": "Prihvatite, vratite ili odgovorite, u jednoj ploči.",
+    "03-one-file.png": "Pošaljite jednu datoteku. Otvara se s proširenjem i bez njega."
+  },
+  "hu": {
+    "01-edit-compare.png": "Szerkesszen helyben. Minden változás, szóról szóra.",
+    "02-review-panel.png": "Elfogadás, visszaállítás, válasz – egyetlen panelen.",
+    "03-one-file.png": "Küldjön egy fájlt. Bővítménnyel és anélkül is megnyílik."
+  },
+  "ro": {
+    "01-edit-compare.png": "Editează pe loc. Vezi fiecare modificare, cuvânt cu cuvânt.",
+    "02-review-panel.png": "Acceptă, restaurează sau răspunde, într-un singur panou.",
+    "03-one-file.png": "Trimite un fișier. Se deschide cu sau fără extensie."
+  },
+  "bg": {
+    "01-edit-compare.png": "Редактирайте на място. Всяка промяна, дума по дума.",
+    "02-review-panel.png": "Приемете, възстановете или отговорете – в един панел.",
+    "03-one-file.png": "Изпратете един файл. Отваря се с или без разширението."
+  },
+  "el": {
+    "01-edit-compare.png": "Επεξεργαστείτε επιτόπου. Κάθε αλλαγή, λέξη προς λέξη.",
+    "02-review-panel.png": "Αποδοχή, επαναφορά ή απάντηση, όλα σε ένα πάνελ.",
+    "03-one-file.png": "Στείλτε ένα αρχείο. Ανοίγει με ή χωρίς την επέκταση."
+  },
+  "et": {
+    "01-edit-compare.png": "Muutke otse. Vaadake iga muudatust sõna haaval.",
+    "02-review-panel.png": "Võtke vastu, taastage või vastake, ühes paneelis.",
+    "03-one-file.png": "Saatke üks fail. Avaneb laiendusega või ilma."
+  },
+  "lv": {
+    "01-edit-compare.png": "Rediģējiet uz vietas. Katra izmaiņa, vārdu pa vārdam.",
+    "02-review-panel.png": "Pieņemiet, atjaunojiet vai atbildiet vienā panelī.",
+    "03-one-file.png": "Sūtiet vienu failu. Atveras ar paplašinājumu vai bez tā."
+  },
+  "lt": {
+    "01-edit-compare.png": "Redaguokite vietoje. Kiekvienas pakeitimas, žodis po žodžio.",
+    "02-review-panel.png": "Priimkite, atkurkite ar atsakykite viename skydelyje.",
+    "03-one-file.png": "Siųskite vieną failą. Atsidaro su plėtiniu arba be jo."
+  }
+}

@@ -3,3 +3,5 @@
 store/dist/
 *.zip
 tools/i18n/report/
+# Visuels du store par langue : générés en local (store/visuals/make.js), pas publiés
+store/screenshots/*/

@@ -44,6 +44,14 @@ const AUDIT = (root) => `(() => {
     const clipY = cs.overflowY !== 'visible' && el.scrollHeight > el.clientHeight + 2;
     if (clipX || clipY) out.push({ kind: cs.textOverflow === 'ellipsis' ? 'tronqué (…)' : 'coupé', sig: sig(el), text: short });
     else if (tr.width > r.width + 2 && cs.whiteSpace !== 'normal') out.push({ kind: 'déborde de sa boîte', sig: sig(el), text: short });
+    // Texte coupé par un conteneur (carte, panneau) qui masque ce qui dépasse.
+    for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+      const acs = getComputedStyle(a);
+      if (acs.overflowX === 'visible' && acs.overflowY === 'visible') continue;
+      const ar = a.getBoundingClientRect();
+      if (tr.right > ar.right + 1 || tr.left < ar.left - 1) out.push({ kind: 'coupé par son conteneur', sig: sig(el), text: short });
+      break;
+    }
     // Pages qui défilent : seul le débordement horizontal compte ; l'éditeur (barres fixes) : aussi le bas de l'écran.
     if (tr.right > vw + 1 || tr.left < -1 || (${root === 'host'} && tr.bottom > vh + 1)) out.push({ kind: 'hors écran', sig: sig(el), text: short });
     // Bouton ou étiquette prévus sur une ligne, passés sur deux.
