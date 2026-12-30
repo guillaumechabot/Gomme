@@ -15,8 +15,6 @@
   <a href="https://guillaumechabot.github.io/Gomme/privacy/">Privacy</a>
 </p>
 
-<p align="center">Free · No account · No server · 24 European languages</p>
-
 ## Edit right in the page.
 
 Open an `.html` file or a web page. Click Gomme. Type.

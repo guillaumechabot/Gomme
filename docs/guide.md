@@ -182,4 +182,8 @@ Contributions are welcome: bug reports, ideas, fixes.
 
 Icons by [Remix Icon](https://remixicon.com).
 
+Editing in Gomme was inspired by [PopClip](https://www.popclip.app/) for Mac.
+
+Found after Gomme went online, with a nice approach: [Noteback](https://chromewebstore.google.com/detail/noteback/bgmcjepifnlgenbjlplaeapllkamcejc).
+
 Gomme is released under the [MIT license](../LICENSE).
